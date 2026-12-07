@@ -1,0 +1,4961 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>파이썬 기초·응용·실전·심화 200개 예시 코드</title>
+<style>
+:root {
+  --bg:#eef2f7; --paper:#ffffff; --ink:#172033; --muted:#657086;
+  --line:#d8e0eb; --nav:#10213d; --accent:#2764c5; --code:#111827;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;
+  color:var(--ink); background:linear-gradient(135deg,#eaf0f8,#f8fafc 45%,#e7edf5);
+  line-height:1.7;
+}
+header {
+  padding:58px 22px 44px; color:white; text-align:center;
+  background:linear-gradient(120deg,#0f1d35,#173b6d 60%,#24589b);
+}
+header h1 { margin:0 0 10px; font-size:clamp(2rem,5vw,3.8rem); }
+header p { max-width:980px; margin:8px auto; color:#d9e8ff; }
+.summary {
+  display:grid; grid-template-columns:repeat(4,minmax(110px,1fr)); gap:10px;
+  max-width:850px; margin:26px auto 0;
+}
+.summary div {
+  padding:12px; border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.09); border-radius:12px;
+}
+.summary strong { display:block; font-size:1.35rem; }
+.toolbar {
+  position:sticky; top:0; z-index:20; display:flex; gap:8px; flex-wrap:wrap;
+  align-items:center; justify-content:center; padding:10px 14px;
+  background:rgba(255,255,255,.96); border-bottom:1px solid var(--line);
+  backdrop-filter:blur(9px);
+}
+.toolbar input,.toolbar select,.toolbar button {
+  border:1px solid #b8c4d4; border-radius:8px; background:white;
+  padding:8px 10px; font-family:inherit;
+}
+.toolbar input { min-width:260px; }
+.toolbar button { cursor:pointer; }
+main { max-width:1220px; margin:0 auto; padding:26px 18px 90px; }
+.notice {
+  padding:16px 18px; margin-bottom:22px; background:#fff8dc;
+  border:1px solid #ead58b; border-radius:12px;
+}
+.example-card {
+  margin:18px 0; padding:20px; background:var(--paper);
+  border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 6px 18px rgba(38,55,80,.07);
+}
+.card-head { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
+.card-head h3 { margin:7px 0 12px; font-size:1.32rem; }
+.number {
+  display:inline-grid; place-items:center; min-width:54px; padding:4px 9px;
+  border-radius:999px; background:#13233e; color:white; font-weight:700;
+}
+.level,.category {
+  display:inline-block; margin-left:6px; padding:4px 9px;
+  border-radius:999px; font-size:.86rem; font-weight:700;
+}
+.level-기초 { background:#dff5e7; color:#126336; }
+.level-응용 { background:#e4efff; color:#1d56a4; }
+.level-실전 { background:#fff0d8; color:#9a5800; }
+.level-심화 { background:#f1e4ff; color:#6a2aa0; }
+.category { background:#edf1f6; color:#566175; }
+.copy-btn {
+  border:0; border-radius:9px; padding:9px 12px; background:#2764c5;
+  color:white; cursor:pointer; white-space:nowrap;
+}
+pre {
+  margin:10px 0; padding:18px; overflow:auto; border-radius:12px;
+  background:var(--code); color:#e5edf8; font-family:Consolas,"Courier New",monospace;
+  line-height:1.55; tab-size:4;
+}
+.detail-grid {
+  display:grid; grid-template-columns:1.3fr .8fr 1fr; gap:12px; margin-top:14px;
+}
+.detail-grid section {
+  border:1px solid var(--line); border-radius:11px; padding:13px 14px;
+  background:#f9fbfd;
+}
+.detail-grid h4 { margin:0 0 6px; color:#24589b; }
+.detail-grid p { margin:0; }
+.result { min-height:62px; margin:0; padding:10px; background:#eef3f8; color:#243044; }
+footer {
+  padding:28px; text-align:center; color:var(--muted);
+  border-top:1px solid var(--line); background:#e8eef6;
+}
+.hidden { display:none !important; }
+@media (max-width:820px) {
+  .detail-grid { grid-template-columns:1fr; }
+  .summary { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:600px) {
+  .toolbar input { min-width:100%; }
+  .card-head { flex-direction:column; }
+  .copy-btn { align-self:flex-end; }
+}
+@media print {
+  .toolbar,.copy-btn { display:none !important; }
+  body { background:white; }
+  header { background:white; color:black; padding:20px; }
+  header p { color:black; }
+  .example-card { box-shadow:none; break-inside:avoid; }
+}
+
+.mini-jump{
+  position:fixed;
+  top:4px;
+  left:4px;
+  z-index:9999;
+}
+.mini-jump select{
+  width:112px;
+  max-width:112px;
+  height:22px;
+  padding:1px 4px;
+  border:1px solid #9aa8ba;
+  border-radius:5px;
+  background:rgba(255,255,255,.94);
+  color:#26364f;
+  font-size:10px;
+  font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  cursor:pointer;
+}
+.mini-jump select:focus{
+  outline:2px solid #7aa7e8;
+}
+.example-card{
+  scroll-margin-top:70px;
+}
+@media print{
+  .mini-jump{display:none !important;}
+}
+
+</style>
+<style>.output-block{margin-top:12px}.output-block h4{margin:0 0 6px}.output-block .result{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.output-note{font-size:.9rem;margin:8px 0 0}</style></head>
+<body>
+<div class="mini-jump">
+<select aria-label="코드 바로가기" id="quickJump" onchange="jumpToCode(this.value)">
+<option value="">코드 바로가기</option><option value="code-1">001. 문자열 출력</option><option value="code-2">002. 여러 값 한 번에 출력</option><option value="code-3">003. 정수 변수 만들기</option><option value="code-4">004. 실수 계산</option><option value="code-5">005. 이름 입력받기</option><option value="code-6">006. 정수 두 개 더하기</option><option value="code-7">007. 사칙연산</option><option value="code-8">008. 몫과 나머지</option><option value="code-9">009. 문자열 이어 붙이기</option><option value="code-10">010. 문자열 반복</option><option value="code-11">011. 문자열 길이</option><option value="code-12">012. 문자열 인덱싱</option><option value="code-13">013. 문자열 슬라이싱</option><option value="code-14">014. 대소문자 변환</option><option value="code-15">015. 공백 제거</option><option value="code-16">016. 문자열 치환</option><option value="code-17">017. 문자열 분리</option><option value="code-18">018. f-string 사용</option><option value="code-19">019. 양수 판별</option><option value="code-20">020. 짝수와 홀수 판별</option><option value="code-21">021. 성적 등급 판정</option><option value="code-22">022. 범위 비교</option><option value="code-23">023. 논리 연산자</option><option value="code-24">024. for로 1부터 5 출력</option><option value="code-25">025. 0부터 9까지 합계</option><option value="code-26">026. 2단 구구단</option><option value="code-27">027. 역순 출력</option><option value="code-28">028. while 반복</option><option value="code-29">029. break 사용</option><option value="code-30">030. continue 사용</option><option value="code-31">031. 리스트 만들기</option><option value="code-32">032. 리스트 항목 접근</option><option value="code-33">033. 리스트 항목 수정</option><option value="code-34">034. 리스트에 값 추가</option><option value="code-35">035. 리스트 값 삭제</option><option value="code-36">036. 리스트 정렬</option><option value="code-37">037. 최댓값과 최솟값</option><option value="code-38">038. 리스트 합계와 평균</option><option value="code-39">039. 튜플 사용</option><option value="code-40">040. 중복 제거</option><option value="code-41">041. 교집합 구하기</option><option value="code-42">042. 딕셔너리 만들기</option><option value="code-43">043. 딕셔너리 값 수정</option><option value="code-44">044. 딕셔너리 반복</option><option value="code-45">045. 문자열을 정수로 변환</option><option value="code-46">046. 정수를 문자열로 변환</option><option value="code-47">047. 반올림</option><option value="code-48">048. 절댓값</option><option value="code-49">049. 자료형 확인</option><option value="code-50">050. 주석과 코드 설명</option><option value="code-51">051. 매개변수가 있는 함수</option><option value="code-52">052. 두 수의 최댓값 함수</option><option value="code-53">053. 기본값 매개변수</option><option value="code-54">054. 키워드 인자</option><option value="code-55">055. 가변 인자</option><option value="code-56">056. 지역 변수와 전역 변수</option><option value="code-57">057. 재귀 함수로 팩토리얼</option><option value="code-58">058. 람다식으로 제곱</option><option value="code-59">059. 리스트 컴프리헨션</option><option value="code-60">060. 조건이 있는 리스트 컴프리헨션</option><option value="code-61">061. 중첩 리스트</option><option value="code-62">062. enumerate 사용</option><option value="code-63">063. zip으로 두 리스트 묶기</option><option value="code-64">064. 키 함수로 문자열 길이 정렬</option><option value="code-65">065. 딕셔너리 목록 정렬</option><option value="code-66">066. join으로 문자열 결합</option><option value="code-67">067. 문자열 포함 여부</option><option value="code-68">068. 문자 빈도 계산</option><option value="code-69">069. 딕셔너리 컴프리헨션</option><option value="code-70">070. 딕셔너리 병합</option><option value="code-71">071. 대칭 차집합</option><option value="code-72">072. 0으로 나누기 예외 처리</option><option value="code-73">073. 숫자 입력 예외 처리</option><option value="code-74">074. finally 사용</option><option value="code-75">075. 텍스트 파일 쓰기</option><option value="code-76">076. 텍스트 파일 읽기</option><option value="code-77">077. 파일에 내용 추가</option><option value="code-78">078. 여러 줄 읽기</option><option value="code-79">079. math 모듈 사용</option><option value="code-80">080. random으로 임의의 정수</option><option value="code-81">081. random 선택</option><option value="code-82">082. datetime으로 현재 시각</option><option value="code-83">083. 날짜 차이 계산</option><option value="code-84">084. 간단한 클래스 만들기</option><option value="code-85">085. 인스턴스 메서드</option><option value="code-86">086. 문자열 표현 메서드</option><option value="code-87">087. 상속</option><option value="code-88">088. 클래스 변수</option><option value="code-89">089. 선형 탐색</option><option value="code-90">090. 버블 정렬</option><option value="code-91">091. 소수 판별</option><option value="code-92">092. 최대공약수</option><option value="code-93">093. 피보나치 수열</option><option value="code-94">094. 스택 구현</option><option value="code-95">095. 큐 구현</option><option value="code-96">096. Counter로 빈도 계산</option><option value="code-97">097. defaultdict로 그룹화</option><option value="code-98">098. itertools.product</option><option value="code-99">099. itertools.combinations</option><option value="code-100">100. CSV 파일 저장</option><option value="code-101">101. CSV 파일 읽기</option><option value="code-102">102. JSON 저장</option><option value="code-103">103. JSON 읽기</option><option value="code-104">104. 폴더 만들기</option><option value="code-105">105. 폴더의 파일 목록</option><option value="code-106">106. 파일 크기 확인</option><option value="code-107">107. 정규표현식으로 숫자 추출</option><option value="code-108">108. 이메일 형식 검사</option><option value="code-109">109. SHA-256 해시</option><option value="code-110">110. secrets로 안전한 토큰</option><option value="code-111">111. HTML 특수문자 이스케이프</option><option value="code-112">112. 평균·중앙값·최빈값</option><option value="code-113">113. 표준편차</option><option value="code-114">114. 상관관계 직접 계산</option><option value="code-115">115. 주사위 1000번 실험</option><option value="code-116">116. 몬테카를로 원주율</option><option value="code-117">117. 숫자 맞히기</option><option value="code-118">118. 가위바위보</option><option value="code-119">119. 은행 계좌 클래스</option><option value="code-120">120. 프로퍼티로 값 검증</option><option value="code-121">121. 추상 기반 다형성</option><option value="code-122">122. 데이터 클래스</option><option value="code-123">123. 클래스 메서드</option><option value="code-124">124. 정적 메서드</option><option value="code-125">125. 데코레이터</option><option value="code-126">126. 클로저</option><option value="code-127">127. yield 사용</option><option value="code-128">128. 제너레이터 표현식</option><option value="code-129">129. map 사용</option><option value="code-130">130. filter 사용</option><option value="code-131">131. reduce 사용</option><option value="code-132">132. 이진 탐색</option><option value="code-133">133. 선택 정렬</option><option value="code-134">134. 삽입 정렬</option><option value="code-135">135. 병합 정렬</option><option value="code-136">136. 퀵 정렬</option><option value="code-137">137. 인접 리스트 그래프</option><option value="code-138">138. 너비 우선 탐색</option><option value="code-139">139. 깊이 우선 탐색</option><option value="code-140">140. assert 사용</option><option value="code-141">141. unittest 기초</option><option value="code-142">142. logging 사용</option><option value="code-143">143. argparse 기본</option><option value="code-144">144. 환경 변수 읽기</option><option value="code-145">145. 실행 시간 측정</option><option value="code-146">146. heapq 우선순위 큐</option><option value="code-147">147. bisect로 정렬 상태 유지</option><option value="code-148">148. lru_cache로 재귀 최적화</option><option value="code-149">149. pickle 저장과 읽기</option><option value="code-150">150. 타입 힌트</option><option value="code-151">151. 제네릭 타입 변수</option><option value="code-152">152. Protocol 활용</option><option value="code-153">153. match 문</option><option value="code-154">154. Walrus 연산자</option><option value="code-155">155. 컨텍스트 관리자 클래스</option><option value="code-156">156. contextmanager 데코레이터</option><option value="code-157">157. 사용자 정의 예외</option><option value="code-158">158. 예외 연결</option><option value="code-159">159. 부분 함수</option><option value="code-160">160. singledispatch</option><option value="code-161">161. 사용자 정의 이터레이터</option><option value="code-162">162. 속성 동적 접근</option><option value="code-163">163. setattr로 속성 설정</option><option value="code-164">164. 함수 데코레이터에 인자 전달</option><option value="code-165">165. timeit 비교</option><option value="code-166">166. 메모리 효율적인 슬롯</option><option value="code-167">167. 메모리뷰</option><option value="code-168">168. ThreadPoolExecutor</option><option value="code-169">169. ProcessPoolExecutor</option><option value="code-170">170. asyncio 기본</option><option value="code-171">171. 여러 코루틴 동시 실행</option><option value="code-172">172. 비동기 타임아웃</option><option value="code-173">173. SQLite 테이블 생성</option><option value="code-174">174. SQLite 데이터 삽입</option><option value="code-175">175. SQLite 조회</option><option value="code-176">176. urllib로 웹 문서 요청</option><option value="code-177">177. URL 인코딩</option><option value="code-178">178. 트라이 자료구조</option><option value="code-179">179. 동적 계획법 배낭 문제</option><option value="code-180">180. 최장 증가 부분 수열</option><option value="code-181">181. 다익스트라 최단 경로</option><option value="code-182">182. 위상 정렬</option><option value="code-183">183. Union-Find</option><option value="code-184">184. 에라토스테네스의 체</option><option value="code-185">185. 뉴턴 방법으로 제곱근</option><option value="code-186">186. 사다리꼴 적분</option><option value="code-187">187. 오일러 방법 미분방정식</option><option value="code-188">188. 행렬 곱셈 직접 구현</option><option value="code-189">189. 전략 패턴</option><option value="code-190">190. 옵저버 패턴</option><option value="code-191">191. 팩토리 함수</option><option value="code-192">192. mock으로 의존성 대체</option><option value="code-193">193. 임시 파일 테스트</option><option value="code-194">194. cProfile 사용</option><option value="code-195">195. 파일 로그 저장</option><option value="code-196">196. configparser 설정 파일</option><option value="code-197">197. zip 파일 만들기</option><option value="code-198">198. HMAC 무결성 검증</option><option value="code-199">199. HTMLParser 사용</option><option value="code-200">200. docstring 작성</option>
+</select>
+</div>
+<header>
+<h1>파이썬 예시 코드 200선</h1>
+<p>Python 3.13 · IDLE 실행 기준 · 기초 문법부터 자료구조, 파일 처리, 객체지향, 알고리즘, 데이터베이스, 비동기, 테스트까지 단계별 학습</p>
+<div class="summary">
+<div><strong>50</strong>기초</div>
+<div><strong>49</strong>응용</div>
+<div><strong>50</strong>실전</div>
+<div><strong>51</strong>심화</div>
+</div>
+</header>
+<div class="toolbar">
+<input id="search" oninput="filterCards()" placeholder="제목·개념·설명 검색" type="search"/>
+<select id="levelFilter" onchange="filterCards()">
+<option value="전체">전체 단계</option>
+<option value="기초">기초</option>
+<option value="응용">응용</option>
+<option value="실전">실전</option>
+<option value="심화">심화</option>
+</select>
+<button onclick="changeFont(1)">글자 크게</button>
+<button onclick="changeFont(-1)">글자 작게</button>
+<button onclick="expandAll()">전체 보기</button>
+<button onclick="window.print()">인쇄 / PDF 저장</button>
+<span id="visibleCount">200개 표시</span>
+</div>
+<main>
+<div class="notice">
+    모든 예시는 외부 라이브러리 설치 없이 Python 3.13 표준 라이브러리만으로 실행하도록 구성했습니다.
+    파일·네트워크·데이터베이스 예제는 실행 전에 대상 파일과 인터넷 연결 상태를 확인하세요.
+  </div>
+<article class="example-card" data-level="기초" data-search='문자열 출력 출력 print("안녕하세요, 파이썬!") 안녕하세요, 파이썬! ' id="code-1">
+<div class="card-head">
+<div>
+<span class="number">001</span>
+<span class="level level-기초">기초</span>
+<span class="category">출력</span>
+<h3>문자열 출력</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>print("안녕하세요, 파이썬!")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">안녕하세요, 파이썬!</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='여러 값 한 번에 출력 출력 name = "인수샘"
+age = 30
+print(name, age) 인수샘 30 ' id="code-2">
+<div class="card-head">
+<div>
+<span class="number">002</span>
+<span class="level level-기초">기초</span>
+<span class="category">출력</span>
+<h3>여러 값 한 번에 출력</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>name = "인수샘"
+age = 30
+print(name, age)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">인수샘 30</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="정수 변수 만들기 변수 score = 95
+print(score) 95 " id="code-3">
+<div class="card-head">
+<div>
+<span class="number">003</span>
+<span class="level level-기초">기초</span>
+<span class="category">변수</span>
+<h3>정수 변수 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>score = 95
+print(score)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">95</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="실수 계산 변수 height = 1.72
+weight = 68.5
+bmi = weight / (height ** 2)
+print(round(bmi, 2)) 23.15 " id="code-4">
+<div class="card-head">
+<div>
+<span class="number">004</span>
+<span class="level level-기초">기초</span>
+<span class="category">변수</span>
+<h3>실수 계산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>height = 1.72
+weight = 68.5
+bmi = weight / (height ** 2)
+print(round(bmi, 2))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">23.15</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='이름 입력받기 입력 name = input("이름: ")
+print("반갑습니다,", name) 이름: 민수
+반갑습니다, 민수 입력 예시: 민수.' id="code-5">
+<div class="card-head">
+<div>
+<span class="number">005</span>
+<span class="level level-기초">기초</span>
+<span class="category">입력</span>
+<h3>이름 입력받기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>name = input("이름: ")
+print("반갑습니다,", name)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">이름: 민수
+반갑습니다, 민수</pre><p class="output-note">입력 예시: 민수.</p></section>
+</article>
+<article class="example-card" data-level="기초" data-search='정수 두 개 더하기 입력 a = int(input("첫 번째 수: "))
+b = int(input("두 번째 수: "))
+print("합:", a + b) 첫 번째 수: 7
+두 번째 수: 5
+합: 12 입력 예시: 7, 5.' id="code-6">
+<div class="card-head">
+<div>
+<span class="number">006</span>
+<span class="level level-기초">기초</span>
+<span class="category">입력</span>
+<h3>정수 두 개 더하기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a = int(input("첫 번째 수: "))
+b = int(input("두 번째 수: "))
+print("합:", a + b)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">첫 번째 수: 7
+두 번째 수: 5
+합: 12</pre><p class="output-note">입력 예시: 7, 5.</p></section>
+</article>
+<article class="example-card" data-level="기초" data-search="사칙연산 연산 a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b) 13
+7
+30
+3.3333333333333335 " id="code-7">
+<div class="card-head">
+<div>
+<span class="number">007</span>
+<span class="level level-기초">기초</span>
+<span class="category">연산</span>
+<h3>사칙연산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">13
+7
+30
+3.3333333333333335</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='몫과 나머지 연산 n = 17
+print("몫:", n // 5)
+print("나머지:", n % 5) 몫: 3
+나머지: 2 ' id="code-8">
+<div class="card-head">
+<div>
+<span class="number">008</span>
+<span class="level level-기초">기초</span>
+<span class="category">연산</span>
+<h3>몫과 나머지</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>n = 17
+print("몫:", n // 5)
+print("나머지:", n % 5)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">몫: 3
+나머지: 2</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 이어 붙이기 문자열 first = "Data"
+second = "Science"
+print(first + " " + second) Data Science ' id="code-9">
+<div class="card-head">
+<div>
+<span class="number">009</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 이어 붙이기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>first = "Data"
+second = "Science"
+print(first + " " + second)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">Data Science</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 반복 문자열 word = "파이썬 "
+print(word * 3) 파이썬 파이썬 파이썬  ' id="code-10">
+<div class="card-head">
+<div>
+<span class="number">010</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 반복</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>word = "파이썬 "
+print(word * 3)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">파이썬 파이썬 파이썬 </pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 길이 문자열 text = "인공지능"
+print(len(text)) 4 ' id="code-11">
+<div class="card-head">
+<div>
+<span class="number">011</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 길이</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "인공지능"
+print(len(text))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">4</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 인덱싱 문자열 text = "Python"
+print(text[0])
+print(text[-1]) P
+n ' id="code-12">
+<div class="card-head">
+<div>
+<span class="number">012</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 인덱싱</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "Python"
+print(text[0])
+print(text[-1])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">P
+n</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 슬라이싱 문자열 text = "Information"
+print(text[0:4])
+print(text[4:]) Info
+rmation ' id="code-13">
+<div class="card-head">
+<div>
+<span class="number">013</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 슬라이싱</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "Information"
+print(text[0:4])
+print(text[4:])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">Info
+rmation</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='대소문자 변환 문자열 text = "Python Data"
+print(text.upper())
+print(text.lower()) PYTHON DATA
+python data ' id="code-14">
+<div class="card-head">
+<div>
+<span class="number">014</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>대소문자 변환</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "Python Data"
+print(text.upper())
+print(text.lower())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">PYTHON DATA
+python data</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='공백 제거 문자열 text = "   데이터 분석   "
+print(text.strip()) 데이터 분석 ' id="code-15">
+<div class="card-head">
+<div>
+<span class="number">015</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>공백 제거</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "   데이터 분석   "
+print(text.strip())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">데이터 분석</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열 치환 문자열 text = "나는 자바를 배운다."
+print(text.replace("자바", "파이썬")) 나는 파이썬를 배운다. ' id="code-16">
+<div class="card-head">
+<div>
+<span class="number">016</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 치환</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "나는 자바를 배운다."
+print(text.replace("자바", "파이썬"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">나는 파이썬를 배운다.</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="문자열 분리 문자열 data = &quot;서울,부산,광주&quot;
+cities = data.split(&quot;,&quot;)
+print(cities) ['서울', '부산', '광주'] " id="code-17">
+<div class="card-head">
+<div>
+<span class="number">017</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>문자열 분리</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>data = "서울,부산,광주"
+cities = data.split(",")
+print(cities)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['서울', '부산', '광주']</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='f-string 사용 문자열 name = "민수"
+score = 88
+print(f"{name}의 점수는 {score}점입니다.") 민수의 점수는 88점입니다. ' id="code-18">
+<div class="card-head">
+<div>
+<span class="number">018</span>
+<span class="level level-기초">기초</span>
+<span class="category">문자열</span>
+<h3>f-string 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>name = "민수"
+score = 88
+print(f"{name}의 점수는 {score}점입니다.")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수의 점수는 88점입니다.</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='양수 판별 조건문 n = 7
+if n &gt; 0:
+    print("양수") 양수 ' id="code-19">
+<div class="card-head">
+<div>
+<span class="number">019</span>
+<span class="level level-기초">기초</span>
+<span class="category">조건문</span>
+<h3>양수 판별</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>n = 7
+if n &gt; 0:
+    print("양수")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">양수</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='짝수와 홀수 판별 조건문 n = 12
+if n % 2 == 0:
+    print("짝수")
+else:
+    print("홀수") 짝수 ' id="code-20">
+<div class="card-head">
+<div>
+<span class="number">020</span>
+<span class="level level-기초">기초</span>
+<span class="category">조건문</span>
+<h3>짝수와 홀수 판별</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>n = 12
+if n % 2 == 0:
+    print("짝수")
+else:
+    print("홀수")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">짝수</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='성적 등급 판정 조건문 score = 87
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 80:
+    grade = "B"
+else:
+    grade = "C"
+print(grade) B ' id="code-21">
+<div class="card-head">
+<div>
+<span class="number">021</span>
+<span class="level level-기초">기초</span>
+<span class="category">조건문</span>
+<h3>성적 등급 판정</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>score = 87
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 80:
+    grade = "B"
+else:
+    grade = "C"
+print(grade)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">B</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='범위 비교 조건문 age = 17
+if 14 &lt;= age &lt;= 19:
+    print("청소년") 청소년 ' id="code-22">
+<div class="card-head">
+<div>
+<span class="number">022</span>
+<span class="level level-기초">기초</span>
+<span class="category">조건문</span>
+<h3>범위 비교</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>age = 17
+if 14 &lt;= age &lt;= 19:
+    print("청소년")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">청소년</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='논리 연산자 조건문 temperature = 25
+rain = False
+if temperature &gt;= 20 and not rain:
+    print("야외 활동 가능") 야외 활동 가능 ' id="code-23">
+<div class="card-head">
+<div>
+<span class="number">023</span>
+<span class="level level-기초">기초</span>
+<span class="category">조건문</span>
+<h3>논리 연산자</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>temperature = 25
+rain = False
+if temperature &gt;= 20 and not rain:
+    print("야외 활동 가능")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">야외 활동 가능</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="for로 1부터 5 출력 반복문 for i in range(1, 6):
+    print(i) 1
+2
+3
+4
+5 " id="code-24">
+<div class="card-head">
+<div>
+<span class="number">024</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>for로 1부터 5 출력</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1
+2
+3
+4
+5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="0부터 9까지 합계 반복문 total = 0
+for i in range(10):
+    total += i
+print(total) 45 " id="code-25">
+<div class="card-head">
+<div>
+<span class="number">025</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>0부터 9까지 합계</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>total = 0
+for i in range(10):
+    total += i
+print(total)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">45</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='2단 구구단 반복문 for i in range(1, 10):
+    print(f"2 × {i} = {2*i}") 2 × 1 = 2
+2 × 2 = 4
+2 × 3 = 6
+2 × 4 = 8
+2 × 5 = 10
+2 × 6 = 12
+2 × 7 = 14
+2 × 8 = 16
+2 × 9 = 18 ' id="code-26">
+<div class="card-head">
+<div>
+<span class="number">026</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>2단 구구단</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>for i in range(1, 10):
+    print(f"2 × {i} = {2*i}")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">2 × 1 = 2
+2 × 2 = 4
+2 × 3 = 6
+2 × 4 = 8
+2 × 5 = 10
+2 × 6 = 12
+2 × 7 = 14
+2 × 8 = 16
+2 × 9 = 18</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="역순 출력 반복문 for i in range(5, 0, -1):
+    print(i) 5
+4
+3
+2
+1 " id="code-27">
+<div class="card-head">
+<div>
+<span class="number">027</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>역순 출력</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>for i in range(5, 0, -1):
+    print(i)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">5
+4
+3
+2
+1</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="while 반복 반복문 count = 1
+while count &lt;= 5:
+    print(count)
+    count += 1 1
+2
+3
+4
+5 " id="code-28">
+<div class="card-head">
+<div>
+<span class="number">028</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>while 반복</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>count = 1
+while count &lt;= 5:
+    print(count)
+    count += 1</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1
+2
+3
+4
+5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="break 사용 반복문 for i in range(1, 11):
+    if i == 6:
+        break
+    print(i) 1
+2
+3
+4
+5 " id="code-29">
+<div class="card-head">
+<div>
+<span class="number">029</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>break 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>for i in range(1, 11):
+    if i == 6:
+        break
+    print(i)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1
+2
+3
+4
+5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="continue 사용 반복문 for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i) 1
+2
+4
+5 " id="code-30">
+<div class="card-head">
+<div>
+<span class="number">030</span>
+<span class="level level-기초">기초</span>
+<span class="category">반복문</span>
+<h3>continue 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1
+2
+4
+5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 만들기 리스트 fruits = [&quot;사과&quot;, &quot;배&quot;, &quot;포도&quot;]
+print(fruits) ['사과', '배', '포도'] " id="code-31">
+<div class="card-head">
+<div>
+<span class="number">031</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>fruits = ["사과", "배", "포도"]
+print(fruits)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['사과', '배', '포도']</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 항목 접근 리스트 numbers = [10, 20, 30, 40]
+print(numbers[1])
+print(numbers[-1]) 20
+40 " id="code-32">
+<div class="card-head">
+<div>
+<span class="number">032</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 항목 접근</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [10, 20, 30, 40]
+print(numbers[1])
+print(numbers[-1])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">20
+40</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 항목 수정 리스트 colors = [&quot;빨강&quot;, &quot;파랑&quot;, &quot;초록&quot;]
+colors[1] = &quot;노랑&quot;
+print(colors) ['빨강', '노랑', '초록'] " id="code-33">
+<div class="card-head">
+<div>
+<span class="number">033</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 항목 수정</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>colors = ["빨강", "파랑", "초록"]
+colors[1] = "노랑"
+print(colors)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['빨강', '노랑', '초록']</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트에 값 추가 리스트 scores = [80, 90]
+scores.append(100)
+print(scores) [80, 90, 100] " id="code-34">
+<div class="card-head">
+<div>
+<span class="number">034</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트에 값 추가</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>scores = [80, 90]
+scores.append(100)
+print(scores)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[80, 90, 100]</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 값 삭제 리스트 animals = [&quot;고양이&quot;, &quot;개&quot;, &quot;토끼&quot;]
+animals.remove(&quot;개&quot;)
+print(animals) ['고양이', '토끼'] " id="code-35">
+<div class="card-head">
+<div>
+<span class="number">035</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 값 삭제</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>animals = ["고양이", "개", "토끼"]
+animals.remove("개")
+print(animals)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['고양이', '토끼']</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 정렬 리스트 numbers = [5, 2, 8, 1]
+numbers.sort()
+print(numbers) [1, 2, 5, 8] " id="code-36">
+<div class="card-head">
+<div>
+<span class="number">036</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [5, 2, 8, 1]
+numbers.sort()
+print(numbers)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 2, 5, 8]</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="최댓값과 최솟값 리스트 numbers = [12, 7, 25, 3]
+print(max(numbers))
+print(min(numbers)) 25
+3 " id="code-37">
+<div class="card-head">
+<div>
+<span class="number">037</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>최댓값과 최솟값</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [12, 7, 25, 3]
+print(max(numbers))
+print(min(numbers))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">25
+3</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="리스트 합계와 평균 리스트 scores = [80, 90, 70, 100]
+average = sum(scores) / len(scores)
+print(average) 85.0 " id="code-38">
+<div class="card-head">
+<div>
+<span class="number">038</span>
+<span class="level level-기초">기초</span>
+<span class="category">리스트</span>
+<h3>리스트 합계와 평균</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>scores = [80, 90, 70, 100]
+average = sum(scores) / len(scores)
+print(average)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">85.0</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="튜플 사용 튜플 point = (3, 5)
+print(point[0], point[1]) 3 5 " id="code-39">
+<div class="card-head">
+<div>
+<span class="number">039</span>
+<span class="level level-기초">기초</span>
+<span class="category">튜플</span>
+<h3>튜플 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>point = (3, 5)
+print(point[0], point[1])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3 5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="중복 제거 집합 numbers = [1, 2, 2, 3, 3, 3]
+unique = set(numbers)
+print(unique) {1, 2, 3} " id="code-40">
+<div class="card-head">
+<div>
+<span class="number">040</span>
+<span class="level level-기초">기초</span>
+<span class="category">집합</span>
+<h3>중복 제거</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [1, 2, 2, 3, 3, 3]
+unique = set(numbers)
+print(unique)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{1, 2, 3}</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="교집합 구하기 집합 a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a &amp; b) {3, 4} " id="code-41">
+<div class="card-head">
+<div>
+<span class="number">041</span>
+<span class="level level-기초">기초</span>
+<span class="category">집합</span>
+<h3>교집합 구하기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a &amp; b)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{3, 4}</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='딕셔너리 만들기 딕셔너리 student = {"이름": "지훈", "점수": 92}
+print(student["이름"]) 지훈 ' id="code-42">
+<div class="card-head">
+<div>
+<span class="number">042</span>
+<span class="level level-기초">기초</span>
+<span class="category">딕셔너리</span>
+<h3>딕셔너리 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>student = {"이름": "지훈", "점수": 92}
+print(student["이름"])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">지훈</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="딕셔너리 값 수정 딕셔너리 student = {&quot;이름&quot;: &quot;지훈&quot;, &quot;점수&quot;: 92}
+student[&quot;점수&quot;] = 95
+print(student) {'이름': '지훈', '점수': 95} " id="code-43">
+<div class="card-head">
+<div>
+<span class="number">043</span>
+<span class="level level-기초">기초</span>
+<span class="category">딕셔너리</span>
+<h3>딕셔너리 값 수정</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>student = {"이름": "지훈", "점수": 92}
+student["점수"] = 95
+print(student)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{'이름': '지훈', '점수': 95}</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='딕셔너리 반복 딕셔너리 scores = {"민수": 90, "영희": 85}
+for name, score in scores.items():
+    print(name, score) 민수 90
+영희 85 ' id="code-44">
+<div class="card-head">
+<div>
+<span class="number">044</span>
+<span class="level level-기초">기초</span>
+<span class="category">딕셔너리</span>
+<h3>딕셔너리 반복</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>scores = {"민수": 90, "영희": 85}
+for name, score in scores.items():
+    print(name, score)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수 90
+영희 85</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='문자열을 정수로 변환 형 변환 text = "123"
+number = int(text)
+print(number + 10) 133 ' id="code-45">
+<div class="card-head">
+<div>
+<span class="number">045</span>
+<span class="level level-기초">기초</span>
+<span class="category">형 변환</span>
+<h3>문자열을 정수로 변환</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "123"
+number = int(text)
+print(number + 10)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">133</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search='정수를 문자열로 변환 형 변환 age = 18
+message = "나이: " + str(age)
+print(message) 나이: 18 ' id="code-46">
+<div class="card-head">
+<div>
+<span class="number">046</span>
+<span class="level level-기초">기초</span>
+<span class="category">형 변환</span>
+<h3>정수를 문자열로 변환</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>age = 18
+message = "나이: " + str(age)
+print(message)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">나이: 18</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="반올림 내장함수 value = 3.141592
+print(round(value, 3)) 3.142 " id="code-47">
+<div class="card-head">
+<div>
+<span class="number">047</span>
+<span class="level level-기초">기초</span>
+<span class="category">내장함수</span>
+<h3>반올림</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>value = 3.141592
+print(round(value, 3))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3.142</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="절댓값 내장함수 print(abs(-15))
+print(abs(3.5)) 15
+3.5 " id="code-48">
+<div class="card-head">
+<div>
+<span class="number">048</span>
+<span class="level level-기초">기초</span>
+<span class="category">내장함수</span>
+<h3>절댓값</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>print(abs(-15))
+print(abs(3.5))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">15
+3.5</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="자료형 확인 내장함수 x = 10
+y = &quot;10&quot;
+print(type(x))
+print(type(y)) &lt;class 'int'&gt;
+&lt;class 'str'&gt; " id="code-49">
+<div class="card-head">
+<div>
+<span class="number">049</span>
+<span class="level level-기초">기초</span>
+<span class="category">내장함수</span>
+<h3>자료형 확인</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>x = 10
+y = "10"
+print(type(x))
+print(type(y))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">&lt;class 'int'&gt;
+&lt;class 'str'&gt;</pre></section>
+</article>
+<article class="example-card" data-level="기초" data-search="주석과 코드 설명 주석 # 원의 넓이를 계산한다.
+radius = 5
+area = 3.14 * radius ** 2
+print(area) 78.5 " id="code-50">
+<div class="card-head">
+<div>
+<span class="number">050</span>
+<span class="level level-기초">기초</span>
+<span class="category">주석</span>
+<h3>주석과 코드 설명</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code># 원의 넓이를 계산한다.
+radius = 5
+area = 3.14 * radius ** 2
+print(area)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">78.5</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='매개변수가 있는 함수 함수 def greet(name):
+    return f"{name}님, 반갑습니다."
+
+print(greet("서연")) 서연님, 반갑습니다. ' id="code-51">
+<div class="card-head">
+<div>
+<span class="number">051</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>매개변수가 있는 함수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def greet(name):
+    return f"{name}님, 반갑습니다."
+
+print(greet("서연"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">서연님, 반갑습니다.</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="두 수의 최댓값 함수 함수 def larger(a, b):
+    if a &gt; b:
+        return a
+    return b
+
+print(larger(10, 7)) 10 " id="code-52">
+<div class="card-head">
+<div>
+<span class="number">052</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>두 수의 최댓값 함수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def larger(a, b):
+    if a &gt; b:
+        return a
+    return b
+
+print(larger(10, 7))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">10</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="기본값 매개변수 함수 def power(base, exponent=2):
+    return base ** exponent
+
+print(power(5))
+print(power(2, 3)) 25
+8 " id="code-53">
+<div class="card-head">
+<div>
+<span class="number">053</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>기본값 매개변수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def power(base, exponent=2):
+    return base ** exponent
+
+print(power(5))
+print(power(2, 3))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">25
+8</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='키워드 인자 함수 def profile(name, age, city):
+    print(name, age, city)
+
+profile(city="전주", name="민수", age=17) 민수 17 전주 ' id="code-54">
+<div class="card-head">
+<div>
+<span class="number">054</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>키워드 인자</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def profile(name, age, city):
+    print(name, age, city)
+
+profile(city="전주", name="민수", age=17)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수 17 전주</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="가변 인자 함수 def total(*numbers):
+    return sum(numbers)
+
+print(total(1, 2, 3, 4)) 10 " id="code-55">
+<div class="card-head">
+<div>
+<span class="number">055</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>가변 인자</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def total(*numbers):
+    return sum(numbers)
+
+print(total(1, 2, 3, 4))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">10</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='지역 변수와 전역 변수 함수 message = "전역"
+
+def show():
+    message = "지역"
+    print(message)
+
+show()
+print(message) 지역
+전역 ' id="code-56">
+<div class="card-head">
+<div>
+<span class="number">056</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>지역 변수와 전역 변수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>message = "전역"
+
+def show():
+    message = "지역"
+    print(message)
+
+show()
+print(message)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">지역
+전역</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="재귀 함수로 팩토리얼 함수 def factorial(n):
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5)) 120 " id="code-57">
+<div class="card-head">
+<div>
+<span class="number">057</span>
+<span class="level level-응용">응용</span>
+<span class="category">함수</span>
+<h3>재귀 함수로 팩토리얼</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def factorial(n):
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">120</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="람다식으로 제곱 람다 square = lambda x: x ** 2
+print(square(6)) 36 " id="code-58">
+<div class="card-head">
+<div>
+<span class="number">058</span>
+<span class="level level-응용">응용</span>
+<span class="category">람다</span>
+<h3>람다식으로 제곱</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>square = lambda x: x ** 2
+print(square(6))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">36</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="리스트 컴프리헨션 리스트 squares = [x ** 2 for x in range(1, 6)]
+print(squares) [1, 4, 9, 16, 25] " id="code-59">
+<div class="card-head">
+<div>
+<span class="number">059</span>
+<span class="level level-응용">응용</span>
+<span class="category">리스트</span>
+<h3>리스트 컴프리헨션</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>squares = [x ** 2 for x in range(1, 6)]
+print(squares)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 4, 9, 16, 25]</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="조건이 있는 리스트 컴프리헨션 리스트 evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens) [2, 4, 6, 8, 10] " id="code-60">
+<div class="card-head">
+<div>
+<span class="number">060</span>
+<span class="level level-응용">응용</span>
+<span class="category">리스트</span>
+<h3>조건이 있는 리스트 컴프리헨션</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[2, 4, 6, 8, 10]</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="중첩 리스트 리스트 matrix = [[1, 2], [3, 4], [5, 6]]
+print(matrix[1][0]) 3 " id="code-61">
+<div class="card-head">
+<div>
+<span class="number">061</span>
+<span class="level level-응용">응용</span>
+<span class="category">리스트</span>
+<h3>중첩 리스트</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>matrix = [[1, 2], [3, 4], [5, 6]]
+print(matrix[1][0])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='enumerate 사용 리스트 fruits = ["사과", "배", "포도"]
+for index, fruit in enumerate(fruits, start=1):
+    print(index, fruit) 1 사과
+2 배
+3 포도 ' id="code-62">
+<div class="card-head">
+<div>
+<span class="number">062</span>
+<span class="level level-응용">응용</span>
+<span class="category">리스트</span>
+<h3>enumerate 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>fruits = ["사과", "배", "포도"]
+for index, fruit in enumerate(fruits, start=1):
+    print(index, fruit)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1 사과
+2 배
+3 포도</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='zip으로 두 리스트 묶기 리스트 names = ["민수", "영희", "철수"]
+scores = [90, 85, 88]
+for name, score in zip(names, scores):
+    print(name, score) 민수 90
+영희 85
+철수 88 ' id="code-63">
+<div class="card-head">
+<div>
+<span class="number">063</span>
+<span class="level level-응용">응용</span>
+<span class="category">리스트</span>
+<h3>zip으로 두 리스트 묶기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>names = ["민수", "영희", "철수"]
+scores = [90, 85, 88]
+for name, score in zip(names, scores):
+    print(name, score)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수 90
+영희 85
+철수 88</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="키 함수로 문자열 길이 정렬 정렬 words = [&quot;python&quot;, &quot;ai&quot;, &quot;data&quot;]
+print(sorted(words, key=len)) ['ai', 'data', 'python'] " id="code-64">
+<div class="card-head">
+<div>
+<span class="number">064</span>
+<span class="level level-응용">응용</span>
+<span class="category">정렬</span>
+<h3>키 함수로 문자열 길이 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>words = ["python", "ai", "data"]
+print(sorted(words, key=len))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['ai', 'data', 'python']</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="딕셔너리 목록 정렬 정렬 students = [
+    {&quot;name&quot;: &quot;민수&quot;, &quot;score&quot;: 88},
+    {&quot;name&quot;: &quot;영희&quot;, &quot;score&quot;: 95}
+]
+result = sorted(students, key=lambda x: x[&quot;score&quot;], reverse=True)
+print(result) [{'name': '영희', 'score': 95}, {'name': '민수', 'score': 88}] " id="code-65">
+<div class="card-head">
+<div>
+<span class="number">065</span>
+<span class="level level-응용">응용</span>
+<span class="category">정렬</span>
+<h3>딕셔너리 목록 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>students = [
+    {"name": "민수", "score": 88},
+    {"name": "영희", "score": 95}
+]
+result = sorted(students, key=lambda x: x["score"], reverse=True)
+print(result)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[{'name': '영희', 'score': 95}, {'name': '민수', 'score': 88}]</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='join으로 문자열 결합 문자열 words = ["파이썬", "데이터", "인공지능"]
+print(" · ".join(words)) 파이썬 · 데이터 · 인공지능 ' id="code-66">
+<div class="card-head">
+<div>
+<span class="number">066</span>
+<span class="level level-응용">응용</span>
+<span class="category">문자열</span>
+<h3>join으로 문자열 결합</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>words = ["파이썬", "데이터", "인공지능"]
+print(" · ".join(words))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">파이썬 · 데이터 · 인공지능</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='문자열 포함 여부 문자열 text = "파이썬 데이터 분석"
+print("데이터" in text)
+print("자바" in text) True
+False ' id="code-67">
+<div class="card-head">
+<div>
+<span class="number">067</span>
+<span class="level level-응용">응용</span>
+<span class="category">문자열</span>
+<h3>문자열 포함 여부</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "파이썬 데이터 분석"
+print("데이터" in text)
+print("자바" in text)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True
+False</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="문자 빈도 계산 문자열 text = &quot;banana&quot;
+counts = {}
+for ch in text:
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts) {'b': 1, 'a': 3, 'n': 2} " id="code-68">
+<div class="card-head">
+<div>
+<span class="number">068</span>
+<span class="level level-응용">응용</span>
+<span class="category">문자열</span>
+<h3>문자 빈도 계산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>text = "banana"
+counts = {}
+for ch in text:
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{'b': 1, 'a': 3, 'n': 2}</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="딕셔너리 컴프리헨션 딕셔너리 squares = {x: x ** 2 for x in range(1, 6)}
+print(squares) {1: 1, 2: 4, 3: 9, 4: 16, 5: 25} " id="code-69">
+<div class="card-head">
+<div>
+<span class="number">069</span>
+<span class="level level-응용">응용</span>
+<span class="category">딕셔너리</span>
+<h3>딕셔너리 컴프리헨션</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>squares = {x: x ** 2 for x in range(1, 6)}
+print(squares)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="딕셔너리 병합 딕셔너리 a = {&quot;국어&quot;: 90, &quot;영어&quot;: 85}
+b = {&quot;수학&quot;: 95}
+merged = a | b
+print(merged) {'국어': 90, '영어': 85, '수학': 95} " id="code-70">
+<div class="card-head">
+<div>
+<span class="number">070</span>
+<span class="level level-응용">응용</span>
+<span class="category">딕셔너리</span>
+<h3>딕셔너리 병합</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a = {"국어": 90, "영어": 85}
+b = {"수학": 95}
+merged = a | b
+print(merged)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{'국어': 90, '영어': 85, '수학': 95}</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="대칭 차집합 집합 a = {1, 2, 3}
+b = {3, 4, 5}
+print(a ^ b) {1, 2, 4, 5} " id="code-71">
+<div class="card-head">
+<div>
+<span class="number">071</span>
+<span class="level level-응용">응용</span>
+<span class="category">집합</span>
+<h3>대칭 차집합</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a = {1, 2, 3}
+b = {3, 4, 5}
+print(a ^ b)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{1, 2, 4, 5}</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='0으로 나누기 예외 처리 예외처리 try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("0으로 나눌 수 없습니다.") 0으로 나눌 수 없습니다. ' id="code-72">
+<div class="card-head">
+<div>
+<span class="number">072</span>
+<span class="level level-응용">응용</span>
+<span class="category">예외처리</span>
+<h3>0으로 나누기 예외 처리</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("0으로 나눌 수 없습니다.")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0으로 나눌 수 없습니다.</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='숫자 입력 예외 처리 예외처리 try:
+    age = int(input("나이: "))
+    print(age)
+except ValueError:
+    print("정수를 입력하세요.") 나이: 15
+15 입력 예시: 15.' id="code-73">
+<div class="card-head">
+<div>
+<span class="number">073</span>
+<span class="level level-응용">응용</span>
+<span class="category">예외처리</span>
+<h3>숫자 입력 예외 처리</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>try:
+    age = int(input("나이: "))
+    print(age)
+except ValueError:
+    print("정수를 입력하세요.")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">나이: 15
+15</pre><p class="output-note">입력 예시: 15.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='finally 사용 예외처리 try:
+    value = int("100")
+    print(value)
+finally:
+    print("작업 종료") 100
+작업 종료 ' id="code-74">
+<div class="card-head">
+<div>
+<span class="number">074</span>
+<span class="level level-응용">응용</span>
+<span class="category">예외처리</span>
+<h3>finally 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>try:
+    value = int("100")
+    print(value)
+finally:
+    print("작업 종료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">100
+작업 종료</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='텍스트 파일 쓰기 파일 with open("memo.txt", "w", encoding="utf-8") as file:
+    file.write("파이썬 파일 저장")
+print("저장 완료") 저장 완료 memo.txt에 내용을 씁니다(같은 이름의 파일은 덮어씁니다).' id="code-75">
+<div class="card-head">
+<div>
+<span class="number">075</span>
+<span class="level level-응용">응용</span>
+<span class="category">파일</span>
+<h3>텍스트 파일 쓰기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>with open("memo.txt", "w", encoding="utf-8") as file:
+    file.write("파이썬 파일 저장")
+print("저장 완료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">저장 완료</pre><p class="output-note">memo.txt에 내용을 씁니다(같은 이름의 파일은 덮어씁니다).</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='텍스트 파일 읽기 파일 with open("memo.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+print(content) 파이썬 파일 저장 실행 전제: 75번을 먼저 실행했습니다.' id="code-76">
+<div class="card-head">
+<div>
+<span class="number">076</span>
+<span class="level level-응용">응용</span>
+<span class="category">파일</span>
+<h3>텍스트 파일 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>with open("memo.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+print(content)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">파이썬 파일 저장</pre><p class="output-note">실행 전제: 75번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='파일에 내용 추가 파일 with open("memo.txt", "a", encoding="utf-8") as file:
+    file.write("\n새로운 줄")  화면에는 출력하지 않고 memo.txt 끝에 새 줄을 추가합니다.' id="code-77">
+<div class="card-head">
+<div>
+<span class="number">077</span>
+<span class="level level-응용">응용</span>
+<span class="category">파일</span>
+<h3>파일에 내용 추가</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>with open("memo.txt", "a", encoding="utf-8") as file:
+    file.write("\n새로운 줄")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">화면 출력 없음</pre><p class="output-note">화면에는 출력하지 않고 memo.txt 끝에 새 줄을 추가합니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='여러 줄 읽기 파일 with open("memo.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip()) 파이썬 파일 저장
+새로운 줄 실행 전제: 75번, 77번을 먼저 실행했습니다.' id="code-78">
+<div class="card-head">
+<div>
+<span class="number">078</span>
+<span class="level level-응용">응용</span>
+<span class="category">파일</span>
+<h3>여러 줄 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>with open("memo.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">파이썬 파일 저장
+새로운 줄</pre><p class="output-note">실행 전제: 75번, 77번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search="math 모듈 사용 모듈 import math
+print(math.sqrt(81))
+print(round(math.pi, 4)) 9.0
+3.1416 " id="code-79">
+<div class="card-head">
+<div>
+<span class="number">079</span>
+<span class="level level-응용">응용</span>
+<span class="category">모듈</span>
+<h3>math 모듈 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import math
+print(math.sqrt(81))
+print(round(math.pi, 4))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">9.0
+3.1416</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="random으로 임의의 정수 모듈 import random
+number = random.randint(1, 6)
+print(number) 4 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-80">
+<div class="card-head">
+<div>
+<span class="number">080</span>
+<span class="level level-응용">응용</span>
+<span class="category">모듈</span>
+<h3>random으로 임의의 정수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+number = random.randint(1, 6)
+print(number)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">4</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='random 선택 모듈 import random
+menu = ["김밥", "라면", "비빔밥"]
+print(random.choice(menu)) 라면 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-81">
+<div class="card-head">
+<div>
+<span class="number">081</span>
+<span class="level level-응용">응용</span>
+<span class="category">모듈</span>
+<h3>random 선택</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+menu = ["김밥", "라면", "비빔밥"]
+print(random.choice(menu))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">라면</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='datetime으로 현재 시각 모듈 from datetime import datetime
+now = datetime.now()
+print(now.strftime("%Y-%m-%d %H:%M")) 2026-12-07 19:41 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-82">
+<div class="card-head">
+<div>
+<span class="number">082</span>
+<span class="level level-응용">응용</span>
+<span class="category">모듈</span>
+<h3>datetime으로 현재 시각</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from datetime import datetime
+now = datetime.now()
+print(now.strftime("%Y-%m-%d %H:%M"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">2026-12-07 19:41</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search="날짜 차이 계산 모듈 from datetime import date
+start = date(2026, 3, 1)
+end = date(2026, 3, 15)
+print((end - start).days) 14 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-83">
+<div class="card-head">
+<div>
+<span class="number">083</span>
+<span class="level level-응용">응용</span>
+<span class="category">모듈</span>
+<h3>날짜 차이 계산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from datetime import date
+start = date(2026, 3, 1)
+end = date(2026, 3, 15)
+print((end - start).days)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">14</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="응용" data-search='간단한 클래스 만들기 클래스 class Student:
+    def __init__(self, name):
+        self.name = name
+
+student = Student("민수")
+print(student.name) 민수 ' id="code-84">
+<div class="card-head">
+<div>
+<span class="number">084</span>
+<span class="level level-응용">응용</span>
+<span class="category">클래스</span>
+<h3>간단한 클래스 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+student = Student("민수")
+print(student.name)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="인스턴스 메서드 클래스 class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+r = Rectangle(4, 5)
+print(r.area()) 20 " id="code-85">
+<div class="card-head">
+<div>
+<span class="number">085</span>
+<span class="level level-응용">응용</span>
+<span class="category">클래스</span>
+<h3>인스턴스 메서드</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+r = Rectangle(4, 5)
+print(r.area())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">20</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='문자열 표현 메서드 클래스 class Book:
+    def __init__(self, title):
+        self.title = title
+
+    def __str__(self):
+        return f"책: {self.title}"
+
+print(Book("데미안")) 책: 데미안 ' id="code-86">
+<div class="card-head">
+<div>
+<span class="number">086</span>
+<span class="level level-응용">응용</span>
+<span class="category">클래스</span>
+<h3>문자열 표현 메서드</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Book:
+    def __init__(self, title):
+        self.title = title
+
+    def __str__(self):
+        return f"책: {self.title}"
+
+print(Book("데미안"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">책: 데미안</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='상속 클래스 class Animal:
+    def sound(self):
+        return "소리"
+
+class Dog(Animal):
+    def sound(self):
+        return "멍멍"
+
+print(Dog().sound()) 멍멍 ' id="code-87">
+<div class="card-head">
+<div>
+<span class="number">087</span>
+<span class="level level-응용">응용</span>
+<span class="category">클래스</span>
+<h3>상속</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Animal:
+    def sound(self):
+        return "소리"
+
+class Dog(Animal):
+    def sound(self):
+        return "멍멍"
+
+print(Dog().sound())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">멍멍</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="클래스 변수 클래스 class Counter:
+    count = 0
+
+    def __init__(self):
+        Counter.count += 1
+
+Counter()
+Counter()
+print(Counter.count) 2 " id="code-88">
+<div class="card-head">
+<div>
+<span class="number">088</span>
+<span class="level level-응용">응용</span>
+<span class="category">클래스</span>
+<h3>클래스 변수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Counter:
+    count = 0
+
+    def __init__(self):
+        Counter.count += 1
+
+Counter()
+Counter()
+print(Counter.count)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">2</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="선형 탐색 알고리즘 numbers = [4, 7, 2, 9, 5]
+target = 9
+position = -1
+for i, value in enumerate(numbers):
+    if value == target:
+        position = i
+        break
+print(position) 3 " id="code-89">
+<div class="card-head">
+<div>
+<span class="number">089</span>
+<span class="level level-응용">응용</span>
+<span class="category">알고리즘</span>
+<h3>선형 탐색</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [4, 7, 2, 9, 5]
+target = 9
+position = -1
+for i, value in enumerate(numbers):
+    if value == target:
+        position = i
+        break
+print(position)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="버블 정렬 알고리즘 numbers = [5, 3, 8, 1]
+for end in range(len(numbers)-1, 0, -1):
+    for i in range(end):
+        if numbers[i] &gt; numbers[i+1]:
+            numbers[i], numbers[i+1] = numbers[i+1], numbers[i]
+print(numbers) [1, 3, 5, 8] " id="code-90">
+<div class="card-head">
+<div>
+<span class="number">090</span>
+<span class="level level-응용">응용</span>
+<span class="category">알고리즘</span>
+<h3>버블 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [5, 3, 8, 1]
+for end in range(len(numbers)-1, 0, -1):
+    for i in range(end):
+        if numbers[i] &gt; numbers[i+1]:
+            numbers[i], numbers[i+1] = numbers[i+1], numbers[i]
+print(numbers)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 3, 5, 8]</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="소수 판별 알고리즘 n = 29
+is_prime = n &gt;= 2
+for i in range(2, int(n ** 0.5) + 1):
+    if n % i == 0:
+        is_prime = False
+        break
+print(is_prime) True " id="code-91">
+<div class="card-head">
+<div>
+<span class="number">091</span>
+<span class="level level-응용">응용</span>
+<span class="category">알고리즘</span>
+<h3>소수 판별</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>n = 29
+is_prime = n &gt;= 2
+for i in range(2, int(n ** 0.5) + 1):
+    if n % i == 0:
+        is_prime = False
+        break
+print(is_prime)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="최대공약수 알고리즘 a, b = 48, 18
+while b:
+    a, b = b, a % b
+print(a) 6 " id="code-92">
+<div class="card-head">
+<div>
+<span class="number">092</span>
+<span class="level level-응용">응용</span>
+<span class="category">알고리즘</span>
+<h3>최대공약수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a, b = 48, 18
+while b:
+    a, b = b, a % b
+print(a)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">6</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search='피보나치 수열 알고리즘 a, b = 0, 1
+for _ in range(10):
+    print(a, end=" ")
+    a, b = b, a + b 0 1 1 2 3 5 8 13 21 34  ' id="code-93">
+<div class="card-head">
+<div>
+<span class="number">093</span>
+<span class="level level-응용">응용</span>
+<span class="category">알고리즘</span>
+<h3>피보나치 수열</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>a, b = 0, 1
+for _ in range(10):
+    print(a, end=" ")
+    a, b = b, a + b</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0 1 1 2 3 5 8 13 21 34 </pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="스택 구현 자료구조 stack = []
+stack.append(&quot;A&quot;)
+stack.append(&quot;B&quot;)
+print(stack.pop())
+print(stack) B
+['A'] " id="code-94">
+<div class="card-head">
+<div>
+<span class="number">094</span>
+<span class="level level-응용">응용</span>
+<span class="category">자료구조</span>
+<h3>스택 구현</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>stack = []
+stack.append("A")
+stack.append("B")
+print(stack.pop())
+print(stack)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">B
+['A']</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="큐 구현 자료구조 from collections import deque
+queue = deque([&quot;A&quot;, &quot;B&quot;])
+queue.append(&quot;C&quot;)
+print(queue.popleft())
+print(queue) A
+deque(['B', 'C']) " id="code-95">
+<div class="card-head">
+<div>
+<span class="number">095</span>
+<span class="level level-응용">응용</span>
+<span class="category">자료구조</span>
+<h3>큐 구현</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from collections import deque
+queue = deque(["A", "B"])
+queue.append("C")
+print(queue.popleft())
+print(queue)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">A
+deque(['B', 'C'])</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="Counter로 빈도 계산 자료구조 from collections import Counter
+words = [&quot;사과&quot;, &quot;배&quot;, &quot;사과&quot;, &quot;포도&quot;, &quot;사과&quot;]
+print(Counter(words)) Counter({'사과': 3, '배': 1, '포도': 1}) " id="code-96">
+<div class="card-head">
+<div>
+<span class="number">096</span>
+<span class="level level-응용">응용</span>
+<span class="category">자료구조</span>
+<h3>Counter로 빈도 계산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from collections import Counter
+words = ["사과", "배", "사과", "포도", "사과"]
+print(Counter(words))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">Counter({'사과': 3, '배': 1, '포도': 1})</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="defaultdict로 그룹화 자료구조 from collections import defaultdict
+groups = defaultdict(list)
+for name, class_no in [(&quot;민수&quot;, 1), (&quot;영희&quot;, 2), (&quot;철수&quot;, 1)]:
+    groups[class_no].append(name)
+print(dict(groups)) {1: ['민수', '철수'], 2: ['영희']} " id="code-97">
+<div class="card-head">
+<div>
+<span class="number">097</span>
+<span class="level level-응용">응용</span>
+<span class="category">자료구조</span>
+<h3>defaultdict로 그룹화</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from collections import defaultdict
+groups = defaultdict(list)
+for name, class_no in [("민수", 1), ("영희", 2), ("철수", 1)]:
+    groups[class_no].append(name)
+print(dict(groups))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{1: ['민수', '철수'], 2: ['영희']}</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="itertools.product 반복도구 from itertools import product
+for item in product([&quot;A&quot;, &quot;B&quot;], [1, 2]):
+    print(item) ('A', 1)
+('A', 2)
+('B', 1)
+('B', 2) " id="code-98">
+<div class="card-head">
+<div>
+<span class="number">098</span>
+<span class="level level-응용">응용</span>
+<span class="category">반복도구</span>
+<h3>itertools.product</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from itertools import product
+for item in product(["A", "B"], [1, 2]):
+    print(item)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">('A', 1)
+('A', 2)
+('B', 1)
+('B', 2)</pre></section>
+</article>
+<article class="example-card" data-level="응용" data-search="itertools.combinations 반복도구 from itertools import combinations
+students = [&quot;민수&quot;, &quot;영희&quot;, &quot;철수&quot;]
+print(list(combinations(students, 2))) [('민수', '영희'), ('민수', '철수'), ('영희', '철수')] " id="code-99">
+<div class="card-head">
+<div>
+<span class="number">099</span>
+<span class="level level-응용">응용</span>
+<span class="category">반복도구</span>
+<h3>itertools.combinations</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from itertools import combinations
+students = ["민수", "영희", "철수"]
+print(list(combinations(students, 2)))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[('민수', '영희'), ('민수', '철수'), ('영희', '철수')]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='CSV 파일 저장 데이터 처리 import csv
+rows = [["이름", "점수"], ["민수", 90], ["영희", 95]]
+with open("scores.csv", "w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.writer(file)
+    writer.writerows(rows)
+print("CSV 저장 완료") CSV 저장 완료 scores.csv를 저장합니다.' id="code-100">
+<div class="card-head">
+<div>
+<span class="number">100</span>
+<span class="level level-실전">실전</span>
+<span class="category">데이터 처리</span>
+<h3>CSV 파일 저장</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import csv
+rows = [["이름", "점수"], ["민수", 90], ["영희", 95]]
+with open("scores.csv", "w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.writer(file)
+    writer.writerows(rows)
+print("CSV 저장 완료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">CSV 저장 완료</pre><p class="output-note">scores.csv를 저장합니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='CSV 파일 읽기 데이터 처리 import csv
+with open("scores.csv", "r", encoding="utf-8-sig") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        print(row["이름"], row["점수"]) 민수 90
+영희 95 실행 전제: 100번을 먼저 실행했습니다.' id="code-101">
+<div class="card-head">
+<div>
+<span class="number">101</span>
+<span class="level level-실전">실전</span>
+<span class="category">데이터 처리</span>
+<h3>CSV 파일 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import csv
+with open("scores.csv", "r", encoding="utf-8-sig") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        print(row["이름"], row["점수"])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">민수 90
+영희 95</pre><p class="output-note">실행 전제: 100번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='JSON 저장 데이터 처리 import json
+data = {"name": "민수", "scores": [90, 88, 95]}
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(data, file, ensure_ascii=False, indent=2)  화면에는 출력하지 않고 student.json을 저장합니다.' id="code-102">
+<div class="card-head">
+<div>
+<span class="number">102</span>
+<span class="level level-실전">실전</span>
+<span class="category">데이터 처리</span>
+<h3>JSON 저장</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import json
+data = {"name": "민수", "scores": [90, 88, 95]}
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(data, file, ensure_ascii=False, indent=2)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">화면 출력 없음</pre><p class="output-note">화면에는 출력하지 않고 student.json을 저장합니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='JSON 읽기 데이터 처리 import json
+with open("student.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
+print(data["scores"]) [90, 88, 95] 실행 전제: 102번을 먼저 실행했습니다.' id="code-103">
+<div class="card-head">
+<div>
+<span class="number">103</span>
+<span class="level level-실전">실전</span>
+<span class="category">데이터 처리</span>
+<h3>JSON 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import json
+with open("student.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
+print(data["scores"])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[90, 88, 95]</pre><p class="output-note">실행 전제: 102번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='폴더 만들기 파일 시스템 from pathlib import Path
+folder = Path("results")
+folder.mkdir(exist_ok=True)
+print(folder.exists()) True 코드에 지정한 폴더를 만듭니다.' id="code-104">
+<div class="card-head">
+<div>
+<span class="number">104</span>
+<span class="level level-실전">실전</span>
+<span class="category">파일 시스템</span>
+<h3>폴더 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from pathlib import Path
+folder = Path("results")
+folder.mkdir(exist_ok=True)
+print(folder.exists())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True</pre><p class="output-note">코드에 지정한 폴더를 만듭니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='폴더의 파일 목록 파일 시스템 from pathlib import Path
+for path in Path(".").glob("*.py"):
+    print(path.name) practice.py
+lesson.py 예시: 현재 폴더에 lesson.py와 practice.py가 있습니다. 파일과 나열 순서는 폴더에 따라 달라집니다.' id="code-105">
+<div class="card-head">
+<div>
+<span class="number">105</span>
+<span class="level level-실전">실전</span>
+<span class="category">파일 시스템</span>
+<h3>폴더의 파일 목록</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from pathlib import Path
+for path in Path(".").glob("*.py"):
+    print(path.name)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">practice.py
+lesson.py</pre><p class="output-note">예시: 현재 폴더에 lesson.py와 practice.py가 있습니다. 파일과 나열 순서는 폴더에 따라 달라집니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='파일 크기 확인 파일 시스템 from pathlib import Path
+path = Path("memo.txt")
+if path.exists():
+    print(path.stat().st_size) 23 75번에서 저장한 UTF-8 memo.txt의 바이트 크기입니다.' id="code-106">
+<div class="card-head">
+<div>
+<span class="number">106</span>
+<span class="level level-실전">실전</span>
+<span class="category">파일 시스템</span>
+<h3>파일 크기 확인</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from pathlib import Path
+path = Path("memo.txt")
+if path.exists():
+    print(path.stat().st_size)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">23</pre><p class="output-note">75번에서 저장한 UTF-8 memo.txt의 바이트 크기입니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search="정규표현식으로 숫자 추출 문자열 import re
+text = &quot;온도는 23도, 습도는 58퍼센트입니다.&quot;
+numbers = re.findall(r&quot;\d+&quot;, text)
+print(numbers) ['23', '58'] " id="code-107">
+<div class="card-head">
+<div>
+<span class="number">107</span>
+<span class="level level-실전">실전</span>
+<span class="category">문자열</span>
+<h3>정규표현식으로 숫자 추출</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import re
+text = "온도는 23도, 습도는 58퍼센트입니다."
+numbers = re.findall(r"\d+", text)
+print(numbers)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['23', '58']</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='이메일 형식 검사 문자열 import re
+email = "student@example.com"
+pattern = r"^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$"
+print(bool(re.match(pattern, email))) True ' id="code-108">
+<div class="card-head">
+<div>
+<span class="number">108</span>
+<span class="level level-실전">실전</span>
+<span class="category">문자열</span>
+<h3>이메일 형식 검사</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import re
+email = "student@example.com"
+pattern = r"^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$"
+print(bool(re.match(pattern, email)))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='SHA-256 해시 보안 import hashlib
+text = "mypassword"
+digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+print(digest) 89e01536ac207279409d4de1e5253e01f4a1769e696db0d6062ca9b8f56767c8 ' id="code-109">
+<div class="card-head">
+<div>
+<span class="number">109</span>
+<span class="level level-실전">실전</span>
+<span class="category">보안</span>
+<h3>SHA-256 해시</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import hashlib
+text = "mypassword"
+digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+print(digest)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">89e01536ac207279409d4de1e5253e01f4a1769e696db0d6062ca9b8f56767c8</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="secrets로 안전한 토큰 보안 import secrets
+token = secrets.token_urlsafe(16)
+print(token) ed1Hm4uUkUhk9vi56j6a1Q 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-110">
+<div class="card-head">
+<div>
+<span class="number">110</span>
+<span class="level level-실전">실전</span>
+<span class="category">보안</span>
+<h3>secrets로 안전한 토큰</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import secrets
+token = secrets.token_urlsafe(16)
+print(token)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">ed1Hm4uUkUhk9vi56j6a1Q</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search="HTML 특수문자 이스케이프 보안 import html
+text = &quot;&lt;script&gt;alert('XSS')&lt;/script&gt;&quot;
+print(html.escape(text)) &amp;lt;script&amp;gt;alert(&amp;#x27;XSS&amp;#x27;)&amp;lt;/script&amp;gt; " id="code-111">
+<div class="card-head">
+<div>
+<span class="number">111</span>
+<span class="level level-실전">실전</span>
+<span class="category">보안</span>
+<h3>HTML 특수문자 이스케이프</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import html
+text = "&lt;script&gt;alert('XSS')&lt;/script&gt;"
+print(html.escape(text))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">&amp;lt;script&amp;gt;alert(&amp;#x27;XSS&amp;#x27;)&amp;lt;/script&amp;gt;</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="평균·중앙값·최빈값 통계 import statistics
+data = [10, 20, 20, 30, 100]
+print(statistics.mean(data))
+print(statistics.median(data))
+print(statistics.mode(data)) 36
+20
+20 " id="code-112">
+<div class="card-head">
+<div>
+<span class="number">112</span>
+<span class="level level-실전">실전</span>
+<span class="category">통계</span>
+<h3>평균·중앙값·최빈값</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import statistics
+data = [10, 20, 20, 30, 100]
+print(statistics.mean(data))
+print(statistics.median(data))
+print(statistics.mode(data))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">36
+20
+20</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="표준편차 통계 import statistics
+data = [70, 75, 80, 85, 90]
+print(round(statistics.pstdev(data), 2)) 7.07 " id="code-113">
+<div class="card-head">
+<div>
+<span class="number">113</span>
+<span class="level level-실전">실전</span>
+<span class="category">통계</span>
+<h3>표준편차</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import statistics
+data = [70, 75, 80, 85, 90]
+print(round(statistics.pstdev(data), 2))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">7.07</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="상관관계 직접 계산 통계 import statistics
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 5, 4, 5]
+mx, my = statistics.mean(x), statistics.mean(y)
+num = sum((a-mx)*(b-my) for a, b in zip(x, y))
+den = (sum((a-mx)**2 for a in x) * sum((b-my)**2 for b in y)) ** 0.5
+print(round(num / den, 3)) 0.775 " id="code-114">
+<div class="card-head">
+<div>
+<span class="number">114</span>
+<span class="level level-실전">실전</span>
+<span class="category">통계</span>
+<h3>상관관계 직접 계산</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import statistics
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 5, 4, 5]
+mx, my = statistics.mean(x), statistics.mean(y)
+num = sum((a-mx)*(b-my) for a, b in zip(x, y))
+den = (sum((a-mx)**2 for a in x) * sum((b-my)**2 for b in y)) ** 0.5
+print(round(num / den, 3))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0.775</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="주사위 1000번 실험 시뮬레이션 import random
+counts = {i: 0 for i in range(1, 7)}
+for _ in range(1000):
+    counts[random.randint(1, 6)] += 1
+print(counts) {1: 153, 2: 166, 3: 179, 4: 168, 5: 176, 6: 158} 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-115">
+<div class="card-head">
+<div>
+<span class="number">115</span>
+<span class="level level-실전">실전</span>
+<span class="category">시뮬레이션</span>
+<h3>주사위 1000번 실험</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+counts = {i: 0 for i in range(1, 7)}
+for _ in range(1000):
+    counts[random.randint(1, 6)] += 1
+print(counts)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{1: 153, 2: 166, 3: 179, 4: 168, 5: 176, 6: 158}</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search="몬테카를로 원주율 시뮬레이션 import random
+inside = 0
+trials = 100000
+for _ in range(trials):
+    x, y = random.random(), random.random()
+    if x*x + y*y &lt;= 1:
+        inside += 1
+print(4 * inside / trials) 3.1414 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-116">
+<div class="card-head">
+<div>
+<span class="number">116</span>
+<span class="level level-실전">실전</span>
+<span class="category">시뮬레이션</span>
+<h3>몬테카를로 원주율</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+inside = 0
+trials = 100000
+for _ in range(trials):
+    x, y = random.random(), random.random()
+    if x*x + y*y &lt;= 1:
+        inside += 1
+print(4 * inside / trials)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3.1414</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='숫자 맞히기 게임 import random
+answer = random.randint(1, 20)
+while True:
+    guess = int(input("1~20: "))
+    if guess == answer:
+        print("정답")
+        break
+    print("더 큼" if guess &lt; answer else "더 작음") 1~20: 4
+정답 입력 예시: 4. 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-117">
+<div class="card-head">
+<div>
+<span class="number">117</span>
+<span class="level level-실전">실전</span>
+<span class="category">게임</span>
+<h3>숫자 맞히기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+answer = random.randint(1, 20)
+while True:
+    guess = int(input("1~20: "))
+    if guess == answer:
+        print("정답")
+        break
+    print("더 큼" if guess &lt; answer else "더 작음")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1~20: 4
+정답</pre><p class="output-note">입력 예시: 4. 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='가위바위보 게임 import random
+choices = ["가위", "바위", "보"]
+computer = random.choice(choices)
+user = "가위"
+if user == computer:
+    result = "무승부"
+elif (user, computer) in [("가위","보"),("바위","가위"),("보","바위")]:
+    result = "승리"
+else:
+    result = "패배"
+print(computer, result) 바위 패배 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-118">
+<div class="card-head">
+<div>
+<span class="number">118</span>
+<span class="level level-실전">실전</span>
+<span class="category">게임</span>
+<h3>가위바위보</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import random
+choices = ["가위", "바위", "보"]
+computer = random.choice(choices)
+user = "가위"
+if user == computer:
+    result = "무승부"
+elif (user, computer) in [("가위","보"),("바위","가위"),("보","바위")]:
+    result = "승리"
+else:
+    result = "패배"
+print(computer, result)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">바위 패배</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='은행 계좌 클래스 객체지향 class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self.balance += amount
+
+    def withdraw(self, amount):
+        if 0 &lt; amount &lt;= self.balance:
+            self.balance -= amount
+            return True
+        return False
+
+account = BankAccount("민수", 10000)
+account.deposit(5000)
+account.withdraw(3000)
+print(account.balance) 12000 ' id="code-119">
+<div class="card-head">
+<div>
+<span class="number">119</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>은행 계좌 클래스</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self.balance += amount
+
+    def withdraw(self, amount):
+        if 0 &lt; amount &lt;= self.balance:
+            self.balance -= amount
+            return True
+        return False
+
+account = BankAccount("민수", 10000)
+account.deposit(5000)
+account.withdraw(3000)
+print(account.balance)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">12000</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='프로퍼티로 값 검증 객체지향 class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value &lt; -273.15:
+            raise ValueError("절대영도보다 낮을 수 없습니다.")
+        self._celsius = value
+
+print(Temperature(25).celsius) 25 ' id="code-120">
+<div class="card-head">
+<div>
+<span class="number">120</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>프로퍼티로 값 검증</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Temperature:
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, value):
+        if value &lt; -273.15:
+            raise ValueError("절대영도보다 낮을 수 없습니다.")
+        self._celsius = value
+
+print(Temperature(25).celsius)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">25</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="추상 기반 다형성 객체지향 class Circle:
+    def area(self):
+        return 3.14 * 2 ** 2
+
+class Square:
+    def area(self):
+        return 4 ** 2
+
+shapes = [Circle(), Square()]
+print([shape.area() for shape in shapes]) [12.56, 16] " id="code-121">
+<div class="card-head">
+<div>
+<span class="number">121</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>추상 기반 다형성</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Circle:
+    def area(self):
+        return 3.14 * 2 ** 2
+
+class Square:
+    def area(self):
+        return 4 ** 2
+
+shapes = [Circle(), Square()]
+print([shape.area() for shape in shapes])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[12.56, 16]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="데이터 클래스 객체지향 from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    score: int
+
+student = Student(&quot;민수&quot;, 95)
+print(student) Student(name='민수', score=95) " id="code-122">
+<div class="card-head">
+<div>
+<span class="number">122</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>데이터 클래스</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    score: int
+
+student = Student("민수", 95)
+print(student)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">Student(name='민수', score=95)</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='클래스 메서드 객체지향 class Person:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Person.count += 1
+
+    @classmethod
+    def total(cls):
+        return cls.count
+
+Person("민수")
+Person("영희")
+print(Person.total()) 2 ' id="code-123">
+<div class="card-head">
+<div>
+<span class="number">123</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>클래스 메서드</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Person:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Person.count += 1
+
+    @classmethod
+    def total(cls):
+        return cls.count
+
+Person("민수")
+Person("영희")
+print(Person.total())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">2</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="정적 메서드 객체지향 class Calculator:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(3, 4)) 7 " id="code-124">
+<div class="card-head">
+<div>
+<span class="number">124</span>
+<span class="level level-실전">실전</span>
+<span class="category">객체지향</span>
+<h3>정적 메서드</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Calculator:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+print(Calculator.add(3, 4))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">7</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='데코레이터 함수 def announce(func):
+    def wrapper():
+        print("시작")
+        func()
+        print("끝")
+    return wrapper
+
+@announce
+def study():
+    print("파이썬 공부")
+
+study() 시작
+파이썬 공부
+끝 ' id="code-125">
+<div class="card-head">
+<div>
+<span class="number">125</span>
+<span class="level level-실전">실전</span>
+<span class="category">함수</span>
+<h3>데코레이터</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def announce(func):
+    def wrapper():
+        print("시작")
+        func()
+        print("끝")
+    return wrapper
+
+@announce
+def study():
+    print("파이썬 공부")
+
+study()</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">시작
+파이썬 공부
+끝</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="클로저 함수 def make_multiplier(n):
+    def multiply(x):
+        return x * n
+    return multiply
+
+double = make_multiplier(2)
+print(double(7)) 14 " id="code-126">
+<div class="card-head">
+<div>
+<span class="number">126</span>
+<span class="level level-실전">실전</span>
+<span class="category">함수</span>
+<h3>클로저</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def make_multiplier(n):
+    def multiply(x):
+        return x * n
+    return multiply
+
+double = make_multiplier(2)
+print(double(7))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">14</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="yield 사용 제너레이터 def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+for value in countdown(5):
+    print(value) 5
+4
+3
+2
+1 " id="code-127">
+<div class="card-head">
+<div>
+<span class="number">127</span>
+<span class="level level-실전">실전</span>
+<span class="category">제너레이터</span>
+<h3>yield 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+for value in countdown(5):
+    print(value)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">5
+4
+3
+2
+1</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="제너레이터 표현식 제너레이터 squares = (x ** 2 for x in range(1000000))
+print(next(squares))
+print(next(squares)) 0
+1 " id="code-128">
+<div class="card-head">
+<div>
+<span class="number">128</span>
+<span class="level level-실전">실전</span>
+<span class="category">제너레이터</span>
+<h3>제너레이터 표현식</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>squares = (x ** 2 for x in range(1000000))
+print(next(squares))
+print(next(squares))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0
+1</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="map 사용 함수형 numbers = [1, 2, 3, 4]
+result = list(map(lambda x: x * 10, numbers))
+print(result) [10, 20, 30, 40] " id="code-129">
+<div class="card-head">
+<div>
+<span class="number">129</span>
+<span class="level level-실전">실전</span>
+<span class="category">함수형</span>
+<h3>map 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [1, 2, 3, 4]
+result = list(map(lambda x: x * 10, numbers))
+print(result)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[10, 20, 30, 40]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="filter 사용 함수형 numbers = [1, 2, 3, 4, 5, 6]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+print(result) [2, 4, 6] " id="code-130">
+<div class="card-head">
+<div>
+<span class="number">130</span>
+<span class="level level-실전">실전</span>
+<span class="category">함수형</span>
+<h3>filter 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [1, 2, 3, 4, 5, 6]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+print(result)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[2, 4, 6]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="reduce 사용 함수형 from functools import reduce
+numbers = [1, 2, 3, 4]
+product = reduce(lambda a, b: a * b, numbers)
+print(product) 24 " id="code-131">
+<div class="card-head">
+<div>
+<span class="number">131</span>
+<span class="level level-실전">실전</span>
+<span class="category">함수형</span>
+<h3>reduce 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from functools import reduce
+numbers = [1, 2, 3, 4]
+product = reduce(lambda a, b: a * b, numbers)
+print(product)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">24</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="이진 탐색 알고리즘 def binary_search(data, target):
+    left, right = 0, len(data) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if data[mid] == target:
+            return mid
+        if data[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+print(binary_search([1,3,5,7,9], 7)) 3 " id="code-132">
+<div class="card-head">
+<div>
+<span class="number">132</span>
+<span class="level level-실전">실전</span>
+<span class="category">알고리즘</span>
+<h3>이진 탐색</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def binary_search(data, target):
+    left, right = 0, len(data) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if data[mid] == target:
+            return mid
+        if data[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+print(binary_search([1,3,5,7,9], 7))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="선택 정렬 알고리즘 data = [64, 25, 12, 22, 11]
+for i in range(len(data)-1):
+    min_index = i
+    for j in range(i+1, len(data)):
+        if data[j] &lt; data[min_index]:
+            min_index = j
+    data[i], data[min_index] = data[min_index], data[i]
+print(data) [11, 12, 22, 25, 64] " id="code-133">
+<div class="card-head">
+<div>
+<span class="number">133</span>
+<span class="level level-실전">실전</span>
+<span class="category">알고리즘</span>
+<h3>선택 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>data = [64, 25, 12, 22, 11]
+for i in range(len(data)-1):
+    min_index = i
+    for j in range(i+1, len(data)):
+        if data[j] &lt; data[min_index]:
+            min_index = j
+    data[i], data[min_index] = data[min_index], data[i]
+print(data)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[11, 12, 22, 25, 64]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="삽입 정렬 알고리즘 data = [5, 2, 4, 6, 1, 3]
+for i in range(1, len(data)):
+    key = data[i]
+    j = i - 1
+    while j &gt;= 0 and data[j] &gt; key:
+        data[j+1] = data[j]
+        j -= 1
+    data[j+1] = key
+print(data) [1, 2, 3, 4, 5, 6] " id="code-134">
+<div class="card-head">
+<div>
+<span class="number">134</span>
+<span class="level level-실전">실전</span>
+<span class="category">알고리즘</span>
+<h3>삽입 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>data = [5, 2, 4, 6, 1, 3]
+for i in range(1, len(data)):
+    key = data[i]
+    j = i - 1
+    while j &gt;= 0 and data[j] &gt; key:
+        data[j+1] = data[j]
+        j -= 1
+    data[j+1] = key
+print(data)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 2, 3, 4, 5, 6]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="병합 정렬 알고리즘 def merge_sort(data):
+    if len(data) &lt;= 1:
+        return data
+    mid = len(data) // 2
+    left = merge_sort(data[:mid])
+    right = merge_sort(data[mid:])
+    result = []
+    while left and right:
+        result.append(left.pop(0) if left[0] &lt; right[0] else right.pop(0))
+    return result + left + right
+
+print(merge_sort([5, 1, 4, 2, 8])) [1, 2, 4, 5, 8] " id="code-135">
+<div class="card-head">
+<div>
+<span class="number">135</span>
+<span class="level level-실전">실전</span>
+<span class="category">알고리즘</span>
+<h3>병합 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def merge_sort(data):
+    if len(data) &lt;= 1:
+        return data
+    mid = len(data) // 2
+    left = merge_sort(data[:mid])
+    right = merge_sort(data[mid:])
+    result = []
+    while left and right:
+        result.append(left.pop(0) if left[0] &lt; right[0] else right.pop(0))
+    return result + left + right
+
+print(merge_sort([5, 1, 4, 2, 8]))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 2, 4, 5, 8]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="퀵 정렬 알고리즘 def quick_sort(data):
+    if len(data) &lt;= 1:
+        return data
+    pivot = data[0]
+    left = [x for x in data[1:] if x &lt;= pivot]
+    right = [x for x in data[1:] if x &gt; pivot]
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+print(quick_sort([5, 3, 8, 1, 2])) [1, 2, 3, 5, 8] " id="code-136">
+<div class="card-head">
+<div>
+<span class="number">136</span>
+<span class="level level-실전">실전</span>
+<span class="category">알고리즘</span>
+<h3>퀵 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def quick_sort(data):
+    if len(data) &lt;= 1:
+        return data
+    pivot = data[0]
+    left = [x for x in data[1:] if x &lt;= pivot]
+    right = [x for x in data[1:] if x &gt; pivot]
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+print(quick_sort([5, 3, 8, 1, 2]))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 2, 3, 5, 8]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="인접 리스트 그래프 그래프 graph = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;C&quot;: [&quot;A&quot;],
+    &quot;D&quot;: [&quot;B&quot;]
+}
+print(graph[&quot;A&quot;]) ['B', 'C'] " id="code-137">
+<div class="card-head">
+<div>
+<span class="number">137</span>
+<span class="level level-실전">실전</span>
+<span class="category">그래프</span>
+<h3>인접 리스트 그래프</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>graph = {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A"],
+    "D": ["B"]
+}
+print(graph["A"])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['B', 'C']</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='너비 우선 탐색 그래프 from collections import deque
+
+graph = {"A":["B","C"], "B":["D"], "C":["E"], "D":[], "E":[]}
+queue = deque(["A"])
+visited = {"A"}
+while queue:
+    node = queue.popleft()
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in visited:
+            visited.add(nxt)
+            queue.append(nxt) A B C D E  ' id="code-138">
+<div class="card-head">
+<div>
+<span class="number">138</span>
+<span class="level level-실전">실전</span>
+<span class="category">그래프</span>
+<h3>너비 우선 탐색</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from collections import deque
+
+graph = {"A":["B","C"], "B":["D"], "C":["E"], "D":[], "E":[]}
+queue = deque(["A"])
+visited = {"A"}
+while queue:
+    node = queue.popleft()
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in visited:
+            visited.add(nxt)
+            queue.append(nxt)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">A B C D E </pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='깊이 우선 탐색 그래프 graph = {"A":["B","C"], "B":["D"], "C":["E"], "D":[], "E":[]}
+visited = set()
+
+def dfs(node):
+    visited.add(node)
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in visited:
+            dfs(nxt)
+
+dfs("A") A B D C E  ' id="code-139">
+<div class="card-head">
+<div>
+<span class="number">139</span>
+<span class="level level-실전">실전</span>
+<span class="category">그래프</span>
+<h3>깊이 우선 탐색</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>graph = {"A":["B","C"], "B":["D"], "C":["E"], "D":[], "E":[]}
+visited = set()
+
+def dfs(node):
+    visited.add(node)
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in visited:
+            dfs(nxt)
+
+dfs("A")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">A B D C E </pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='assert 사용 검증 def divide(a, b):
+    assert b != 0, "b는 0이 아니어야 합니다."
+    return a / b
+
+print(divide(10, 2)) 5.0 ' id="code-140">
+<div class="card-head">
+<div>
+<span class="number">140</span>
+<span class="level level-실전">실전</span>
+<span class="category">검증</span>
+<h3>assert 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def divide(a, b):
+    assert b != 0, "b는 0이 아니어야 합니다."
+    return a / b
+
+print(divide(10, 2))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">5.0</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='unittest 기초 테스트 import unittest
+
+def add(a, b):
+    return a + b
+
+class TestAdd(unittest.TestCase):
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+
+if __name__ == "__main__":
+    unittest.main() .
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-141">
+<div class="card-head">
+<div>
+<span class="number">141</span>
+<span class="level level-실전">실전</span>
+<span class="category">테스트</span>
+<h3>unittest 기초</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import unittest
+
+def add(a, b):
+    return a + b
+
+class TestAdd(unittest.TestCase):
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+
+if __name__ == "__main__":
+    unittest.main()</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='logging 사용 로깅 import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logging.info("프로그램 시작")
+logging.warning("주의가 필요합니다.") INFO: 프로그램 시작
+WARNING: 주의가 필요합니다. ' id="code-142">
+<div class="card-head">
+<div>
+<span class="number">142</span>
+<span class="level level-실전">실전</span>
+<span class="category">로깅</span>
+<h3>logging 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logging.info("프로그램 시작")
+logging.warning("주의가 필요합니다.")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">INFO: 프로그램 시작
+WARNING: 주의가 필요합니다.</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search='argparse 기본 명령행 import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--name", default="사용자")
+args = parser.parse_args()
+print(f"안녕하세요, {args.name}") 안녕하세요, 사용자 명령줄 인자 없이 실행한 결과입니다.' id="code-143">
+<div class="card-head">
+<div>
+<span class="number">143</span>
+<span class="level level-실전">실전</span>
+<span class="category">명령행</span>
+<h3>argparse 기본</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--name", default="사용자")
+args = parser.parse_args()
+print(f"안녕하세요, {args.name}")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">안녕하세요, 사용자</pre><p class="output-note">명령줄 인자 없이 실행한 결과입니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='환경 변수 읽기 환경 import os
+value = os.getenv("APP_MODE", "development")
+print(value) development APP_MODE를 지정하지 않은 경우의 기본값입니다.' id="code-144">
+<div class="card-head">
+<div>
+<span class="number">144</span>
+<span class="level level-실전">실전</span>
+<span class="category">환경</span>
+<h3>환경 변수 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import os
+value = os.getenv("APP_MODE", "development")
+print(value)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">development</pre><p class="output-note">APP_MODE를 지정하지 않은 경우의 기본값입니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search="실행 시간 측정 성능 from time import perf_counter
+start = perf_counter()
+total = sum(range(1_000_000))
+elapsed = perf_counter() - start
+print(total)
+print(round(elapsed, 6)) 499999500000
+0.01826 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-145">
+<div class="card-head">
+<div>
+<span class="number">145</span>
+<span class="level level-실전">실전</span>
+<span class="category">성능</span>
+<h3>실행 시간 측정</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from time import perf_counter
+start = perf_counter()
+total = sum(range(1_000_000))
+elapsed = perf_counter() - start
+print(total)
+print(round(elapsed, 6))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">499999500000
+0.01826</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="실전" data-search='heapq 우선순위 큐 자료구조 import heapq
+heap = []
+for value in [5, 1, 3]:
+    heapq.heappush(heap, value)
+while heap:
+    print(heapq.heappop(heap), end=" ") 1 3 5  ' id="code-146">
+<div class="card-head">
+<div>
+<span class="number">146</span>
+<span class="level level-실전">실전</span>
+<span class="category">자료구조</span>
+<h3>heapq 우선순위 큐</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import heapq
+heap = []
+for value in [5, 1, 3]:
+    heapq.heappush(heap, value)
+while heap:
+    print(heapq.heappop(heap), end=" ")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1 3 5 </pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="bisect로 정렬 상태 유지 자료구조 import bisect
+data = [1, 3, 5, 7]
+bisect.insort(data, 4)
+print(data) [1, 3, 4, 5, 7] " id="code-147">
+<div class="card-head">
+<div>
+<span class="number">147</span>
+<span class="level level-실전">실전</span>
+<span class="category">자료구조</span>
+<h3>bisect로 정렬 상태 유지</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import bisect
+data = [1, 3, 5, 7]
+bisect.insort(data, 4)
+print(data)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 3, 4, 5, 7]</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="lru_cache로 재귀 최적화 캐시 from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n &lt; 2:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(35)) 9227465 " id="code-148">
+<div class="card-head">
+<div>
+<span class="number">148</span>
+<span class="level level-실전">실전</span>
+<span class="category">캐시</span>
+<h3>lru_cache로 재귀 최적화</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fib(n):
+    if n &lt; 2:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(35))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">9227465</pre></section>
+</article>
+<article class="example-card" data-level="실전" data-search="pickle 저장과 읽기 직렬화 import pickle
+data = {&quot;name&quot;: &quot;민수&quot;, &quot;score&quot;: 95}
+with open(&quot;data.pkl&quot;, &quot;wb&quot;) as file:
+    pickle.dump(data, file)
+with open(&quot;data.pkl&quot;, &quot;rb&quot;) as file:
+    loaded = pickle.load(file)
+print(loaded) {'name': '민수', 'score': 95} data.pkl을 저장하고 다시 읽습니다. 신뢰할 수 없는 pickle 파일은 읽지 마세요." id="code-149">
+<div class="card-head">
+<div>
+<span class="number">149</span>
+<span class="level level-실전">실전</span>
+<span class="category">직렬화</span>
+<h3>pickle 저장과 읽기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import pickle
+data = {"name": "민수", "score": 95}
+with open("data.pkl", "wb") as file:
+    pickle.dump(data, file)
+with open("data.pkl", "rb") as file:
+    loaded = pickle.load(file)
+print(loaded)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{'name': '민수', 'score': 95}</pre><p class="output-note">data.pkl을 저장하고 다시 읽습니다. 신뢰할 수 없는 pickle 파일은 읽지 마세요.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='타입 힌트 고급 문법 def average(values: list[float]) -&gt; float:
+    if not values:
+        raise ValueError("빈 리스트입니다.")
+    return sum(values) / len(values)
+
+print(average([80.0, 90.0, 100.0])) 90.0 ' id="code-150">
+<div class="card-head">
+<div>
+<span class="number">150</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>타입 힌트</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def average(values: list[float]) -&gt; float:
+    if not values:
+        raise ValueError("빈 리스트입니다.")
+    return sum(values) / len(values)
+
+print(average([80.0, 90.0, 100.0]))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">90.0</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='제네릭 타입 변수 고급 문법 from typing import TypeVar
+
+T = TypeVar("T")
+
+def first(items: list[T]) -&gt; T:
+    return items[0]
+
+print(first([10, 20, 30])) 10 ' id="code-151">
+<div class="card-head">
+<div>
+<span class="number">151</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>제네릭 타입 변수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from typing import TypeVar
+
+T = TypeVar("T")
+
+def first(items: list[T]) -&gt; T:
+    return items[0]
+
+print(first([10, 20, 30]))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">10</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="Protocol 활용 고급 문법 from typing import Protocol
+
+class HasArea(Protocol):
+    def area(self) -&gt; float: ...
+
+def print_area(shape: HasArea) -&gt; None:
+    print(shape.area())
+
+class Square:
+    def area(self) -&gt; float:
+        return 16.0
+
+print_area(Square()) 16.0 " id="code-152">
+<div class="card-head">
+<div>
+<span class="number">152</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>Protocol 활용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from typing import Protocol
+
+class HasArea(Protocol):
+    def area(self) -&gt; float: ...
+
+def print_area(shape: HasArea) -&gt; None:
+    print(shape.area())
+
+class Square:
+    def area(self) -&gt; float:
+        return 16.0
+
+print_area(Square())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">16.0</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='match 문 고급 문법 command = ("move", 10, 20)
+match command:
+    case ("move", x, y):
+        print(f"{x}, {y}로 이동")
+    case ("stop",):
+        print("정지")
+    case _:
+        print("알 수 없음") 10, 20로 이동 ' id="code-153">
+<div class="card-head">
+<div>
+<span class="number">153</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>match 문</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>command = ("move", 10, 20)
+match command:
+    case ("move", x, y):
+        print(f"{x}, {y}로 이동")
+    case ("stop",):
+        print("정지")
+    case _:
+        print("알 수 없음")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">10, 20로 이동</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='Walrus 연산자 고급 문법 numbers = [1, 2, 3, 4, 5]
+if (count := len(numbers)) &gt; 3:
+    print(f"항목 수: {count}") 항목 수: 5 ' id="code-154">
+<div class="card-head">
+<div>
+<span class="number">154</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>Walrus 연산자</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>numbers = [1, 2, 3, 4, 5]
+if (count := len(numbers)) &gt; 3:
+    print(f"항목 수: {count}")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">항목 수: 5</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="컨텍스트 관리자 클래스 고급 문법 class Timer:
+    def __enter__(self):
+        from time import perf_counter
+        self.start = perf_counter()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        from time import perf_counter
+        print(round(perf_counter() - self.start, 6))
+
+with Timer():
+    sum(range(100000)) 0.001836 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-155">
+<div class="card-head">
+<div>
+<span class="number">155</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>컨텍스트 관리자 클래스</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Timer:
+    def __enter__(self):
+        from time import perf_counter
+        self.start = perf_counter()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        from time import perf_counter
+        print(round(perf_counter() - self.start, 6))
+
+with Timer():
+    sum(range(100000))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0.001836</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='contextmanager 데코레이터 고급 문법 from contextlib import contextmanager
+
+@contextmanager
+def managed_resource():
+    print("자원 열기")
+    try:
+        yield "데이터"
+    finally:
+        print("자원 닫기")
+
+with managed_resource() as value:
+    print(value) 자원 열기
+데이터
+자원 닫기 ' id="code-156">
+<div class="card-head">
+<div>
+<span class="number">156</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>contextmanager 데코레이터</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from contextlib import contextmanager
+
+@contextmanager
+def managed_resource():
+    print("자원 열기")
+    try:
+        yield "데이터"
+    finally:
+        print("자원 닫기")
+
+with managed_resource() as value:
+    print(value)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">자원 열기
+데이터
+자원 닫기</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='사용자 정의 예외 고급 문법 class InvalidScoreError(Exception):
+    pass
+
+def validate_score(score):
+    if not 0 &lt;= score &lt;= 100:
+        raise InvalidScoreError("점수 범위 오류")
+    return score
+
+print(validate_score(95)) 95 ' id="code-157">
+<div class="card-head">
+<div>
+<span class="number">157</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>사용자 정의 예외</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class InvalidScoreError(Exception):
+    pass
+
+def validate_score(score):
+    if not 0 &lt;= score &lt;= 100:
+        raise InvalidScoreError("점수 범위 오류")
+    return score
+
+print(validate_score(95))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">95</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='예외 연결 고급 문법 try:
+    int("abc")
+except ValueError as error:
+    raise RuntimeError("데이터 변환 실패") from error RuntimeError: 데이터 변환 실패 예외 예제: 마지막 오류 메시지를 표시했습니다.' id="code-158">
+<div class="card-head">
+<div>
+<span class="number">158</span>
+<span class="level level-심화">심화</span>
+<span class="category">고급 문법</span>
+<h3>예외 연결</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>try:
+    int("abc")
+except ValueError as error:
+    raise RuntimeError("데이터 변환 실패") from error</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">RuntimeError: 데이터 변환 실패</pre><p class="output-note">예외 예제: 마지막 오류 메시지를 표시했습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search="부분 함수 함수 from functools import partial
+
+def power(base, exponent):
+    return base ** exponent
+
+square = partial(power, exponent=2)
+print(square(7)) 49 " id="code-159">
+<div class="card-head">
+<div>
+<span class="number">159</span>
+<span class="level level-심화">심화</span>
+<span class="category">함수</span>
+<h3>부분 함수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from functools import partial
+
+def power(base, exponent):
+    return base ** exponent
+
+square = partial(power, exponent=2)
+print(square(7))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">49</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='singledispatch 함수 from functools import singledispatch
+
+@singledispatch
+def describe(value):
+    return "기타"
+
+@describe.register
+def _(value: int):
+    return "정수"
+
+@describe.register
+def _(value: str):
+    return "문자열"
+
+print(describe(10), describe("a")) 정수 문자열 ' id="code-160">
+<div class="card-head">
+<div>
+<span class="number">160</span>
+<span class="level level-심화">심화</span>
+<span class="category">함수</span>
+<h3>singledispatch</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from functools import singledispatch
+
+@singledispatch
+def describe(value):
+    return "기타"
+
+@describe.register
+def _(value: int):
+    return "정수"
+
+@describe.register
+def _(value: str):
+    return "문자열"
+
+print(describe(10), describe("a"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">정수 문자열</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="사용자 정의 이터레이터 이터레이터 class CountDown:
+    def __init__(self, start):
+        self.current = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current &lt;= 0:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+print(list(CountDown(5))) [5, 4, 3, 2, 1] " id="code-161">
+<div class="card-head">
+<div>
+<span class="number">161</span>
+<span class="level level-심화">심화</span>
+<span class="category">이터레이터</span>
+<h3>사용자 정의 이터레이터</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class CountDown:
+    def __init__(self, start):
+        self.current = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current &lt;= 0:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+print(list(CountDown(5)))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[5, 4, 3, 2, 1]</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='속성 동적 접근 메타프로그래밍 class Config:
+    debug = True
+    port = 8000
+
+config = Config()
+for name in ["debug", "port"]:
+    print(name, getattr(config, name)) debug True
+port 8000 ' id="code-162">
+<div class="card-head">
+<div>
+<span class="number">162</span>
+<span class="level level-심화">심화</span>
+<span class="category">메타프로그래밍</span>
+<h3>속성 동적 접근</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Config:
+    debug = True
+    port = 8000
+
+config = Config()
+for name in ["debug", "port"]:
+    print(name, getattr(config, name))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">debug True
+port 8000</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='setattr로 속성 설정 메타프로그래밍 class Settings:
+    pass
+
+settings = Settings()
+setattr(settings, "theme", "dark")
+print(settings.theme) dark ' id="code-163">
+<div class="card-head">
+<div>
+<span class="number">163</span>
+<span class="level level-심화">심화</span>
+<span class="category">메타프로그래밍</span>
+<h3>setattr로 속성 설정</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Settings:
+    pass
+
+settings = Settings()
+setattr(settings, "theme", "dark")
+print(settings.theme)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">dark</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='함수 데코레이터에 인자 전달 메타프로그래밍 def repeat(times):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(times):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def hello():
+    print("안녕")
+
+hello() 안녕
+안녕
+안녕 ' id="code-164">
+<div class="card-head">
+<div>
+<span class="number">164</span>
+<span class="level level-심화">심화</span>
+<span class="category">메타프로그래밍</span>
+<h3>함수 데코레이터에 인자 전달</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def repeat(times):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(times):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def hello():
+    print("안녕")
+
+hello()</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">안녕
+안녕
+안녕</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='timeit 비교 성능 import timeit
+list_time = timeit.timeit("[x*x for x in range(1000)]", number=1000)
+loop_time = timeit.timeit("result=[]\nfor x in range(1000): result.append(x*x)", number=1000)
+print(round(list_time, 4), round(loop_time, 4)) 0.0411 0.0459 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-165">
+<div class="card-head">
+<div>
+<span class="number">165</span>
+<span class="level level-심화">심화</span>
+<span class="category">성능</span>
+<h3>timeit 비교</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import timeit
+list_time = timeit.timeit("[x*x for x in range(1000)]", number=1000)
+loop_time = timeit.timeit("result=[]\nfor x in range(1000): result.append(x*x)", number=1000)
+print(round(list_time, 4), round(loop_time, 4))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0.0411 0.0459</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='메모리 효율적인 슬롯 성능 class Point:
+    __slots__ = ("x", "y")
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p = Point(3, 4)
+print(p.x, p.y) 3 4 ' id="code-166">
+<div class="card-head">
+<div>
+<span class="number">166</span>
+<span class="level level-심화">심화</span>
+<span class="category">성능</span>
+<h3>메모리 효율적인 슬롯</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Point:
+    __slots__ = ("x", "y")
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p = Point(3, 4)
+print(p.x, p.y)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">3 4</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="메모리뷰 성능 data = bytearray(b&quot;abcdef&quot;)
+view = memoryview(data)
+view[0] = ord(&quot;A&quot;)
+print(data) bytearray(b'Abcdef') " id="code-167">
+<div class="card-head">
+<div>
+<span class="number">167</span>
+<span class="level level-심화">심화</span>
+<span class="category">성능</span>
+<h3>메모리뷰</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>data = bytearray(b"abcdef")
+view = memoryview(data)
+view[0] = ord("A")
+print(data)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">bytearray(b'Abcdef')</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="ThreadPoolExecutor 병렬 from concurrent.futures import ThreadPoolExecutor
+
+def square(x):
+    return x * x
+
+with ThreadPoolExecutor(max_workers=3) as executor:
+    print(list(executor.map(square, [1, 2, 3, 4]))) [1, 4, 9, 16] " id="code-168">
+<div class="card-head">
+<div>
+<span class="number">168</span>
+<span class="level level-심화">심화</span>
+<span class="category">병렬</span>
+<h3>ThreadPoolExecutor</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from concurrent.futures import ThreadPoolExecutor
+
+def square(x):
+    return x * x
+
+with ThreadPoolExecutor(max_workers=3) as executor:
+    print(list(executor.map(square, [1, 2, 3, 4])))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 4, 9, 16]</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='ProcessPoolExecutor 병렬 from concurrent.futures import ProcessPoolExecutor
+
+def square(x):
+    return x * x
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor() as executor:
+        print(list(executor.map(square, [1, 2, 3, 4]))) [1, 4, 9, 16] 독립된 .py 파일로 실행한 결과입니다.' id="code-169">
+<div class="card-head">
+<div>
+<span class="number">169</span>
+<span class="level level-심화">심화</span>
+<span class="category">병렬</span>
+<h3>ProcessPoolExecutor</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from concurrent.futures import ProcessPoolExecutor
+
+def square(x):
+    return x * x
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor() as executor:
+        print(list(executor.map(square, [1, 2, 3, 4])))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[1, 4, 9, 16]</pre><p class="output-note">독립된 .py 파일로 실행한 결과입니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='asyncio 기본 비동기 import asyncio
+
+async def greet():
+    await asyncio.sleep(1)
+    print("비동기 작업 완료")
+
+asyncio.run(greet()) 비동기 작업 완료 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-170">
+<div class="card-head">
+<div>
+<span class="number">170</span>
+<span class="level level-심화">심화</span>
+<span class="category">비동기</span>
+<h3>asyncio 기본</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import asyncio
+
+async def greet():
+    await asyncio.sleep(1)
+    print("비동기 작업 완료")
+
+asyncio.run(greet())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">비동기 작업 완료</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search="여러 코루틴 동시 실행 비동기 import asyncio
+
+async def task(name, delay):
+    await asyncio.sleep(delay)
+    return name
+
+async def main():
+    result = await asyncio.gather(task(&quot;A&quot;, 1), task(&quot;B&quot;, 0.5))
+    print(result)
+
+asyncio.run(main()) ['A', 'B'] 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-171">
+<div class="card-head">
+<div>
+<span class="number">171</span>
+<span class="level level-심화">심화</span>
+<span class="category">비동기</span>
+<h3>여러 코루틴 동시 실행</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import asyncio
+
+async def task(name, delay):
+    await asyncio.sleep(delay)
+    return name
+
+async def main():
+    result = await asyncio.gather(task("A", 1), task("B", 0.5))
+    print(result)
+
+asyncio.run(main())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['A', 'B']</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='비동기 타임아웃 비동기 import asyncio
+
+async def slow():
+    await asyncio.sleep(2)
+
+async def main():
+    try:
+        await asyncio.wait_for(slow(), timeout=1)
+    except asyncio.TimeoutError:
+        print("시간 초과")
+
+asyncio.run(main()) 시간 초과 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.' id="code-172">
+<div class="card-head">
+<div>
+<span class="number">172</span>
+<span class="level level-심화">심화</span>
+<span class="category">비동기</span>
+<h3>비동기 타임아웃</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import asyncio
+
+async def slow():
+    await asyncio.sleep(2)
+
+async def main():
+    try:
+        await asyncio.wait_for(slow(), timeout=1)
+    except asyncio.TimeoutError:
+        print("시간 초과")
+
+asyncio.run(main())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">시간 초과</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='SQLite 테이블 생성 데이터베이스 import sqlite3
+
+with sqlite3.connect("school.db") as conn:
+    conn.execute("CREATE TABLE IF NOT EXISTS students (name TEXT, score INTEGER)")
+print("테이블 준비 완료") 테이블 준비 완료 ' id="code-173">
+<div class="card-head">
+<div>
+<span class="number">173</span>
+<span class="level level-심화">심화</span>
+<span class="category">데이터베이스</span>
+<h3>SQLite 테이블 생성</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import sqlite3
+
+with sqlite3.connect("school.db") as conn:
+    conn.execute("CREATE TABLE IF NOT EXISTS students (name TEXT, score INTEGER)")
+print("테이블 준비 완료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">테이블 준비 완료</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='SQLite 데이터 삽입 데이터베이스 import sqlite3
+
+with sqlite3.connect("school.db") as conn:
+    conn.execute("INSERT INTO students VALUES (?, ?)", ("민수", 95))
+print("삽입 완료") 삽입 완료 실행 전제: 173번을 먼저 실행했습니다.' id="code-174">
+<div class="card-head">
+<div>
+<span class="number">174</span>
+<span class="level level-심화">심화</span>
+<span class="category">데이터베이스</span>
+<h3>SQLite 데이터 삽입</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import sqlite3
+
+with sqlite3.connect("school.db") as conn:
+    conn.execute("INSERT INTO students VALUES (?, ?)", ("민수", 95))
+print("삽입 완료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">삽입 완료</pre><p class="output-note">실행 전제: 173번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search="SQLite 조회 데이터베이스 import sqlite3
+
+with sqlite3.connect(&quot;school.db&quot;) as conn:
+    rows = conn.execute(&quot;SELECT name, score FROM students WHERE score &gt;= ?&quot;, (90,))
+    for row in rows:
+        print(row) ('민수', 95) 실행 전제: 173번, 174번을 먼저 실행했습니다." id="code-175">
+<div class="card-head">
+<div>
+<span class="number">175</span>
+<span class="level level-심화">심화</span>
+<span class="category">데이터베이스</span>
+<h3>SQLite 조회</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import sqlite3
+
+with sqlite3.connect("school.db") as conn:
+    rows = conn.execute("SELECT name, score FROM students WHERE score &gt;= ?", (90,))
+    for row in rows:
+        print(row)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">('민수', 95)</pre><p class="output-note">실행 전제: 173번, 174번을 먼저 실행했습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='urllib로 웹 문서 요청 네트워크 from urllib.request import urlopen
+
+with urlopen("https://example.com", timeout=5) as response:
+    print(response.status)
+    print(response.read(60).decode("utf-8", errors="ignore")) 응답에 성공하면 HTTP 상태 코드와 응답 본문의 앞 60바이트를 출력합니다. 실제 내용은 서버 응답에 따라 달라집니다. 외부 서버에 접속하지 않아 실행 결과는 확인하지 않았습니다.' id="code-176">
+<div class="card-head">
+<div>
+<span class="number">176</span>
+<span class="level level-심화">심화</span>
+<span class="category">네트워크</span>
+<h3>urllib로 웹 문서 요청</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from urllib.request import urlopen
+
+with urlopen("https://example.com", timeout=5) as response:
+    print(response.status)
+    print(response.read(60).decode("utf-8", errors="ignore"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>출력 형식</h4><pre class="result">응답에 성공하면 HTTP 상태 코드와 응답 본문의 앞 60바이트를 출력합니다. 실제 내용은 서버 응답에 따라 달라집니다.</pre><p class="output-note">외부 서버에 접속하지 않아 실행 결과는 확인하지 않았습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='URL 인코딩 네트워크 from urllib.parse import urlencode
+params = {"q": "파이썬 데이터", "page": 1}
+print(urlencode(params)) q=%ED%8C%8C%EC%9D%B4%EC%8D%AC+%EB%8D%B0%EC%9D%B4%ED%84%B0&amp;page=1 ' id="code-177">
+<div class="card-head">
+<div>
+<span class="number">177</span>
+<span class="level level-심화">심화</span>
+<span class="category">네트워크</span>
+<h3>URL 인코딩</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from urllib.parse import urlencode
+params = {"q": "파이썬 데이터", "page": 1}
+print(urlencode(params))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">q=%ED%8C%8C%EC%9D%B4%EC%8D%AC+%EB%8D%B0%EC%9D%B4%ED%84%B0&amp;page=1</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='트라이 자료구조 데이터 구조 class Trie:
+    def __init__(self):
+        self.root = {}
+
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {})
+        node["$"] = True
+
+    def contains(self, word):
+        node = self.root
+        for ch in word:
+            if ch not in node:
+                return False
+            node = node[ch]
+        return "$" in node
+
+trie = Trie()
+trie.insert("python")
+print(trie.contains("python")) True ' id="code-178">
+<div class="card-head">
+<div>
+<span class="number">178</span>
+<span class="level level-심화">심화</span>
+<span class="category">데이터 구조</span>
+<h3>트라이 자료구조</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Trie:
+    def __init__(self):
+        self.root = {}
+
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {})
+        node["$"] = True
+
+    def contains(self, word):
+        node = self.root
+        for ch in word:
+            if ch not in node:
+                return False
+            node = node[ch]
+        return "$" in node
+
+trie = Trie()
+trie.insert("python")
+print(trie.contains("python"))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="동적 계획법 배낭 문제 알고리즘 weights = [2, 3, 4]
+values = [3, 4, 5]
+capacity = 5
+dp = [0] * (capacity + 1)
+for w, v in zip(weights, values):
+    for c in range(capacity, w - 1, -1):
+        dp[c] = max(dp[c], dp[c-w] + v)
+print(dp[capacity]) 7 " id="code-179">
+<div class="card-head">
+<div>
+<span class="number">179</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>동적 계획법 배낭 문제</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>weights = [2, 3, 4]
+values = [3, 4, 5]
+capacity = 5
+dp = [0] * (capacity + 1)
+for w, v in zip(weights, values):
+    for c in range(capacity, w - 1, -1):
+        dp[c] = max(dp[c], dp[c-w] + v)
+print(dp[capacity])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">7</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="최장 증가 부분 수열 알고리즘 data = [10, 20, 10, 30, 20, 50]
+dp = [1] * len(data)
+for i in range(len(data)):
+    for j in range(i):
+        if data[j] &lt; data[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+print(max(dp)) 4 " id="code-180">
+<div class="card-head">
+<div>
+<span class="number">180</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>최장 증가 부분 수열</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>data = [10, 20, 10, 30, 20, 50]
+dp = [1] * len(data)
+for i in range(len(data)):
+    for j in range(i):
+        if data[j] &lt; data[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+print(max(dp))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">4</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="다익스트라 최단 경로 알고리즘 import heapq
+
+graph = {
+    &quot;A&quot;: [(&quot;B&quot;, 2), (&quot;C&quot;, 5)],
+    &quot;B&quot;: [(&quot;C&quot;, 1)],
+    &quot;C&quot;: []
+}
+dist = {node: float(&quot;inf&quot;) for node in graph}
+dist[&quot;A&quot;] = 0
+heap = [(0, &quot;A&quot;)]
+while heap:
+    cost, node = heapq.heappop(heap)
+    if cost &gt; dist[node]:
+        continue
+    for nxt, weight in graph[node]:
+        new_cost = cost + weight
+        if new_cost &lt; dist[nxt]:
+            dist[nxt] = new_cost
+            heapq.heappush(heap, (new_cost, nxt))
+print(dist) {'A': 0, 'B': 2, 'C': 3} " id="code-181">
+<div class="card-head">
+<div>
+<span class="number">181</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>다익스트라 최단 경로</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import heapq
+
+graph = {
+    "A": [("B", 2), ("C", 5)],
+    "B": [("C", 1)],
+    "C": []
+}
+dist = {node: float("inf") for node in graph}
+dist["A"] = 0
+heap = [(0, "A")]
+while heap:
+    cost, node = heapq.heappop(heap)
+    if cost &gt; dist[node]:
+        continue
+    for nxt, weight in graph[node]:
+        new_cost = cost + weight
+        if new_cost &lt; dist[nxt]:
+            dist[nxt] = new_cost
+            heapq.heappush(heap, (new_cost, nxt))
+print(dist)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">{'A': 0, 'B': 2, 'C': 3}</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="위상 정렬 알고리즘 from collections import deque
+
+graph = {&quot;A&quot;:[&quot;C&quot;], &quot;B&quot;:[&quot;C&quot;], &quot;C&quot;:[&quot;D&quot;], &quot;D&quot;:[]}
+indegree = {node: 0 for node in graph}
+for node in graph:
+    for nxt in graph[node]:
+        indegree[nxt] += 1
+queue = deque([n for n in graph if indegree[n] == 0])
+order = []
+while queue:
+    node = queue.popleft()
+    order.append(node)
+    for nxt in graph[node]:
+        indegree[nxt] -= 1
+        if indegree[nxt] == 0:
+            queue.append(nxt)
+print(order) ['A', 'B', 'C', 'D'] " id="code-182">
+<div class="card-head">
+<div>
+<span class="number">182</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>위상 정렬</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from collections import deque
+
+graph = {"A":["C"], "B":["C"], "C":["D"], "D":[]}
+indegree = {node: 0 for node in graph}
+for node in graph:
+    for nxt in graph[node]:
+        indegree[nxt] += 1
+queue = deque([n for n in graph if indegree[n] == 0])
+order = []
+while queue:
+    node = queue.popleft()
+    order.append(node)
+    for nxt in graph[node]:
+        indegree[nxt] -= 1
+        if indegree[nxt] == 0:
+            queue.append(nxt)
+print(order)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">['A', 'B', 'C', 'D']</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="Union-Find 알고리즘 parent = list(range(5))
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra != rb:
+        parent[rb] = ra
+
+union(0, 1)
+union(1, 2)
+print(find(0) == find(2)) True " id="code-183">
+<div class="card-head">
+<div>
+<span class="number">183</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>Union-Find</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>parent = list(range(5))
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra != rb:
+        parent[rb] = ra
+
+union(0, 1)
+union(1, 2)
+print(find(0) == find(2))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">True</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="에라토스테네스의 체 알고리즘 n = 50
+is_prime = [True] * (n + 1)
+is_prime[0] = is_prime[1] = False
+for i in range(2, int(n ** 0.5) + 1):
+    if is_prime[i]:
+        for multiple in range(i*i, n+1, i):
+            is_prime[multiple] = False
+print([i for i, value in enumerate(is_prime) if value]) [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] " id="code-184">
+<div class="card-head">
+<div>
+<span class="number">184</span>
+<span class="level level-심화">심화</span>
+<span class="category">알고리즘</span>
+<h3>에라토스테네스의 체</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>n = 50
+is_prime = [True] * (n + 1)
+is_prime[0] = is_prime[1] = False
+for i in range(2, int(n ** 0.5) + 1):
+    if is_prime[i]:
+        for multiple in range(i*i, n+1, i):
+            is_prime[multiple] = False
+print([i for i, value in enumerate(is_prime) if value])</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="뉴턴 방법으로 제곱근 수치 def sqrt_newton(value, tolerance=1e-10):
+    guess = value / 2
+    while abs(guess * guess - value) &gt; tolerance:
+        guess = (guess + value / guess) / 2
+    return guess
+
+print(sqrt_newton(2)) 1.4142135623746899 " id="code-185">
+<div class="card-head">
+<div>
+<span class="number">185</span>
+<span class="level level-심화">심화</span>
+<span class="category">수치</span>
+<h3>뉴턴 방법으로 제곱근</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def sqrt_newton(value, tolerance=1e-10):
+    guess = value / 2
+    while abs(guess * guess - value) &gt; tolerance:
+        guess = (guess + value / guess) / 2
+    return guess
+
+print(sqrt_newton(2))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">1.4142135623746899</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="사다리꼴 적분 수치 def integrate(f, a, b, n=1000):
+    h = (b - a) / n
+    total = (f(a) + f(b)) / 2
+    for i in range(1, n):
+        total += f(a + i * h)
+    return total * h
+
+print(integrate(lambda x: x**2, 0, 1)) 0.33333349999999995 " id="code-186">
+<div class="card-head">
+<div>
+<span class="number">186</span>
+<span class="level level-심화">심화</span>
+<span class="category">수치</span>
+<h3>사다리꼴 적분</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def integrate(f, a, b, n=1000):
+    h = (b - a) / n
+    total = (f(a) + f(b)) / 2
+    for i in range(1, n):
+        total += f(a + i * h)
+    return total * h
+
+print(integrate(lambda x: x**2, 0, 1))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0.33333349999999995</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="오일러 방법 미분방정식 수치 def euler(f, x0, y0, h, steps):
+    x, y = x0, y0
+    for _ in range(steps):
+        y += h * f(x, y)
+        x += h
+    return x, y
+
+x, y = euler(lambda x, y: y, 0, 1, 0.1, 10)
+print(x, y) 0.9999999999999999 2.5937424601 " id="code-187">
+<div class="card-head">
+<div>
+<span class="number">187</span>
+<span class="level level-심화">심화</span>
+<span class="category">수치</span>
+<h3>오일러 방법 미분방정식</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def euler(f, x0, y0, h, steps):
+    x, y = x0, y0
+    for _ in range(steps):
+        y += h * f(x, y)
+        x += h
+    return x, y
+
+x, y = euler(lambda x, y: y, 0, 1, 0.1, 10)
+print(x, y)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">0.9999999999999999 2.5937424601</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="행렬 곱셈 직접 구현 수치 A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+result = [[sum(A[i][k] * B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+print(result) [[19, 22], [43, 50]] " id="code-188">
+<div class="card-head">
+<div>
+<span class="number">188</span>
+<span class="level level-심화">심화</span>
+<span class="category">수치</span>
+<h3>행렬 곱셈 직접 구현</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+result = [[sum(A[i][k] * B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+print(result)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">[[19, 22], [43, 50]]</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="전략 패턴 설계 class Discount:
+    def apply(self, price):
+        return price
+
+class StudentDiscount:
+    def apply(self, price):
+        return price * 0.8
+
+class Order:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def total(self, price):
+        return self.strategy.apply(price)
+
+print(Order(StudentDiscount()).total(10000)) 8000.0 " id="code-189">
+<div class="card-head">
+<div>
+<span class="number">189</span>
+<span class="level level-심화">심화</span>
+<span class="category">설계</span>
+<h3>전략 패턴</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Discount:
+    def apply(self, price):
+        return price
+
+class StudentDiscount:
+    def apply(self, price):
+        return price * 0.8
+
+class Order:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def total(self, price):
+        return self.strategy.apply(price)
+
+print(Order(StudentDiscount()).total(10000))</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">8000.0</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='옵저버 패턴 설계 class Subject:
+    def __init__(self):
+        self.observers = []
+
+    def subscribe(self, observer):
+        self.observers.append(observer)
+
+    def notify(self, message):
+        for observer in self.observers:
+            observer(message)
+
+subject = Subject()
+subject.subscribe(lambda m: print("알림:", m))
+subject.notify("새 데이터") 알림: 새 데이터 ' id="code-190">
+<div class="card-head">
+<div>
+<span class="number">190</span>
+<span class="level level-심화">심화</span>
+<span class="category">설계</span>
+<h3>옵저버 패턴</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Subject:
+    def __init__(self):
+        self.observers = []
+
+    def subscribe(self, observer):
+        self.observers.append(observer)
+
+    def notify(self, message):
+        for observer in self.observers:
+            observer(message)
+
+subject = Subject()
+subject.subscribe(lambda m: print("알림:", m))
+subject.notify("새 데이터")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">알림: 새 데이터</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='팩토리 함수 설계 class Dog:
+    def speak(self): return "멍멍"
+
+class Cat:
+    def speak(self): return "야옹"
+
+def create_animal(kind):
+    classes = {"dog": Dog, "cat": Cat}
+    return classes[kind]()
+
+print(create_animal("cat").speak()) 야옹 ' id="code-191">
+<div class="card-head">
+<div>
+<span class="number">191</span>
+<span class="level level-심화">심화</span>
+<span class="category">설계</span>
+<h3>팩토리 함수</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>class Dog:
+    def speak(self): return "멍멍"
+
+class Cat:
+    def speak(self): return "야옹"
+
+def create_animal(kind):
+    classes = {"dog": Dog, "cat": Cat}
+    return classes[kind]()
+
+print(create_animal("cat").speak())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">야옹</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='mock으로 의존성 대체 테스트 from unittest.mock import Mock
+
+service = Mock()
+service.get_score.return_value = 95
+print(service.get_score("민수"))
+service.get_score.assert_called_once_with("민수") 95 ' id="code-192">
+<div class="card-head">
+<div>
+<span class="number">192</span>
+<span class="level level-심화">심화</span>
+<span class="category">테스트</span>
+<h3>mock으로 의존성 대체</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from unittest.mock import Mock
+
+service = Mock()
+service.get_score.return_value = 95
+print(service.get_score("민수"))
+service.get_score.assert_called_once_with("민수")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">95</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='임시 파일 테스트 테스트 from tempfile import NamedTemporaryFile
+
+with NamedTemporaryFile(mode="w+", encoding="utf-8", delete=True) as file:
+    file.write("테스트 데이터")
+    file.seek(0)
+    print(file.read()) 테스트 데이터 ' id="code-193">
+<div class="card-head">
+<div>
+<span class="number">193</span>
+<span class="level level-심화">심화</span>
+<span class="category">테스트</span>
+<h3>임시 파일 테스트</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from tempfile import NamedTemporaryFile
+
+with NamedTemporaryFile(mode="w+", encoding="utf-8", delete=True) as file:
+    file.write("테스트 데이터")
+    file.seek(0)
+    print(file.read())</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">테스트 데이터</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search="cProfile 사용 프로파일링 import cProfile
+
+def work():
+    return sum(i*i for i in range(100000))
+
+cProfile.run(&quot;work()&quot;)          100006 function calls in 0.028 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.028    0.028 &lt;string&gt;:1(&lt;module&gt;)
+        1    0.000    0.000    0.028    0.028 example.py:3(work)
+   100001    0.012    0.000    0.012    0.000 example.py:4(&lt;genexpr&gt;)
+        1    0.000    0.000    0.028    0.028 {built-in method builtins.exec}
+        1    0.016    0.016    0.028    0.028 {built-in method builtins.sum}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+ 실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다." id="code-194">
+<div class="card-head">
+<div>
+<span class="number">194</span>
+<span class="level level-심화">심화</span>
+<span class="category">프로파일링</span>
+<h3>cProfile 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import cProfile
+
+def work():
+    return sum(i*i for i in range(100000))
+
+cProfile.run("work()")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">         100006 function calls in 0.028 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.028    0.028 &lt;string&gt;:1(&lt;module&gt;)
+        1    0.000    0.000    0.028    0.028 example.py:3(work)
+   100001    0.012    0.000    0.012    0.000 example.py:4(&lt;genexpr&gt;)
+        1    0.000    0.000    0.028    0.028 {built-in method builtins.exec}
+        1    0.016    0.016    0.028    0.028 {built-in method builtins.sum}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+</pre><p class="output-note">실행 예시이며 실행할 때 값·시간 또는 표시 순서가 달라질 수 있습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='파일 로그 저장 로깅 import logging
+logging.basicConfig(
+    filename="app.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    encoding="utf-8"
+)
+logging.info("프로그램 시작")  화면에는 출력하지 않고 app.log에 기록합니다.' id="code-195">
+<div class="card-head">
+<div>
+<span class="number">195</span>
+<span class="level level-심화">심화</span>
+<span class="category">로깅</span>
+<h3>파일 로그 저장</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import logging
+logging.basicConfig(
+    filename="app.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    encoding="utf-8"
+)
+logging.info("프로그램 시작")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">화면 출력 없음</pre><p class="output-note">화면에는 출력하지 않고 app.log에 기록합니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='configparser 설정 파일 설정 import configparser
+
+config = configparser.ConfigParser()
+config["APP"] = {"theme": "dark", "font_size": "14"}
+with open("settings.ini", "w", encoding="utf-8") as file:
+    config.write(file)
+print("설정 저장") 설정 저장 settings.ini를 저장합니다.' id="code-196">
+<div class="card-head">
+<div>
+<span class="number">196</span>
+<span class="level level-심화">심화</span>
+<span class="category">설정</span>
+<h3>configparser 설정 파일</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import configparser
+
+config = configparser.ConfigParser()
+config["APP"] = {"theme": "dark", "font_size": "14"}
+with open("settings.ini", "w", encoding="utf-8") as file:
+    config.write(file)
+print("설정 저장")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">설정 저장</pre><p class="output-note">settings.ini를 저장합니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='zip 파일 만들기 압축 from zipfile import ZipFile
+
+with ZipFile("backup.zip", "w") as zip_file:
+    zip_file.write("memo.txt")
+print("압축 완료") 압축 완료 75번에서 만든 memo.txt를 backup.zip에 넣습니다.' id="code-197">
+<div class="card-head">
+<div>
+<span class="number">197</span>
+<span class="level level-심화">심화</span>
+<span class="category">압축</span>
+<h3>zip 파일 만들기</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from zipfile import ZipFile
+
+with ZipFile("backup.zip", "w") as zip_file:
+    zip_file.write("memo.txt")
+print("압축 완료")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">압축 완료</pre><p class="output-note">75번에서 만든 memo.txt를 backup.zip에 넣습니다.</p></section>
+</article>
+<article class="example-card" data-level="심화" data-search='HMAC 무결성 검증 암호학 기초 import hmac
+import hashlib
+
+key = b"secret-key"
+message = b"important data"
+signature = hmac.new(key, message, hashlib.sha256).hexdigest()
+print(signature) 69cbe1e0f3d324f2ab7c04712852d9af4de87337ded26f0ab838e5d4006cc3f5 ' id="code-198">
+<div class="card-head">
+<div>
+<span class="number">198</span>
+<span class="level level-심화">심화</span>
+<span class="category">암호학 기초</span>
+<h3>HMAC 무결성 검증</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>import hmac
+import hashlib
+
+key = b"secret-key"
+message = b"important data"
+signature = hmac.new(key, message, hashlib.sha256).hexdigest()
+print(signature)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">69cbe1e0f3d324f2ab7c04712852d9af4de87337ded26f0ab838e5d4006cc3f5</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='HTMLParser 사용 파싱 from html.parser import HTMLParser
+
+class TitleParser(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            print("제목 태그 발견")
+
+parser = TitleParser()
+parser.feed("&lt;h1&gt;파이썬&lt;/h1&gt;") 제목 태그 발견 ' id="code-199">
+<div class="card-head">
+<div>
+<span class="number">199</span>
+<span class="level level-심화">심화</span>
+<span class="category">파싱</span>
+<h3>HTMLParser 사용</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>from html.parser import HTMLParser
+
+class TitleParser(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            print("제목 태그 발견")
+
+parser = TitleParser()
+parser.feed("&lt;h1&gt;파이썬&lt;/h1&gt;")</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">제목 태그 발견</pre></section>
+</article>
+<article class="example-card" data-level="심화" data-search='docstring 작성 문서화 def area(width: float, height: float) -&gt; float:
+    """직사각형의 넓이를 반환한다.
+
+    Args:
+        width: 가로 길이
+        height: 세로 길이
+    """
+    return width * height
+
+print(area.__doc__) 직사각형의 넓이를 반환한다.
+
+Args:
+    width: 가로 길이
+    height: 세로 길이
+ ' id="code-200">
+<div class="card-head">
+<div>
+<span class="number">200</span>
+<span class="level level-심화">심화</span>
+<span class="category">문서화</span>
+<h3>docstring 작성</h3>
+</div>
+<button class="copy-btn" onclick="copyCode(this)">코드 복사</button>
+</div>
+<pre><code>def area(width: float, height: float) -&gt; float:
+    """직사각형의 넓이를 반환한다.
+
+    Args:
+        width: 가로 길이
+        height: 세로 길이
+    """
+    return width * height
+
+print(area.__doc__)</code></pre>
+<section aria-label="실행 결과" class="output-block"><h4>실행 결과</h4><pre class="result">직사각형의 넓이를 반환한다.
+
+Args:
+    width: 가로 길이
+    height: 세로 길이
+</pre></section>
+</article>
+</main>
+<footer>파이썬 기초·응용·실전·심화 200개 예시 코드 학습 자료</footer>
+<script>
+let fontScale = 1;
+function copyCode(button) {
+  const code = button.closest(".example-card").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const old = button.textContent;
+    button.textContent = "복사 완료";
+    setTimeout(() => button.textContent = old, 1200);
+  });
+}
+function filterCards() {
+  const keyword = document.getElementById("search").value.trim().toLowerCase();
+  const level = document.getElementById("levelFilter").value;
+  const cards = document.querySelectorAll(".example-card");
+  let count = 0;
+  cards.forEach(card => {
+    const matchesText = card.dataset.search.toLowerCase().includes(keyword);
+    const matchesLevel = level === "전체" || card.dataset.level === level;
+    const show = matchesText && matchesLevel;
+    card.classList.toggle("hidden", !show);
+    if (show) count++;
+  });
+  document.getElementById("visibleCount").textContent = count + "개 표시";
+}
+function changeFont(delta) {
+  fontScale = Math.max(0.85, Math.min(1.35, fontScale + delta * 0.1));
+  document.querySelector("main").style.fontSize = fontScale + "rem";
+}
+function expandAll() {
+  document.getElementById("search").value = "";
+  document.getElementById("levelFilter").value = "전체";
+  filterCards();
+}
+
+function jumpToCode(id) {
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.style.outline = "3px solid #7aa7e8";
+    setTimeout(() => target.style.outline = "", 1400);
+  }
+}
+
+</script>
+</body>
+</html>

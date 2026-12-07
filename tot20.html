@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Python 한 줄 코딩 1~20</title><style>*{box-sizing:border-box}body{margin:0;background:#eef4fb;color:#162438;font:16px/1.65 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:24px 14px}h1{line-height:1.25;color:#123c72}nav a{display:inline-block;padding:5px 12px;margin:3px;color:#164b9c;background:white;border:1px solid #d4e1f0;border-radius:8px}.quiz{background:white;border:1px solid #dbe4ef;border-radius:14px;padding:clamp(12px,3vw,24px);margin:14px 0}h2{font-size:1.18rem;margin:0 0 .5rem}pre{background:#182437;color:#f4f8ff;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;align-items:start;gap:12px}.row input{flex:1;min-width:0;border:1px solid #c6d3e6;border-radius:8px;font:inherit;padding:8px 12px}.row button{padding:9px 14px;border:0;border-radius:8px;background:#245ae5;color:white;font:inherit;font-weight:700;cursor:pointer}.status{margin:5px 0;min-height:1.5em}.status[data-ok=true]{color:#126038}.status[data-ok=false]{color:#9c2c23}summary{background:#f3f6f9;padding:10px;border-radius:8px;cursor:pointer}.box,.point{padding:10px 12px;background:#f3f7fd;margin-top:8px;border-left:3px solid #5281c3;white-space:pre-line}.point{background:#fff8e5;border-color:#d89e2c}</style></head><body><main><h1>Python 한 줄 코딩 · 출력 결과 예측</h1><p>코드를 읽고 출력 결과를 입력한 뒤 채점하세요. 문자열의 작은따옴표와 큰따옴표 차이, 값 사이의 공백은 채점에 영향을 주지 않습니다.</p><nav aria-label="문항 바로가기"><a href="#q1">1~5번</a><a href="#q6">6~10번</a><a href="#q11">11~15번</a><a href="#q16">16~20번</a></nav><div class="quiz" id="q1">
+<h2>① *args + sum()</h2>
+<pre>print((lambda *a:sum(a))(10,20,30))</pre>
+<form class="grade"><div class="row"><input aria-label="1번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>60</pre>
+</div>
+<div class="box">
+<b>실행 과정</b>
+
+① lambda 함수 생성
+
+② *a
+
+↓
+
+(10,20,30)
+
+③ sum()
+
+↓
+
+10+20+30
+
+↓
+
+60
+
+</div>
+<div class="point">
+<b>핵심</b>
+
+*args는 tuple이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q2">
+<h2>② map() + lambda</h2>
+<pre>print(list(map(lambda x:x*2,(1,2,3))))</pre>
+<form class="grade"><div class="row"><input aria-label="2번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[2, 4, 6]</pre>
+</div>
+<div class="box">
+
+map()
+
+↓
+
+모든 원소에
+
+lambda 적용
+
+1→2
+
+2→4
+
+3→6
+
+</div>
+<div class="point">
+
+map()은
+
+반복 가능한 객체(iterator)를 반환한다.
+
+</div>
+</details>
+</div><div class="quiz" id="q3">
+<h2>③ enumerate()</h2>
+<pre>print(list(enumerate("ABC",1)))</pre>
+<form class="grade"><div class="row"><input aria-label="3번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, 'A'), (2, 'B'), (3, 'C')]</pre>
+</div>
+<div class="box">
+
+enumerate()
+
+↓
+
+번호를 붙인다.
+
+시작 번호는
+
+1
+
+</div>
+<div class="point">
+
+기본 시작 번호는
+
+0이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q4">
+<h2>④ zip()</h2>
+<pre>print(list(zip((10,20,30),"ABC")))</pre>
+<form class="grade"><div class="row"><input aria-label="4번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(10, 'A'), (20, 'B'), (30, 'C')]</pre>
+</div>
+<div class="box">
+
+zip()
+
+↓
+
+같은 위치끼리 묶는다.
+
+10 ↔ A
+
+20 ↔ B
+
+30 ↔ C
+
+</div>
+<div class="point">
+
+zip()은
+
+가장 짧은 iterable 길이에 맞춘다.
+
+</div>
+</details>
+</div><div class="quiz" id="q5">
+<h2>⑤ zip() + map() + lambda</h2>
+<pre>print(list(map(lambda x:x[0]+x[1],zip((1,2,3),(10,20,30)))))</pre>
+<form class="grade"><div class="row"><input aria-label="5번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[11, 22, 33]</pre>
+</div>
+<div class="box">
+
+zip()
+
+↓
+
+(1,10)
+
+(2,20)
+
+(3,30)
+
+↓
+
+lambda
+
+↓
+
+1+10
+
+2+20
+
+3+30
+
+</div>
+<div class="point">
+
+★★★★★
+
+가장 많이 출제되는
+
+zip()+map()+lambda
+
+조합이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q6">
+<h2>⑥ **kwargs + items()</h2>
+<pre>print((lambda **k:list(k.items()))(A=10,B=20))</pre>
+<form class="grade"><div class="row"><input aria-label="6번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[('A', 10), ('B', 20)]</pre>
+</div>
+<div class="box">
+
+**kwargs
+
+↓
+
+dictionary 생성
+
+↓
+
+items()
+
+↓
+
+(key,value)
+
+튜플 목록
+
+</div>
+<div class="point">
+
+items()
+
+↓
+
+dict_items 객체
+
+list()로 변환하였다.
+
+</div>
+</details>
+</div><div class="quiz" id="q7">
+<h2>⑦ items() + map()</h2>
+<pre>print(list(map(lambda x:x[::-1],{'A':1,'B':2}.items())))</pre>
+<form class="grade"><div class="row"><input aria-label="7번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, 'A'), (2, 'B')]</pre>
+</div>
+<div class="box">
+
+items()
+
+↓
+
+('A',1)
+
+↓
+
+[::-1]
+
+↓
+
+(1,'A')
+
+</div>
+<div class="point">
+
+[::-1]
+
+튜플도 뒤집을 수 있다.
+
+</div>
+</details>
+</div><div class="quiz" id="q8">
+<h2>⑧ enumerate() + items()</h2>
+<pre>print(list(enumerate({'A':10,'B':20}.items(),1)))</pre>
+<form class="grade"><div class="row"><input aria-label="8번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, ('A', 10)), (2, ('B', 20))]</pre>
+</div>
+<div class="box">
+
+items()
+
+↓
+
+('A',10)
+
+↓
+
+enumerate(...,1)
+
+↓
+
+번호 추가
+
+</div>
+<div class="point">
+
+★★★★
+
+시험에서 매우 자주 나온다.
+
+</div>
+</details>
+</div><div class="quiz" id="q9">
+<h2>⑨ zip()</h2>
+<pre>print(dict(zip("ABC",(100,200,300))))</pre>
+<form class="grade"><div class="row"><input aria-label="9번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>{'A': 100, 'B': 200, 'C': 300}</pre>
+</div>
+<div class="box">
+
+zip()
+
+↓
+
+('A',100)
+
+('B',200)
+
+('C',300)
+
+↓
+
+dict()
+
+</div>
+<div class="point">
+
+dict(zip())
+
+패턴은
+
+가장 많이 사용하는 형태이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q10">
+<h2>⑩ **kwargs + values()</h2>
+<pre>print((lambda **k:sum(k.values()))(x=5,y=10,z=15))</pre>
+<form class="grade"><div class="row"><input aria-label="10번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>30</pre>
+</div>
+<div class="box">
+
+values()
+
+↓
+
+5
+
+10
+
+15
+
+↓
+
+sum()
+
+↓
+
+30
+
+</div>
+<div class="point">
+
+values()
+
+keys()
+
+items()
+
+차이를 반드시 구분하자.
+
+</div>
+</details>
+</div><div class="quiz" id="q11">
+<h2>⑪ map() + zip()</h2>
+<pre>print(list(map(sum,zip((1,2,3),(10,20,30)))))</pre>
+<form class="grade"><div class="row"><input aria-label="11번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[11, 22, 33]</pre>
+</div>
+<div class="box">
+
+zip()
+
+↓
+
+(1,10)
+
+(2,20)
+
+(3,30)
+
+↓
+
+sum()
+
+↓
+
+11
+
+22
+
+33
+
+</div>
+<div class="point">
+
+sum()은
+
+튜플의 합도 계산할 수 있다.
+
+</div>
+</details>
+</div><div class="quiz" id="q12">
+<h2>⑫ enumerate() + map()</h2>
+<pre>print(list(enumerate(map(str,(10,20,30)),1)))</pre>
+<form class="grade"><div class="row"><input aria-label="12번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, '10'), (2, '20'), (3, '30')]</pre>
+</div>
+<div class="box">
+
+map(str,...)
+
+↓
+
+'10'
+
+'20'
+
+'30'
+
+↓
+
+enumerate(...,1)
+
+↓
+
+번호 추가
+
+</div>
+<div class="point">
+
+map() 결과도
+
+enumerate()에 사용할 수 있다.
+
+</div>
+</details>
+</div><div class="quiz" id="q13">
+<h2>⑬ zip() + map()</h2>
+<pre>print(list(zip(map(str,(1,2,3)),"ABC")))</pre>
+<form class="grade"><div class="row"><input aria-label="13번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[('1', 'A'), ('2', 'B'), ('3', 'C')]</pre>
+</div>
+<div class="box">
+
+map(str)
+
+↓
+
+'1'
+
+'2'
+
+'3'
+
+↓
+
+zip()
+
+↓
+
+같은 위치끼리 묶는다.
+
+</div>
+<div class="point">
+
+zip()
+
+안에는
+
+iterator도 사용할 수 있다.
+
+</div>
+</details>
+</div><div class="quiz" id="q14">
+<h2>⑭ lambda + zip()</h2>
+<pre>print(list(map(lambda x:x[0]*x[1],zip((1,2,3),(4,5,6)))))</pre>
+<form class="grade"><div class="row"><input aria-label="14번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[4, 10, 18]</pre>
+</div>
+<div class="box">
+
+zip()
+
+↓
+
+(1,4)
+
+(2,5)
+
+(3,6)
+
+↓
+
+곱셈
+
+↓
+
+4
+
+10
+
+18
+
+</div>
+<div class="point">
+
+lambda에서
+
+x[0]
+
+x[1]
+
+접근은 매우 자주 사용된다.
+
+</div>
+</details>
+</div><div class="quiz" id="q15">
+<h2>⑮ enumerate() + zip() + lambda</h2>
+<pre>print(list(map(lambda x:x[0]+x[1][0]+x[1][1],
+enumerate(zip((1,2,3),(10,20,30))))))</pre>
+<form class="grade"><div class="row"><input aria-label="15번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[11, 23, 35]</pre>
+</div>
+<div class="box">
+
+enumerate()
+
+↓
+
+(0,(1,10))
+
+(1,(2,20))
+
+(2,(3,30))
+
+↓
+
+0+1+10=11
+
+1+2+20=23
+
+2+3+30=35
+
+</div>
+<div class="point">
+
+★★★★★
+
+정보교사 임용
+
+코딩테스트
+
+Python 시험에서
+
+가장 많이 응용되는 형태이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q16">
+<h2>⑯ *args + zip() + map()</h2>
+<pre>print((lambda *a:list(zip(a,map(lambda x:x*2,a))))(1,2,3))</pre>
+<form class="grade"><div class="row"><input aria-label="16번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, 2), (2, 4), (3, 6)]</pre>
+</div>
+<div class="box">
+
+① *args
+
+↓
+
+(1,2,3)
+
+② map()
+
+↓
+
+2
+
+4
+
+6
+
+③ zip()
+
+↓
+
+(1,2)
+
+(2,4)
+
+(3,6)
+
+</div>
+<div class="point">
+
+zip()과 map()을 함께 사용하는 대표 패턴이다.
+
+</div>
+</details>
+</div><div class="quiz" id="q17">
+<h2>⑰ **kwargs + items() + enumerate()</h2>
+<pre>print((lambda **k:list(enumerate(k.items(),1)))(A=10,B=20))</pre>
+<form class="grade"><div class="row"><input aria-label="17번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[(1, ('A', 10)), (2, ('B', 20))]</pre>
+</div>
+<div class="box">
+
+items()
+
+↓
+
+('A',10)
+
+('B',20)
+
+↓
+
+enumerate(...,1)
+
+↓
+
+번호 추가
+
+</div>
+<div class="point">
+
+(번호,(key,value))
+
+형태를 반드시 기억하자.
+
+</div>
+</details>
+</div><div class="quiz" id="q18">
+<h2>⑱ enumerate() + zip() + lambda</h2>
+<pre>print(list(map(lambda x:x[0]+sum(x[1]),
+enumerate(zip((1,2),(10,20))))))</pre>
+<form class="grade"><div class="row"><input aria-label="18번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>[11, 23]</pre>
+</div>
+<div class="box">
+
+enumerate()
+
+↓
+
+(0,(1,10))
+
+(1,(2,20))
+
+↓
+
+sum((1,10))
+
+↓
+
+11
+
+↓
+
+0+11=11
+
+1+22=23
+
+</div>
+<div class="point">
+
+sum()은 튜플에도 사용할 수 있다.
+
+</div>
+</details>
+</div><div class="quiz" id="q19">
+<h2>⑲ *args + enumerate()</h2>
+<pre>print((lambda *a:dict(enumerate(a,1)))(5,6,7))</pre>
+<form class="grade"><div class="row"><input aria-label="19번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>{1: 5, 2: 6, 3: 7}</pre>
+</div>
+<div class="box">
+
+enumerate(...,1)
+
+↓
+
+(1,5)
+
+(2,6)
+
+(3,7)
+
+↓
+
+dict()
+
+</div>
+<div class="point">
+
+dict(enumerate())
+
+형태는 번호 매기기에 매우 유용하다.
+
+</div>
+</details>
+</div><div class="quiz" id="q20">
+<h2>⑳ **kwargs + items() + map()</h2>
+<pre>print((lambda **k:list(map(lambda x:x[0],k.items())))(A=1,B=2,C=3))</pre>
+<form class="grade"><div class="row"><input aria-label="20번 출력 결과" autocomplete="off" placeholder="출력 결과를 입력하세요" spellcheck="false" type="text"/><button type="submit">채점</button></div><p class="status" role="status"></p></form><details>
+<summary>정답 및 상세 풀이</summary>
+<div class="answer">
+<pre>['A', 'B', 'C']</pre>
+</div>
+<div class="box">
+
+items()
+
+↓
+
+('A',1)
+
+↓
+
+x[0]
+
+↓
+
+'A'
+
+동일하게
+
+B
+
+C
+
+추출
+
+</div>
+<div class="point">
+
+key만 추출하는 다른 방법은
+
+<pre>
+list(k.keys())
+</pre>
+
+이다.
+
+</div>
+</details>
+</div></main><script>function tokens(s) {
+  return JSON.stringify((s.match(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|[-+]?\d+(?:\.\d+)?|[A-Za-z_]\w*|[^\s]/gu) || []).map(t=>/^(['"]).*\1$/su.test(t)?['string',t.slice(1,-1)]:['literal',t]));
+}
+document.querySelectorAll('form.grade').forEach(form=>form.addEventListener('submit',e=>{
+  e.preventDefault();const input=form.querySelector('input'), feedback=form.querySelector('.status');
+  if(!input.value.trim()){feedback.removeAttribute('data-ok');feedback.textContent='출력 결과를 먼저 입력하세요.';input.focus();return;}
+  const expected=form.closest('.quiz').querySelector('.answer pre').textContent;
+  const ok=tokens(input.value)===tokens(expected);feedback.dataset.ok=String(ok);feedback.textContent=ok?'정답입니다!':'아직 정답이 아닙니다. 다시 시도하거나 상세 풀이를 확인하세요.';
+}));</script></body></html>
