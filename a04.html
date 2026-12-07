@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - 연산자</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>4차시: 파이썬 연산자 — 예제와 퀴즈</h1><p>전체 실습은 Python 3.8 이상을 기준으로 합니다.</p><main>
+<h2>1. 파이썬 예제 코드: 연산자</h2>
+<section>
+<h3>1.1. 기초 파이썬 예시 코드</h3>
+<p>기초 예제는 프로그래밍에서 가장 빈번하게 사용되는 기본적인 연산자들을 다룹니다.</p>
+<h4>1. 산술 연산자 (Arithmetic Operators)</h4>
+<p class="note"># 숫자 계산에 사용되는 가장 기본적인 연산자입니다.</p>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">a = 10
+b = 3
+
+print(f"{a} + {b} = {a + b}")    # 더하기
+print(f"{a} - {b} = {a - b}")    # 빼기
+print(f"{a} * {b} = {a * b}")    # 곱하기
+print(f"{a} / {b} = {a / b}")    # 나누기
+print(f"{a} // {b} = {a // b}")  # 내림한 몫
+print(f"{a} % {b} = {a % b}")    # 나눈 나머지
+print(f"2 ** 4 = {2 ** 4}")    # 거듭제곱</code></pre>
+<h4>2. 할당 연산자 (Assignment Operators)</h4>
+<p class="note"># 변수에 값을 할당(저장)할 때 사용합니다.</p>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">x = 10
+print(f"초기값 x: {x}")
+
+x += 5  # 정수 x에서는 x = x + 5와 같은 값
+print(f"x += 5 후: {x}")
+
+x -= 3  # 정수 x에서는 x = x - 3과 같은 값
+print(f"x -= 3 후: {x}")
+
+x *= 2  # 정수 x에서는 x = x * 2와 같은 값
+print(f"x *= 2 후: {x}")</code></pre>
+<h4>3. 비교 연산자 (Comparison Operators)</h4>
+<p class="note"># 두 값을 비교하여 True(참) 또는 False(거짓)를 반환합니다.</p>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">a = 10
+b = 5
+
+print(f"{a} &gt; {b} is {a &gt; b}")    # a가 b보다 크다
+print(f"{a} &lt; {b} is {a &lt; b}")    # a가 b보다 작다
+print(f"{a} == {b} is {a == b}")   # a와 b가 같다
+print(f"{a} != {b} is {a != b}")   # a와 b가 다르다
+print(f"{a} &gt;= 10 is {a &gt;= 10}") # a가 10보다 크거나 같다</code></pre>
+<h4>4. 논리 연산자 (Logical Operators)</h4>
+<p class="note"># 여러 개의 조건을 조합할 때 사용합니다.</p>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">a = True
+b = False
+
+print(f"{a} and {b} is {a and b}") # a와 b가 모두 True일 때 True (AND)
+print(f"{a} or {b} is {a or b}")  # a 또는 b 둘 중 하나라도 True일 때 True (OR)
+print(f"not {a} is {not a}")       # a의 논리 상태를 반전 (NOT)</code></pre>
+<h4>5. 문자열 연산</h4>
+<p class="note"># 문자열에도 일부 연산자를 사용할 수 있습니다.</p>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">hello = "Hello, "
+world = "World!"
+
+# 덧셈(+) 연산자: 문자열 연결
+greeting = hello + world
+print(greeting)
+
+# 곱셈(*) 연산자: 문자열 반복
+repeat_laugh = "하" * 5
+print(repeat_laugh)</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 예시 코드</h3>
+<p>응용 예제는 코드의 효율성을 높여주는 유용한 연산자들을 다룹니다.</p>
+<h4>1. 멤버십 연산자 (Membership Operators)</h4>
+<p class="note"># 특정 값이 시퀀스(리스트, 튜플, 문자열 등)에 포함되어 있는지 확인합니다.</p>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">fruits = ["사과", "바나나", "딸기"]
+
+print(f"'바나나'가 fruits 리스트에 있나요? {'바나나' in fruits}")
+print(f"'오렌지'가 fruits 리스트에 없나요? {'오렌지' not in fruits}")
+
+sentence = "Python is fun!"
+print(f"'fun'이 문장 안에 있나요? {'fun' in sentence}")</code></pre>
+<h4>2. 식별 연산자 (Identity Operators)</h4>
+<p class="note"># == 는 '값'이 같은지 비교하지만, is는 '정체성'이 같은지 비교합니다.</p>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">list_a = [1, 2, 3]
+list_b = [1, 2, 3]
+list_c = list_a
+
+print(f"list_a == list_b: {list_a == list_b}") # 값은 같음 -&gt; True
+print(f"list_a is list_b: {list_a is list_b}") # 하지만 다른 객체 -&gt; False
+
+print(f"list_a == list_c: {list_a == list_c}") # 값도 같고 -&gt; True
+print(f"list_a is list_c: {list_a is list_c}") # 같은 객체를 가리킴 -&gt; True</code></pre>
+<h4>3. 삼항 연산자 (Ternary Operator)</h4>
+<p class="note"># [True일 때 값] if [조건문] else [False일 때 값]</p>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">score = 85
+result = "합격" if score &gt;= 80 else "불합격"
+print(f"점수가 {score}점이므로 결과는 '{result}'입니다.")</code></pre>
+<h4>4. 연산자 우선순위</h4>
+<p class="note"># 괄호()를 사용해 순서를 명확히 할 수 있습니다.</p>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">result1 = 10 + 3 * 2  # 곱셈이 먼저 계산됨 (10 + 6)
+print(f"10 + 3 * 2 = {result1}")
+
+result2 = (10 + 3) * 2 # 괄호 안이 먼저 계산됨 (13 * 2)
+print(f"(10 + 3) * 2 = {result2}")</code></pre>
+<h4>5. 논리 연산자의 단축 평가 (Short-circuit Evaluation)</h4>
+<p class="note"># 결과가 확정되면 나머지 부분은 평가하지 않습니다.</p>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python">def right_operand():
+    print("오른쪽 피연산자 평가")
+    return True
+
+# 두 경우 모두 right_operand()는 호출되지 않습니다.
+print(True or right_operand())
+print(False and right_operand())</code></pre>
+</section>
+<section>
+<h3>1.3. 심화 파이썬 예시 코드</h3>
+<h4>1. 비트 단위 AND 연산자 (&amp;)</h4>
+<button aria-controls="example-11" aria-label="예제 11 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-11"><code class="language-python"># 5 (0101) &amp; 3 (0011) -&gt; 0001 (1)
+a = 5
+b = 3
+result = a &amp; b
+print(f"{a} &amp; {b} = {result}")</code></pre>
+<h4>2. 비트 단위 OR 연산자 (|)</h4>
+<button aria-controls="example-12" aria-label="예제 12 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-12"><code class="language-python"># 5 (0101) | 3 (0011) -&gt; 0111 (7)
+a = 5
+b = 3
+result = a | b
+print(f"{a} | {b} = {result}")</code></pre>
+<h4>3. 비트 시프트 연산자 (&lt;&lt;, &gt;&gt;)</h4>
+<button aria-controls="example-13" aria-label="예제 13 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-13"><code class="language-python">value = 4  # 0100
+left_shift = value &lt;&lt; 2  # 16
+right_shift = value &gt;&gt; 1 # 2
+print(f"{value} &lt;&lt; 2 = {left_shift}")
+print(f"{value} &gt;&gt; 1 = {right_shift}")</code></pre>
+<h4>4. 비트 NOT 연산자 (~)</h4>
+<p class="note"># 보수 연산으로 인해 -(N+1) 공식이 성립합니다.</p>
+<button aria-controls="example-14" aria-label="예제 14 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-14"><code class="language-python">a = 5
+result = ~a
+print(f"~{a} = {result}")</code></pre>
+<h4>5. 왈러스 연산자 (:=)</h4>
+<p class="note"># 표현식 안에서 변수에 값을 할당할 수 있게 해줍니다. (Python 3.8+)</p>
+<button aria-controls="example-15" aria-label="예제 15 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-15"><code class="language-python">while (text := input("메시지를 입력하세요 (종료: quit): ")) != "quit":
+    print(f"입력값: {text}")</code></pre>
+</section>
+</main><section><h2>퀴즈 전 확인</h2><p>정수끼리 //는 음의 무한대 방향으로 내림합니다. 예: -13 // 4는 -4입니다. ==는 값 비교, is는 객체 동일성 검사입니다. 리스트에 +=를 쓰면 기존 객체가 수정되지만 +로 이어 붙이면 새 리스트가 만들어집니다.</p><p>and는 or보다 먼저 묶이며, 단축 평가에서는 결과를 결정하는 데 필요하지 않은 오른쪽 피연산자를 평가하지 않습니다.</p></section><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const questions = [
+  {
+    "type": "ox",
+    "text": "Python 3에서 `10 / 3`은 약 3.3333인 `float` 값을 반환한다.",
+    "answer": "O",
+    "explanation": "두 정수를 `/`로 나누면 결과는 `float`입니다. `10 / 3`은 부동소수점 근삿값을 반환합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`x = 10`과 `y = 10`일 때, 두 변수에 들어 있는 정수 값이 같은지 확인하려면 `==` 대신 `is`를 사용해야 한다.",
+    "answer": "X",
+    "explanation": "값 비교는 `==`를 사용합니다. `is`는 두 이름이 같은 객체를 가리키는지 검사하며, 정수 객체 재사용 여부를 값 비교에 이용하면 안 됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "리스트 `x`에 대한 `x += [2]`와 `x = x + [2]`는 원래 리스트 객체를 변경하는지 여부까지 항상 같다.",
+    "answer": "X",
+    "explanation": "리스트의 `+=`는 기존 리스트를 수정하지만, `x = x + [2]`는 새 리스트를 만들어 `x`에 대입합니다. 기존 리스트를 가리키는 다른 이름이 있으면 차이를 볼 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`True or False and False` 코드의 최종 결과는 `False`이다.",
+    "answer": "X",
+    "explanation": "`and`가 `or`보다 우선하므로 `True or (False and False)`로 묶입니다. 왼쪽이 이미 `True`이므로 단축 평가에 의해 오른쪽은 평가하지 않습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`%` 연산자는 실수를 대상으로 사용할 수 없다.",
+    "answer": "X",
+    "explanation": "`%` (나머지) 연산자는 실수에도 사용할 수 있습니다. 예를 들어 `5.5 % 2`는 `1.5`를 반환합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`in` 연산자는 문자열이 다른 문자열 안에 포함되어 있는지 확인하는 데 사용할 수 있다.",
+    "answer": "O",
+    "explanation": "`in`은 멤버십 연산자로, 리스트나 튜플뿐만 아니라 문자열에서도 특정 부분 문자열이 포함되어 있는지 검사하는 데 사용됩니다. (예: `\"py\" in \"python\"`)"
+  },
+  {
+    "type": "ox",
+    "text": "비트 연산자 `~5`의 결과는 `-5`이다.",
+    "answer": "X",
+    "explanation": "비트 NOT 연산자 `~`는 `-(n+1)` 공식에 따라 계산됩니다. 따라서 `~5`의 결과는 `-(5+1)`인 `-6`입니다."
+  },
+  {
+    "type": "ox",
+    "text": "서로 다른 두 정수에 `!=`를 적용하면 `True`가 반환된다.",
+    "answer": "O",
+    "explanation": "`!=`는 \"같지 않다\"를 의미하는 비교 연산자입니다."
+  },
+  {
+    "type": "ox",
+    "text": "`\"가나다\" > \"가나\"` 코드의 결과는 `True`이다.",
+    "answer": "O",
+    "explanation": "두 문자열은 앞부분이 같고 `\"가나\"`가 `\"가나다\"`의 접두사이므로 더 짧은 `\"가나\"`가 먼저 옵니다."
+  },
+  {
+    "type": "ox",
+    "text": "삼항 연산자는 `if`와 `else` 키워드를 모두 포함해야 한다.",
+    "answer": "O",
+    "explanation": "삼항 연산자의 기본 구조는 `[참일 때 값] if [조건] else [거짓일 때 값]`으로, `if`와 `else`가 모두 필수입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`13 % 4` 코드의 실행 결과는?",
+    "options": [
+      "3",
+      "3.25",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "`%`는 나머지 연산자입니다. 13을 4로 나누면 몫은 3이고 나머지는 1입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`print(13 // 4)`가 출력하는 값은? (끝의 줄바꿈은 제외)",
+    "options": [
+      "3",
+      "3.25",
+      "1",
+      "4",
+      "3.0"
+    ],
+    "answer": "3",
+    "explanation": "정수끼리 `//`를 하면 나눈 결과를 음의 무한대 방향으로 내림한 정수가 반환됩니다. `13 // 4`는 `3`, `-13 // 4`는 `-4`입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`a = [1, 2]`와 `b = [1, 2]`일 때, 두 변수가 같은 객체를 가리키는지 확인하는 표현식은?",
+    "options": [
+      "`a == b`",
+      "`a is not b`",
+      "`a != b`",
+      "`a is b`",
+      "`len(a) == len(b)`"
+    ],
+    "answer": "`a is b`",
+    "explanation": "`a is b`가 객체 동일성을 검사합니다. 두 리스트는 별개의 객체이므로 이 표현식은 `False`입니다. `a == b`는 내용이 같아 `True`입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`2 + 3 * 4 ** 2` 코드의 최종 연산 결과는?",
+    "options": [
+      "80",
+      "146",
+      "50",
+      "100",
+      "22"
+    ],
+    "answer": "50",
+    "explanation": "연산자 우선순위는 `**`(거듭제곱) > `*`(곱셈) > `+`(덧셈) 순입니다. `4 ** 2`는 16, `3 * 16`은 48, 마지막으로 `2 + 48`은 50이 됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 멤버십 연산자로 짝지어진 것은?",
+    "options": [
+      "`==`, `!=`",
+      "`is`, `is not`",
+      "`and`, `or`",
+      "`in`, `not in`",
+      "`>>`, `<<`"
+    ],
+    "answer": "`in`, `not in`",
+    "explanation": "`in`과 `not in`은 특정 값이 컬렉션에 포함되는지 여부를 확인하는 멤버십 연산자입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`5 & 6`의 비트 연산 결과는? (5는 `0101`, 6은 `0110`)",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "5",
+      "1"
+    ],
+    "answer": "4",
+    "explanation": "비트 AND(`&`) 연산은 각 비트가 모두 1일 때만 1이 됩니다. `0101 & 0110`을 계산하면 `0100`이 되며, 이는 10진수로 4입니다."
+  },
+  {
+    "type": "mc",
+    "text": "논리 연산자의 \"단축 평가\"에 대한 설명으로 가장 올바른 것은?",
+    "options": [
+      "연산 속도를 높이기 위해 모든 조건을 무조건 끝까지 평가하는 것",
+      "연산 결과가 확정되는 순간, 더 이상 뒤의 조건은 평가하지 않는 것",
+      "코드를 짧게 쓰기 위해 사용하는 삼항 연산자를 의미하는 것",
+      "실수 연산을 정수 연산으로 바꾸어 빠르게 계산하는 것",
+      "`and` 연산만 특별히 빠르게 처리하는 것"
+    ],
+    "answer": "연산 결과가 확정되는 순간, 더 이상 뒤의 조건은 평가하지 않는 것",
+    "explanation": "`or`는 왼쪽 값이 참으로 평가되면 오른쪽을 평가하지 않습니다. `and`는 왼쪽 값이 거짓으로 평가되면 오른쪽을 평가하지 않습니다."
+  },
+  {
+    "type": "mc",
+    "text": "파이썬 3.8부터 도입된, 표현식 내에서 변수 할당을 가능하게 하는 연산자는?",
+    "options": [
+      "`=>`",
+      "`:=`",
+      "`=`",
+      "`===`",
+      "`->`"
+    ],
+    "answer": "`:=`",
+    "explanation": "`:=`는 왈러스(Walrus) 연산자라고 불리며, `while (line := f.readline()):` 와 같이 조건을 검사하는 동시에 변수에 값을 할당할 수 있어 코드를 간결하게 만듭니다."
+  },
+  {
+    "type": "mc",
+    "text": "`score = 75`일 때, `result = \"Pass\" if score >= 80 else \"Fail\"` 코드에서 `result` 변수에 할당되는 값은?",
+    "options": [
+      "\"Pass\"",
+      "\"Fail\"",
+      "True",
+      "False",
+      "오류 발생"
+    ],
+    "answer": "\"Fail\"",
+    "explanation": "`score >= 80` 조건이 `75 >= 80` 이므로 `False`입니다. 따라서 삼항 연산자의 `else` 부분에 있는 값인 \"Fail\"이 할당됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "`7 << 2`의 비트 시프트 연산 결과는? (7은 `0111`)",
+    "options": [
+      "1",
+      "14",
+      "28",
+      "3",
+      "7"
+    ],
+    "answer": "28",
+    "explanation": "비트를 왼쪽으로 2칸 이동하는 것은 `* (2**2)` 즉, 4를 곱하는 것과 같습니다. `7 * 4 = 28`입니다. 비트로는 `0111` -> `11100`이 됩니다."
+  }
+];
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio); label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>

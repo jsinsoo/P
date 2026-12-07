@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - 입출력 함수</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>3차시: 파이썬 입출력 함수 — 예제와 퀴즈</h1><p>Python 3.6 이상. 파일 쓰기 예제는 기존 파일을 덮어쓸 수 있으므로 빈 실습 폴더에서 위에서부터 실행하세요.</p><main>
+<h2>1. 파이썬 예제 코드: 입출력 함수</h2>
+<section>
+<h3>1.1. 기초 파이썬 예시 코드 (5개)</h3>
+<p class="note">기초 예제는 사용자와 상호작용하고, 기본적인 파일에 데이터를 쓰고 읽는 방법을 다룹니다.</p>
+<h4>1. print() 함수로 화면에 출력하기</h4>
+<p class="note"># print()는 가장 기본적인 출력 함수입니다.</p>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">print("Hello, Python!")
+
+name = "인수샘"
+age = 30
+print("이름:", name, ", 나이:", age)</code></pre>
+<h4>2. input() 함수로 사용자 입력받기</h4>
+<p class="note"># input() 함수는 사용자로부터 키보드 입력을 문자열(string) 형태로 받습니다.</p>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">name = input("이름을 입력하세요: ")
+print(f"안녕하세요, {name}님!")</code></pre>
+<h4>3. 입력받은 문자열을 숫자로 변환하기</h4>
+<p class="note"># input()으로 받은 값은 항상 문자열이므로, 계산을 위해서는 숫자형으로 변환해야 합니다.</p>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">year_str = input("태어난 연도를 입력하세요: ")
+year_int = int(year_str) # 정수(int)로 변환
+
+reference_year = 2026  # 실습용 기준 연도
+year_age = reference_year - year_int
+print(f"{reference_year}년 기준 연 나이는 {year_age}세입니다. (만 나이 아님)")</code></pre>
+<h4>4. 간단한 파일 쓰기 (w 모드)</h4>
+<p class="note"># 'w' 모드는 파일에 내용을 쓸 때 사용합니다. 파일이 이미 존재하면 내용을 덮어씁니다.</p>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">f = open("memo.txt", "w", encoding="utf-8")
+f.write("파이썬으로 파일 쓰기 연습\n")
+f.write("두 번째 줄입니다.")
+f.close() # 파일을 열었으면 반드시 닫아야 합니다.
+
+print("memo.txt 파일 쓰기 완료!")</code></pre>
+<h4>5. 간단한 파일 읽기 (r 모드)</h4>
+<p class="note"># 'r' 모드는 파일의 내용을 읽을 때 사용합니다.</p>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python"># 먼저 기초 4번 예제를 같은 폴더에서 실행하세요.
+f = open("memo.txt", "r", encoding="utf-8")
+content = f.read() # 파일 전체 내용을 하나의 문자열로 읽어옵니다.
+f.close()
+
+print("--- memo.txt 파일 내용 ---")
+print(content)</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 예시 코드 (5개)</h3>
+<p class="note">응용 예제는 더 안전하고 효율적인 파일 처리 방법과 다양한 출력 옵션을 다룹니다.</p>
+<h4>1. with 구문을 사용하여 안전하게 파일 다루기</h4>
+<p class="note"># with 구문을 사용하면 블록이 끝나면 항상 자동으로 파일을 닫아줍니다. close()를 호출할 필요가 없어 안전합니다.</p>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">with open("memo_with.txt", "w", encoding="utf-8") as f:
+    f.write("with 구문은 매우 유용합니다.\n")
+    f.write("자동으로 파일을 닫아줍니다.")
+
+print("with 구문을 사용한 파일 쓰기 완료!")</code></pre>
+<h4>2. 파일 내용 한 줄씩 읽기</h4>
+<p class="note"># 대용량 파일을 처리할 때 효율적입니다. for문을 이용해 한 줄씩 읽습니다.</p>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python"># 먼저 응용 1번 예제를 같은 폴더에서 실행하세요.
+print("--- memo_with.txt 한 줄씩 읽기 ---")
+with open("memo_with.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        # 줄 끝의 줄바꿈만 제거합니다.
+        print(line.rstrip("\n"))</code></pre>
+<h4>3. 파일에 내용 추가하기 (a 모드)</h4>
+<p class="note"># 'a' (append) 모드는 기존 파일의 끝에 새로운 내용을 추가합니다.</p>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">from datetime import datetime
+
+with open("log.txt", "a", encoding="utf-8") as f:
+    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    f.write(f"[{timestamp}] 프로그램이 실행되었습니다.\n")
+
+print("log.txt에 현재 시각 기록 완료!")</code></pre>
+<h4>4. print() 함수의 sep과 end 옵션</h4>
+<p class="note"># sep: 구분자 지정 (기본값 공백), end: 마지막 출력 문자 지정 (기본값 줄바꿈)</p>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">print("사과", "바나나", "딸기")
+print("사과", "바나나", "딸기", sep=", ") # 쉼표와 공백으로 구분
+
+print("첫 번째 줄", end=" --- ") # 줄바꿈 대신 " --- "를 출력
+print("두 번째 줄")</code></pre>
+<h4>5. .readlines()로 파일 전체를 리스트로 읽기</h4>
+<p class="note"># 모든 줄을 각각의 문자열 요소로 갖는 리스트를 반환합니다.</p>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python"># 먼저 응용 3번 예제를 같은 폴더에서 실행하세요.
+with open("log.txt", "r", encoding="utf-8") as f:
+    lines = f.readlines()
+    if len(lines) &gt; 1:
+        print("log.txt의 1번 인덱스 내용:", lines[1].strip())
+    print(f"총 {len(lines)}개의 로그가 있습니다.")</code></pre>
+</section>
+<section>
+<h3>1.3. 심화 파이썬 예시 코드 (5개)</h3>
+<p class="note">심화 예제는 CSV, JSON 형식의 파일을 다루거나 표준 입출력 스트림을 제어하는 방법을 다룹니다.</p>
+<h4>1. csv 모듈로 CSV 파일 쓰기</h4>
+<p class="note"># CSV (Comma-Separated Values) 형식을 다루기 위한 표준 모듈입니다.</p>
+<button aria-controls="example-11" aria-label="예제 11 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-11"><code class="language-python">import csv
+
+data = [
+    ["이름", "부서", "직급"],
+    ["인수샘", "개발팀", "팀장"],
+    ["홍길동", "기획팀", "사원"],
+    ["구운몽", "영업팀", "대리"]
+]
+
+with open("company.csv", "w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.writer(f)
+    writer.writerows(data)
+
+print("company.csv 파일 생성 완료!")</code></pre>
+<h4>2. csv 모듈로 CSV 파일 읽기</h4>
+<button aria-controls="example-12" aria-label="예제 12 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-12"><code class="language-python"># 먼저 심화 1번 예제를 같은 폴더에서 실행하세요.
+import csv
+
+with open("company.csv", "r", newline="", encoding="utf-8-sig") as f:
+    reader = csv.reader(f)
+    next(reader) # 헤더(첫 번째 줄) 건너뛰기
+    for row in reader:
+        print(f"{row[0]}님의 부서는 {row[1]}입니다.")</code></pre>
+<h4>3. json 모듈로 딕셔너리를 JSON 파일로 저장</h4>
+<p class="note"># JSON은 웹에서 데이터를 주고받을 때 널리 사용되는 형식입니다.</p>
+<button aria-controls="example-13" aria-label="예제 13 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-13"><code class="language-python">import json
+
+my_data = {
+    "name": "인수샘",
+    "age": 30,
+    "city": "Seoul",
+    "skills": ["Python", "AI", "Data Analysis"]
+}
+
+with open("profile.json", "w", encoding="utf-8") as f:
+    # indent=4: 들여쓰기 적용, ensure_ascii=False: 한글 그대로 저장
+    json.dump(my_data, f, indent=4, ensure_ascii=False)
+
+print("profile.json 파일 생성 완료!")</code></pre>
+<h4>4. JSON 파일을 읽어 딕셔너리로 변환</h4>
+<button aria-controls="example-14" aria-label="예제 14 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-14"><code class="language-python"># 먼저 심화 3번 예제를 같은 폴더에서 실행하세요.
+import json
+
+with open("profile.json", "r", encoding="utf-8") as f:
+    profile_data = json.load(f)
+
+print("이름:", profile_data["name"])
+print("보유 기술 중 첫 번째:", profile_data["skills"][0])</code></pre>
+<h4>5. 표준 오류(stderr) 스트림에 출력하기</h4>
+<p class="note"># 일반 정보는 stdout으로, 오류 메시지는 stderr로 보내는 것이 관례입니다.</p>
+<button aria-controls="example-15" aria-label="예제 15 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-15"><code class="language-python">import sys
+
+print("이것은 일반적인 정보 메시지입니다.") # stdout
+print("치명적인 오류가 발생했습니다!", file=sys.stderr) # stderr</code></pre>
+</section>
+</main><section><h2>퀴즈 전 확인</h2><p>파일 읽기는 현재 위치부터 시작합니다. r은 기존 파일 읽기 전용, r+는 기존 파일 읽기·쓰기, w는 기존 내용을 지우고 쓰기, a는 끝에 추가, x는 새 파일 전용 생성입니다.</p><p>JSON을 읽을 때 파일 객체는 json.load(), 문자열은 json.loads()를 사용합니다. JSON으로 변환해 파일에 쓰려면 json.dump(), 문자열로 얻으려면 json.dumps()를 사용합니다.</p></section><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const questions = [
+  {
+    "type": "ox",
+    "text": "`input()` 함수로 입력받은 값의 기본 자료형은 정수(int)이다.",
+    "answer": "X",
+    "explanation": "객체에는 자료형이 있지만, 변수 이름에 값을 대입할 때 자료형을 선언할 필요는 없습니다. 예: `a = 10`."
+  },
+  {
+    "type": "ox",
+    "text": "파일을 열 때 `with open(...)` 구문을 사용하면 `close()`를 따로 호출하지 않아도 된다.",
+    "answer": "O",
+    "explanation": "`with` 블록이 끝나면 파이썬이 자동으로 파일을 닫아주므로, 리소스를 안전하게 관리할 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "파일 열기 모드에서 `w`는 파일이 없을 경우 새로 생성하고, 파일이 있으면 내용을 덮어쓴다.",
+    "answer": "O",
+    "explanation": "`w`(write) 모드는 파일을 쓰기용으로 열며, 기존 내용은 모두 사라지므로 주의해야 합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`print(\"a\", \"b\", \"c\")`의 결과는 \"abc\"이다.",
+    "answer": "X",
+    "explanation": "`print()` 함수는 여러 인자를 쉼표로 연결하면 기본적으로 공백을 구분자(separator)로 사용하여 \"a b c\"를 출력합니다."
+  },
+  {
+    "type": "ox",
+    "text": "텍스트 모드로 연 파일에서 인자 없이 `f.read()`를 호출하면 현재 위치부터 파일 끝까지 읽어 문자열로 반환한다.",
+    "answer": "O",
+    "explanation": "`f.read()`는 파일 포인터의 현재 위치부터 파일 끝까지의 모든 내용을 읽습니다. 파일이 크면 메모리 사용에 주의해야 합니다."
+  },
+  {
+    "type": "ox",
+    "text": "파일 열기 모드 `a`는 파일의 맨 앞에 내용을 추가한다.",
+    "answer": "X",
+    "explanation": "`a`(append) 모드는 파일의 맨 끝에 내용을 추가합니다. 기존 내용을 유지하면서 로그를 남기는 등의 작업에 사용됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "`f.readlines()`는 파일의 각 줄을 요소로 하는 튜플(tuple)을 반환한다.",
+    "answer": "X",
+    "explanation": "`f.readlines()`는 각 줄을 요소로 하는 리스트(list)를 반환합니다. 튜플은 변경 불가능하지만 리스트는 변경 가능합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`json.load()`로 JSON 객체나 배열을 읽으면 기본 설정에서 각각 파이썬 딕셔너리나 리스트로 변환된다.",
+    "answer": "O",
+    "explanation": "JSON 객체는 dict, 배열은 list로 변환됩니다. JSON 최상위 값이 숫자·문자열·불리언·null이면 각각 대응하는 파이썬 값이 반환됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "`import sys` 후 `print(\"Error!\", file=sys.stderr)`를 실행하면 메시지가 표준 출력(stdout)으로 전달된다.",
+    "answer": "X",
+    "explanation": "메시지는 표준 오류(stderr)로 전달됩니다. 화면에 보이는지는 스트림이 터미널이나 파일 등 어디에 연결되어 있는지에 따라 달라집니다."
+  },
+  {
+    "type": "ox",
+    "text": "파이썬의 `csv.reader()`는 `delimiter=\"\\t\"`를 지정하면 탭으로 구분된 파일도 읽을 수 있다.",
+    "answer": "O",
+    "explanation": "탭으로 구분된 파일은 보통 TSV라고 부릅니다. `csv` 모듈은 구분자를 지정하면 TSV도 처리할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "파일의 기존 내용은 그대로 두고, 맨 뒤에 새로운 내용을 추가하고 싶을 때 사용해야 하는 파일 열기 모드는?",
+    "options": [
+      "r",
+      "w",
+      "a",
+      "r+",
+      "w+"
+    ],
+    "answer": "a",
+    "explanation": "`a`(append) 모드는 파일 포인터를 파일의 끝으로 이동시킨 후 쓰기 작업을 시작하여 기존 내용을 보존하면서 새로운 내용을 추가합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`print(\"안녕\", \"하세요\", sep=\"*\")` 코드의 실행 결과는?",
+    "options": [
+      "안녕*하세요",
+      "안녕 하세요",
+      "안녕하세요",
+      "안녕\n*하세요",
+      "오류 발생"
+    ],
+    "answer": "안녕*하세요",
+    "explanation": "`sep` 파라미터는 `print` 함수에 전달된 여러 값들 사이에 들어갈 구분자를 지정합니다. 기본값은 공백(\" \")입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`input()`으로 두 정수를 입력받아 문자열 `a`, `b`에 저장했다. 두 정수의 합을 구하는 표현식은?",
+    "options": [
+      "`a + b`",
+      "`str(a) + str(b)`",
+      "`int(a + b)`",
+      "`int(a) + int(b)`",
+      "`input(a+b)`"
+    ],
+    "answer": "`int(a) + int(b)`",
+    "explanation": "`input()`으로 받은 `a`와 `b`는 문자열이므로, 덧셈 연산을 하면 문자열 연결(`\"3\"+\"5\"` -> `\"35\"`)이 됩니다. 따라서 먼저 각각을 `int()`로 변환한 후 더해야 합니다."
+  },
+  {
+    "type": "mc",
+    "text": "UTF-8로 저장된 텍스트 파일을 읽을 때 `encoding=\"utf-8\"`을 지정하는 이유는?",
+    "options": [
+      "파일 처리 속도를 높이기 위해",
+      "파일을 압축하기 위해",
+      "실제로 UTF-8로 저장된 파일을 UTF-8로 해석하기 위해",
+      "파일을 암호화하기 위해",
+      "파일에 사용된 문자 인코딩을 자동으로 판별하기 위해"
+    ],
+    "answer": "실제로 UTF-8로 저장된 파일을 UTF-8로 해석하기 위해",
+    "explanation": "인코딩을 지정하면 기본 인코딩에 의존하지 않고 UTF-8로 해석합니다. 다른 인코딩으로 저장된 파일이라면 실제 인코딩을 맞춰야 합니다."
+  },
+  {
+    "type": "mc",
+    "text": "파일을 열고 블록을 벗어날 때 `close()`를 직접 호출하지 않아도 파일이 닫히는 문법은?",
+    "options": [
+      "`try...finally` 구문 안에 `open()`과 `close()` 사용",
+      "`open()` 후 바로 `close()` 호출",
+      "`with open(...) as ...` 구문 사용",
+      "`while` 루프 안에서 파일 처리",
+      "함수로 만들어 `return` 시 닫기"
+    ],
+    "answer": "`with open(...) as ...` 구문 사용",
+    "explanation": "`with` 문은 '컨텍스트 관리자'를 이용하여 코드 블록이 시작될 때 파일을 열고, 블록이 어떤 이유로든 종료될 때(정상 종료, 오류 발생 등) 파일을 자동으로 닫아주므로 가장 안전하고 간결한 방법입니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 기존 파일을 읽기 전용으로 열며, 파일이 없으면 `FileNotFoundError`가 발생하는 모드는?",
+    "options": [
+      "r",
+      "w",
+      "a",
+      "x",
+      "r+"
+    ],
+    "answer": "r",
+    "explanation": "`r`(읽기) 모드나 `r+`(읽기/쓰기) 모드는 파일이 존재해야만 열 수 있습니다. `w`(쓰기), `a`(추가), `x`(생성) 모드는 파일이 없으면 새로 생성합니다."
+  },
+  {
+    "type": "mc",
+    "text": "파이썬 딕셔너리 객체를 JSON 형식의 문자열로 변환하는 함수는?",
+    "options": [
+      "`json.load()`",
+      "`json.dump()`",
+      "`json.loads()`",
+      "`json.dumps()`",
+      "`json.convert()`"
+    ],
+    "answer": "`json.dumps()`",
+    "explanation": "`json.dumps()`는 파이썬 객체를 JSON 형식의 **문자열(string)**로 변환하고, `json.dump()`는 파이썬 객체를 JSON 형식으로 **파일에** 씁니다. (s가 있고 없고의 차이)"
+  },
+  {
+    "type": "mc",
+    "text": "`print()` 함수가 출력을 마친 후, 줄바꿈(newline) 대신 다른 문자를 출력하고 싶을 때 사용하는 파라미터는?",
+    "options": [
+      "`sep`",
+      "`end`",
+      "`file`",
+      "`flush`",
+      "`newline`"
+    ],
+    "answer": "`end`",
+    "explanation": "`end` 파라미터의 기본값은 `'\\n'`(줄바꿈 문자)입니다. 이 값을 다른 문자열로 변경하면 줄바꿈 대신 해당 문자열이 출력됩니다. (예: `end=\"\"`)"
+  },
+  {
+    "type": "mc",
+    "text": "`f.readline()`과 `f.readlines()`의 차이에 대한 설명으로 올바른 것은?",
+    "options": [
+      "`readline`은 한 글자, `readlines`는 한 줄을 읽는다.",
+      "`readline()`은 다음 한 줄을, `readlines()`는 남은 줄을 리스트로 읽는다.",
+      "`readline`은 모든 줄, `readlines`는 한 줄을 읽는다.",
+      "둘은 기능이 완전히 동일하다.",
+      "`readline`은 문자열, `readlines`는 튜플을 반환한다."
+    ],
+    "answer": "`readline()`은 다음 한 줄을, `readlines()`는 남은 줄을 리스트로 읽는다.",
+    "explanation": "텍스트 모드에서 `readline()`은 현재 위치에서 다음 한 줄을 문자열로 반환하고, 파일 끝이면 빈 문자열을 반환합니다. 인자 없는 `readlines()`는 현재 위치부터 남은 줄을 리스트로 반환합니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 `sys` 모듈에 대한 설명으로 가장 적절한 것은?",
+    "options": [
+      "수학 계산을 위한 함수 모음이다.",
+      "CSV 파일을 다루는 모듈이다.",
+      "명령행 인수, 표준 입출력 스트림 등 인터프리터 관련 기능을 제공한다.",
+      "날짜와 시간 관련 기능을 제공한다.",
+      "랜덤 숫자를 생성하는 모듈이다."
+    ],
+    "answer": "명령행 인수, 표준 입출력 스트림 등 인터프리터 관련 기능을 제공한다.",
+    "explanation": "예: `sys.argv`는 명령행 인수, `sys.stdin`, `sys.stdout`, `sys.stderr`는 표준 스트림을 나타냅니다. `sys.exit()`는 `SystemExit`를 발생시킵니다."
+  }
+];
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = `q${questionNumber}`;
+                        radio.value = opt;
+                        radio.required = true;
+                        label.appendChild(radio);
+                        label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = `q${questionNumber}`;
+                        radio.value = opt;
+                        radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>

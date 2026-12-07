@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - 파이썬 조건문</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>6차시: 파이썬 조건문 응용 — 예제와 퀴즈</h1><p>Python 3.6 이상. 숫자를 입력하라는 예제에서는 안내에 맞는 숫자를 입력하세요.</p><main>
+<section>
+<h2>[기초 응용 예시 코드 5개]</h2>
+<h4>1. 놀이공원 입장료 계산기</h4>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">age = int(input("나이를 입력하세요: "))
+price = 0
+
+if age &lt; 0:
+    print("나이는 0 이상이어야 합니다.")
+elif age &lt; 8 or age &gt;= 65:
+    price = 0
+elif age &lt; 14:
+    price = 5000
+elif age &lt; 20:
+    price = 8000
+else:
+    price = 10000
+
+if age &gt;= 0:
+    print(f"입장료는 {price}원입니다.")</code></pre>
+<div class="core-concept">핵심: or 논리 연산자와 여러 elif를 사용하여 다양한 연령대에 따른 요금 부과 조건을 구현합니다.</div>
+<h4>2. 간단한 로그인 프로그램</h4><p>조건 분기용 모의 로그인입니다. 실제 계정이나 비밀번호를 사용하지 마세요.</p>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python"># 미리 저장된 아이디와 비밀번호
+saved_id = "python"
+saved_pw = "1234"
+
+user_id = input("아이디를 입력하세요: ")
+user_pw = input("비밀번호를 입력하세요: ")
+
+if user_id == saved_id and user_pw == saved_pw:
+    print("로그인 성공!")
+elif user_id == saved_id:
+    print("비밀번호가 틀렸습니다.")
+else:
+    print("존재하지 않는 아이디입니다.")</code></pre>
+<div class="core-concept">핵심: and 논리 연산자를 사용하여 아이디와 비밀번호가 모두 일치하는 경우를 확인하고, elif를 통해 아이디만 일치하는 경우를 구분합니다.</div>
+<h4>3. 홀수와 짝수 판별기</h4>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">number = int(input("정수를 입력하세요: "))
+
+if number % 2 == 0:
+    print(f"{number}은(는) 짝수입니다.")
+else:
+    print(f"{number}은(는) 홀수입니다.")</code></pre>
+<div class="core-concept">핵심: 나머지 연산자(%)를 사용하여 숫자를 2로 나눈 나머지가 0인지 확인하여 홀짝을 판별합니다.</div>
+<h4>4. 학점 변환 프로그램</h4>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">score = int(input("점수를 입력하세요 (0~100): "))
+
+if not 0 &lt;= score &lt;= 100:
+    print("0~100 범위의 점수를 입력하세요.")
+else:
+    if 90 &lt;= score &lt;= 100:
+        grade = "A"
+    elif 80 &lt;= score &lt; 90:
+        grade = "B"
+    elif 70 &lt;= score &lt; 80:
+        grade = "C"
+    else:
+        grade = "F"
+
+    print(f"당신의 학점은 {grade}입니다.")</code></pre>
+<div class="core-concept">핵심: 파이썬 특유의 연속 비교(90 &lt;= score &lt;= 100)를 활용하여 점수 범위를 직관적으로 설정합니다.</div>
+<h4>5. BMI(체질량지수) 계산과 조건 분기 (실습용)</h4><p>성인 BMI 구간을 단순화한 분기 실습이며 건강 진단에 사용하지 않습니다.</p>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">from math import isfinite
+
+height = float(input("키(cm)를 입력하세요: ")) / 100
+weight = float(input("몸무게(kg)를 입력하세요: "))
+
+if not (isfinite(height) and isfinite(weight) and height &gt; 0 and weight &gt; 0):
+    print("키와 몸무게에 양의 유한한 숫자를 입력하세요.")
+else:
+    bmi = weight / (height * height)
+    print(f"당신의 BMI 지수는 {bmi:.2f}입니다.")
+
+    if bmi &lt; 18.5:
+        print("저체중입니다.")
+    elif bmi &lt; 23:
+        print("정상입니다.")
+    elif bmi &lt; 25:
+        print("과체중입니다.")
+    else:
+        print("비만입니다.")</code></pre>
+<div class="core-concept">핵심: 수치 계산 결과(bmi)를 바탕으로 다중 조건문을 구성하여 상태를 분류합니다.</div>
+</section>
+<section>
+<h2>[심화 응용 예시 코드 5개]</h2>
+<h4>6. 가위바위보 게임</h4>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">import random
+
+choices = ["가위", "바위", "보"]
+computer = random.choice(choices)
+user = input("가위, 바위, 보 중 하나를 선택하세요: ").strip()
+
+print(f"컴퓨터: {computer}, 사용자: {user}")
+
+if user not in choices:
+    print("가위, 바위, 보 중 하나를 입력하세요.")
+elif user == computer:
+    print("비겼습니다!")
+elif (user == "가위" and computer == "보") or \
+     (user == "바위" and computer == "가위") or \
+     (user == "보" and computer == "바위"):
+    print("이겼습니다!")
+else:
+    print("졌습니다.")</code></pre>
+<div class="core-concept">핵심: random 모듈과 복합 논리 연산자(and, or)를 사용하여 게임의 승패 시나리오를 정의합니다.</div>
+<h4>7. 윤년 판별기</h4>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">year = int(input("연도를 입력하세요: "))
+
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print(f"{year}년은 윤년입니다.")
+else:
+    print(f"{year}년은 평년입니다.")</code></pre>
+<div class="core-concept">핵심: 복잡한 논리 조건을 괄호와 연산자 우선순위를 활용하여 한 줄의 조건식으로 표현합니다.</div>
+<h4>8. 사칙연산이 가능한 계산기</h4>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">num1 = float(input("첫 번째 숫자를 입력하세요: "))
+op = input("연산자(+, -, *, /)를 입력하세요: ")
+num2 = float(input("두 번째 숫자를 입력하세요: "))
+
+result = 0
+error = False
+
+if op == '+':
+    result = num1 + num2
+elif op == '-':
+    result = num1 - num2
+elif op == '*':
+    result = num1 * num2
+elif op == '/':
+    if num2 == 0:
+        print("오류: 0으로 나눌 수 없습니다.")
+        error = True
+    else:
+        result = num1 / num2
+else:
+    print("오류: 잘못된 연산자입니다.")
+    error = True
+
+if not error:
+    print(f"결과: {num1} {op} {num2} = {result}")</code></pre>
+<div class="core-concept">핵심: 문자열(연산자)을 조건으로 사용하고, 중첩 조건문을 통해 '0으로 나누는 경우' 같은 예외 상황을 처리합니다.</div>
+<h4>9. 리스트 내 특정 요소 존재 여부 확인</h4>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">fruits = ["사과", "바나나", "딸기", "포도"]
+my_fruit = input("좋아하는 과일은 무엇인가요? ")
+
+if my_fruit in fruits:
+    print(f"와! 저도 {my_fruit}를(을) 좋아해요.")
+else:
+    print(f"{my_fruit}도 맛있겠네요. 하지만 제가 가진 목록에는 없어요.")</code></pre>
+<div class="core-concept">핵심: 멤버십 연산자(in)를 활용하여 데이터 집합 안에 특정 값이 있는지 간결하게 확인합니다.</div>
+<h4>10. 사용자 이름에 따른 맞춤형 인사</h4>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python"># 홍길동, 구운몽, 인수샘 등에 따른 역할 구분
+name = input("이름을 입력하세요: ")
+
+if name == "인수샘":
+    print("안녕하세요, 선생님! 오늘 수업도 화이팅입니다.")
+elif name in ["홍길동", "구운몽"]:
+    print(f"반가워요, {name} 학생! 공부 열심히 하세요.")
+else:
+    print(f"환영합니다, {name}님!")</code></pre>
+<div class="core-concept">핵심: 특정 문자열 일치 여부와 리스트 포함 여부를 조건으로 사용하여 사용자별 맞춤 피드백을 구현합니다.</div>
+</section>
+</main><h2>연습 퀴즈</h2><p>OX 10문항과 5지선다 10문항. 문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+<script>
+    // 변수명을 questions로 통일했습니다.
+    const questions = [
+  {
+    "type": "ox",
+    "text": "`if a > 10 and a < 20:`은 a가 10보다 크고 20보다 작을 때 '참'이 된다.",
+    "answer": "O",
+    "explanation": "객체에는 자료형이 있지만, 변수 이름에 값을 대입할 때 자료형을 선언할 필요는 없습니다. 예: `a = 10`."
+  },
+  {
+    "type": "ox",
+    "text": "`if a == 1 or a == 2:` 조건문에서 a가 1이면, `a == 2` 조건은 검사하지 않는다.",
+    "answer": "O",
+    "explanation": "단락 평가(Short-circuit evaluation)에 의해, or 연산에서 앞의 조건이 참이면 뒤의 조건은 확인하지 않고 참을 반환합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`if`문 안에 또 다른 `if`문을 사용하는 것을 '반복 조건문'이라고 한다.",
+    "answer": "X",
+    "explanation": "if문 안에 또 다른 if문을 사용하는 것은 '중첩 조건문'이라고 부릅니다."
+  },
+  {
+    "type": "ox",
+    "text": "`x`가 정수라면 `x % 2 == 1`은 홀수를 판별하는 조건으로 사용할 수 있다.",
+    "answer": "O",
+    "explanation": "파이썬에서 정수를 양의 정수 2로 나눈 나머지는 0 또는 1입니다. 음의 홀수도 예를 들어 `-3 % 2 == 1`입니다."
+  },
+  {
+    "type": "ox",
+    "text": "파이썬에서 `10 <= age < 20`와 같은 형태의 비교 연산은 불가능하다.",
+    "answer": "X",
+    "explanation": "파이썬은 다른 언어와 달리 `10 <= age < 20`과 같은 직관적인 연속 비교 표현을 지원합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`elif`는 단독으로 사용할 수 없고, 반드시 `if`문 뒤에 와야 한다.",
+    "answer": "O",
+    "explanation": "elif와 else는 반드시 if문이 먼저 선언된 후에만 추가적인 조건을 판별하기 위해 사용될 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "리스트 `a = [1, 2, 3]`이 있을 때, `if 4 in a:`는 '참(True)'이 된다.",
+    "answer": "X",
+    "explanation": "in 연산자는 해당 요소가 리스트 안에 있을 때 참이 됩니다. 4는 리스트 a에 없으므로 거짓(False)이 됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "실행 흐름이 `if True:`에 도달하면 그 조건은 참으로 평가되어 들여쓴 블록에 진입한다.",
+    "answer": "O",
+    "explanation": "실행 흐름이 해당 헤더에 도달하면 조건은 참입니다. 블록 안의 모든 문장이 반드시 실행된다는 뜻은 아닙니다."
+  },
+  {
+    "type": "ox",
+    "text": "`x`가 정수일 때, `if x != 0:`의 조건은 `x`가 0이 아닌 경우에 참이다.",
+    "answer": "O",
+    "explanation": "!= 연산자는 두 값이 \"같지 않음\"을 비교하는 연산자입니다."
+  },
+  {
+    "type": "ox",
+    "text": "`if-elif-else` 구조에서 `if`와 `elif` 조건이 모두 참일 경우, 두 블록의 코드가 모두 실행된다.",
+    "answer": "X",
+    "explanation": "if-elif-else 구조에서는 위에서부터 검사하여 가장 먼저 참이 되는 단 하나의 블록만 실행하고 나머지는 건너뜁니다."
+  },
+  {
+    "type": "mc",
+    "text": "그레고리력에서 어떤 해가 윤년인지 정확히 판별하는 조건은?",
+    "options": [
+      "4의 배수인 해",
+      "100의 배수가 아닌 해",
+      "400의 배수인 해",
+      "(4의 배수이고 100의 배수가 아님) 또는 (400의 배수)",
+      "4의 배수이면서 400의 배수가 아닌 해"
+    ],
+    "answer": "(4의 배수이고 100의 배수가 아님) 또는 (400의 배수)",
+    "explanation": "윤년은 4의 배수이면서 100의 배수가 아니어야 하며, 혹은 400의 배수일 때 성립합니다."
+  },
+  {
+    "type": "mc",
+    "text": "'점수가 80점 이상 90점 미만'인 조건을 파이썬 코드로 올바르게 표현한 것은?",
+    "options": [
+      "if score >= 80 or score < 90:",
+      "if score > 80 and score < 90:",
+      "if 80 <= score < 90:",
+      "if 80 < score <= 90:",
+      "if 80 <= score <= 90:"
+    ],
+    "answer": "if 80 <= score < 90:",
+    "explanation": "파이썬에서는 `a <= x < b` 형태를 사용하여 범위를 직관적으로 표현할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드에서 첫 조건이 거짓일 때만 아이디 일치 여부를 검사하려면 빈칸에 어떤 키워드를 넣어야 하는가?\n`if user_id == saved_id and user_pw == saved_pw:`\n    `print(\"일치\")`\n`___ user_id == saved_id:`\n    `print(\"아이디만 일치\")`",
+    "options": [
+      "if",
+      "elif",
+      "else",
+      "for",
+      "while"
+    ],
+    "answer": "elif",
+    "explanation": "첫 조건이 거짓일 때 `elif`가 아이디 일치 여부를 검사합니다. 처음부터 아이디 확인을 통과했다는 뜻은 아닙니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드의 실행 결과는 무엇인가?\nscore = 75\nif score >= 80:\n  print(\"A\")\nelif score >= 70:\n  print(\"B\")\nelse:\n  print(\"C\")",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "아무것도 출력되지 않음",
+      "오류 발생"
+    ],
+    "answer": "B",
+    "explanation": "score가 75이므로 첫 번째 if(80 이상)는 거짓이고, 두 번째 elif(70 이상) 조건이 참이 되어 \"B\"가 출력됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "`if-elif-else` 구조에 대한 설명으로 **틀린** 것은?",
+    "options": [
+      "if와 elif의 조건이 모두 참이면 두 블록이 모두 실행된다.",
+      "조건은 위에서부터 순서대로 검사된다.",
+      "if 조건이 참이면, 아래 elif나 else는 검사하지 않는다.",
+      "else는 모든 if와 elif 조건이 거짓일 때 실행된다.",
+      "else가 없고 어느 조건도 참이 아니면 실행되는 분기가 없다."
+    ],
+    "answer": "if와 elif의 조건이 모두 참이면 두 블록이 모두 실행된다.",
+    "explanation": "여러 조건이 동시에 참일 수 있더라도, 구조상 가장 먼저 만나는 참인 조건의 블록 하나만 실행됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "입장료 예제의 기준에 따르면 만 65세의 입장료는?",
+    "options": [
+      "0원",
+      "5,000원",
+      "8,000원",
+      "10,000원",
+      "15,000원"
+    ],
+    "answer": "0원",
+    "explanation": "65세 이상은 첫 번째 조건에 해당하므로 무료입니다."
+  },
+  {
+    "type": "mc",
+    "text": "정수 `-3`에 대해 `-3 % 2 == 0`의 결과는?",
+    "options": [
+      "True",
+      "False",
+      "-1",
+      "1",
+      "오류 발생"
+    ],
+    "answer": "False",
+    "explanation": "`-3 % 2`는 1이므로 0과 같지 않습니다."
+  },
+  {
+    "type": "mc",
+    "text": "그레고리력에서 다음 중 윤년인 해는?",
+    "options": [
+      "1900년",
+      "1999년",
+      "2000년",
+      "2001년",
+      "2100년"
+    ],
+    "answer": "2000년",
+    "explanation": "2000은 400의 배수입니다. 1900과 2100은 100의 배수지만 400의 배수가 아닙니다."
+  },
+  {
+    "type": "mc",
+    "text": "계산기 예제에서 `8 / 0`에 해당하는 값을 입력하면 어떤 메시지가 출력되는가?",
+    "options": [
+      "결과: 0",
+      "결과: 8",
+      "오류: 잘못된 연산자입니다.",
+      "오류: 0으로 나눌 수 없습니다.",
+      "아무것도 출력되지 않음"
+    ],
+    "answer": "오류: 0으로 나눌 수 없습니다.",
+    "explanation": "나눗셈 분기에서 두 번째 숫자가 0인지 먼저 검사합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`fruits = [\"사과\", \"바나나\", \"딸기\", \"포도\"]`일 때, `\"배\" in fruits`의 결과는?",
+    "options": [
+      "True",
+      "None",
+      "\"배\"",
+      "오류 발생",
+      "False"
+    ],
+    "answer": "False",
+    "explanation": "리스트에 \"배\"가 없으므로 `in`의 결과는 `False`입니다."
+  }
+];
+
+    function renderQuestions() {
+        const oxContainer = document.getElementById('ox-questions');
+        const mcContainer = document.getElementById('mc-questions');
+        let questionNumber = 1;
+
+        questions.forEach(q => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-container';
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+            qDiv.appendChild(qText);
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            if (q.type === 'ox') {
+                ['O', 'X'].forEach(opt => {
+                    const label = document.createElement('label');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                    label.appendChild(radio); label.append(` ${opt}`);
+                    optionsDiv.appendChild(label);
+                });
+            } else if (q.type === 'mc') {
+                q.options.forEach(opt => {
+                    const label = document.createElement('label');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                    label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                    optionsDiv.appendChild(label);
+                });
+            }
+            qDiv.appendChild(optionsDiv);
+            if (q.type === 'ox') {
+                oxContainer.appendChild(qDiv);
+            } else {
+                mcContainer.appendChild(qDiv);
+            }
+            questionNumber++;
+        });
+    }
+
+    function submitQuiz(event) {
+        event.preventDefault();
+        const school = document.getElementById('school').value;
+        const studentId = document.getElementById('studentId').value;
+        const name = document.getElementById('name').value;
+        let score = 0;
+        let fileContent = "";
+        const resultsContainer = document.getElementById('results');
+        resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+        
+        for (let i = 0; i < questions.length; i++) {
+            const qNumber = i + 1;
+            const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+            const questionData = questions[i];
+            const resultItem = document.createElement('div');
+            resultItem.classList.add('result-item');
+            let resultText = `<strong>[${qNumber}번 문항]</strong><br>`;
+            
+            if (selectedOption && selectedOption.value === questionData.answer) {
+                score++;
+                resultItem.classList.add('correct');
+                resultText += `<strong>결과: 정답!</strong>`;
+            } else {
+                resultItem.classList.add('incorrect');
+                resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+            }
+            
+            const explanation = document.createElement('div');
+            explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+            resultItem.innerHTML = resultText;
+            resultItem.appendChild(explanation);
+            resultsContainer.appendChild(resultItem);
+            
+            fileContent += `[${qNumber}번 문항]\n문제: ${questionData.text}\n결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n\n`;
+        }
+        
+        const totalScore = (score / questions.length) * 100;
+        const summary = document.createElement('p');
+        summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+        resultsContainer.prepend(summary);
+        
+        const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점.txt`;
+        download(fileName, fileContent);
+    }
+
+    function download(filename, text) {
+        const element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+        element.setAttribute('download', filename);
+        element.style.display = 'none';
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+    }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+</script>
+
+</body>
+</html>

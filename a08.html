@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - while 반복문</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>8차시: 파이썬 while 반복문 — 예제와 퀴즈</h1><p>예제 실행 환경: Python 3.6 이상. 입력을 받는 예제는 안내에 따라 종료값까지 입력하세요.</p><main>
+<h2>1. 파이썬 예제 코드: while 반복문</h2>
+<section>
+<h3>1.1. 기초 파이썬 예시 코드 (5개)</h3>
+<p class="note">기초 예제는 while 문의 기본적인 구조와 조건 변화, 그리고 무한 루프 탈출법을 다룹니다.</p>
+<h4>1. 기본적인 카운터</h4>
+<p class="note"># 1부터 5까지 숫자를 세며 출력합니다. 조건(count &lt;= 5)이 거짓이 될 때까지 반복합니다.</p>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">count = 1
+while count &lt;= 5:
+    print(f"{count}번째 실행")
+    count += 1 # count 값을 1씩 증가시켜 언젠가 조건이 거짓이 되게 만듭니다.</code></pre>
+<h4>2. 특정 입력이 들어올 때까지 반복</h4>
+<p class="note"># 사용자가 'exit'를 입력할 때까지 계속해서 입력을 받습니다.</p>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">prompt = "메시지를 입력하세요 ('exit'를 입력하면 종료): "
+message = ""
+
+while message.lower() != 'exit':
+    message = input(prompt)
+    if message.lower() != 'exit':
+        print(f"입력된 메시지: {message}")
+
+print("프로그램을 종료합니다.")</code></pre>
+<h4>3. 플래그(flag) 변수 사용하기</h4>
+<p class="note"># 여러 조건에 의해 종료되어야 할 때 변수를 하나 두어 관리하면 편리합니다.</p>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">active = True
+while active:
+    response = input("계속하시겠습니까? (yes/no): ")
+    if response.lower() == 'no':
+        active = False
+    else:
+        print("작업을 진행합니다...")</code></pre>
+<h4>4. 무한 루프와 break</h4>
+<p class="note"># while True는 무한 루프를 만들며, 내부에서 break를 만나면 루프를 즉시 탈출합니다.</p>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">while True:
+    city = input("방문하고 싶은 도시를 입력하세요 (종료하려면 'quit'): ")
+    if city.lower() == 'quit':
+        break
+    print(f"{city}에 가고 싶으시군요!")</code></pre>
+<h4>5. 리스트 요소 제거하기</h4>
+<p class="note"># 리스트 안의 특정 값이 모두 사라질 때까지 반복하여 제거합니다.</p>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">pets = ['dog', 'cat', 'dog', 'goldfish', 'cat', 'rabbit', 'cat']
+print(f"제거 전: {pets}")
+
+while 'cat' in pets:
+    pets.remove('cat')
+
+print(f"제거 후: {pets}")</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 예시 코드 (5개)</h3>
+<p class="note">응용 예제는 데이터의 이동, 입력 유효성 검사 등 실질적인 로직 구현을 다룹니다.</p>
+<h4>1. 리스트 간 데이터 이동하기</h4>
+<p class="note"># 미완료 목록에서 완료 목록으로 데이터를 하나씩 옮깁니다.</p>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">unconfirmed_users = ['홍길동', '구운몽', '인수샘']
+confirmed_users = []
+
+while unconfirmed_users:
+    current_user = unconfirmed_users.pop()
+    print(f"사용자 확인 중: {current_user}")
+    confirmed_users.append(current_user)
+
+print("\n--- 확인된 사용자 리스트 ---")
+for user in confirmed_users:
+    print(user)</code></pre>
+<h4>2. 숫자를 입력할 때까지 반복하기</h4>
+<p class="note"># 사용자가 올바른 형식의 숫자를 입력할 때까지 계속 요청합니다.</p>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">number = ""
+while not number.isdigit():
+    number = input("나이를 숫자로만 입력해 주세요: ")
+    if not number.isdigit():
+        print("잘못된 입력입니다. 다시 입력하세요.")
+
+print(f"당신의 나이는 {number}세입니다.")</code></pre>
+<h4>3. 간단한 은행 키오스크</h4>
+<p class="note"># 잔액 내에서 출금을 반복하고 메뉴를 선택하는 구조입니다.</p>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">balance = 50000
+while True:
+    print(f"\n현재 잔액: {balance}원")
+    choice = input("1: 입금, 2: 출금, 3: 종료: ").strip()
+    if choice == "3":
+        print("이용해 주셔서 감사합니다.")
+        break
+    if choice not in ("1", "2"):
+        print("잘못된 메뉴 선택입니다.")
+        continue
+    try:
+        amount = int(input("금액: "))
+    except ValueError:
+        print("정수를 입력하세요.")
+        continue
+    if amount &lt;= 0:
+        print("금액은 0보다 커야 합니다.")
+        continue
+    if choice == "1":
+        balance += amount
+    elif amount &gt; balance:
+        print("잔액이 부족합니다.")
+    else:
+        balance -= amount</code></pre>
+<h4>4. continue 사용하기</h4>
+<p class="note"># 현재 숫자가 짝수일 경우 아래를 건너뛰고 루프의 처음으로 돌아갑니다.</p>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">current_number = 0
+while current_number &lt; 10:
+    current_number += 1
+    if current_number % 2 == 0:
+        continue
+    print(f"홀수 출력: {current_number}")</code></pre>
+<h4>5. 딕셔너리에 사용자 입력 저장하기</h4>
+<p class="note"># 반복문을 통해 여러 명의 정보를 딕셔너리에 누적합니다.</p>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python">responses = {}
+polling_active = True
+
+while polling_active:
+    name = input("\n성함이 어떻게 되세요? ")
+    response = input("어떤 프로그래밍 언어를 좋아하세요? ")
+    
+    responses[name] = response
+    
+    repeat = input("다른 분도 참여하시겠습니까? (yes/no) ")
+    if repeat.lower() == 'no':
+        polling_active = False
+
+print("\n--- 설문 조사 결과 ---")
+for name, language in responses.items():
+    print(f"{name}님은 {language} 언어를 좋아합니다.")</code></pre>
+</section>
+<section>
+<h3>1.3. 심화 파이썬 예시 코드 (5개)</h3>
+<p class="note">심화 예제는 알고리즘 구현 및 견고한 예외 처리 기법을 다룹니다.</p>
+<h4>1. do-while 루프 흉내 내기</h4>
+<p class="note"># 파이썬에는 `do-while`이 없지만, `while True`와 `break`로 비슷하게 구현할 수 있습니다.</p>
+<button aria-controls="example-11" aria-label="예제 11 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-11"><code class="language-python">while True:
+    response = input("y 또는 n을 입력하세요: ")
+    if response.lower() in ('y', 'n'):
+        break
+print(f"올바른 입력: {response}")</code></pre>
+<h4>2. 유클리드 호제법으로 최대공약수(GCD) 구하기</h4>
+<p class="note"># while문을 사용한 고전적인 알고리즘입니다.</p>
+<button aria-controls="example-12" aria-label="예제 12 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-12"><code class="language-python">a, b = 48, 18
+temp_a, temp_b = a, b
+
+while temp_b != 0:
+    temp_a, temp_b = temp_b, temp_a % temp_b
+
+print(f"{a}와 {b}의 최대공약수는 {temp_a}입니다.")</code></pre>
+<h4>3. try-except와 함께 사용하여 견고한 입력 받기</h4>
+<p class="note"># 숫자가 아닌 입력이 들어와도 프로그램이 죽지 않고 다시 입력받습니다.</p>
+<button aria-controls="example-13" aria-label="예제 13 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-13"><code class="language-python">while True:
+    try:
+        age = int(input("나이를 숫자로 입력하세요: "))
+        break # 숫자로 변환 성공 시 루프 탈출
+    except ValueError:
+        print("잘못된 입력입니다. 정수를 입력해 주세요.")</code></pre>
+<h4>4. 무한 스트림 데이터 처리 흉내 내기</h4>
+<p class="note"># 특정 조건이 충족될 때까지 누적 합계를 구합니다.</p>
+<button aria-controls="example-14" aria-label="예제 14 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-14"><code class="language-python">total = 0
+count = 0
+while total &lt; 100:
+    val = int(input(f"현재 합계 {total}. 더할 숫자를 입력하세요: "))
+    total += val
+    count += 1
+print(f"축하합니다! {count}번의 입력 만에 목표치 {total}을(를) 달성했습니다.")</code></pre>
+<h4>5. 로또 번호 생성 (중복 없이 6개)</h4>
+<p class="note"># 중복되지 않는 숫자가 6개가 될 때까지 계속 생성합니다.</p>
+<button aria-controls="example-15" aria-label="예제 15 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-15"><code class="language-python">import random
+
+lotto = []
+while len(lotto) &lt; 6:
+    num = random.randint(1, 45)
+    if num not in lotto:
+        lotto.append(num)
+
+lotto.sort()
+print(f"이번 주 행운의 번호: {lotto}")</code></pre>
+</section>
+</main><section><h2>퀴즈 전 확인</h2><p>while은 실행부에 들어가기 전에 조건을 검사합니다. continue는 현재 반복의 나머지를 건너뛰고 조건을 다시 검사하며, break는 가장 가까운 반복문을 빠져나갑니다. while의 else는 조건 검사 결과가 거짓일 때 실행되므로, 처음부터 거짓인 경우도 포함됩니다.</p></section><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+
+const questions = [
+  {
+    "type": "ox",
+    "text": "`while` 문은 주어진 조건이 `False`인 동안 반복 실행된다.",
+    "answer": "X",
+    "explanation": "객체에는 자료형이 있지만, 변수 이름에 값을 대입할 때 자료형을 선언할 필요는 없습니다. 예: `a = 10`."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 루프 안에서 조건과 관련된 변수 값이 바뀌지 않으면 무한 루프에 빠질 수 있다.",
+    "answer": "O",
+    "explanation": "조건이 계속 참이고 `break` 등의 종료 경로도 실행되지 않으면 무한 반복합니다. 조건을 바꾸거나 종료 분기를 마련할 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 안에서 `break`가 실행되면 그 `break`를 가장 가까이 감싸는 반복문을 빠져나간다.",
+    "answer": "O",
+    "explanation": "`break`는 가장 가까운 반복문(for 또는 while)을 즉시 탈출하는 역할을 합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 문에서는 `for` 문과 달리 `else` 블록을 사용할 수 없다.",
+    "answer": "X",
+    "explanation": "`while` 문도 `for` 문과 마찬가지로 `else` 블록을 가질 수 있습니다. 이 `else` 블록은 루프가 `break` 없이 정상적으로 종료되었을 때 실행됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while 1:`과 `while True:`는 모두 조건이 항상 참이며, 별도의 종료 경로가 없으면 무한 반복한다.",
+    "answer": "O",
+    "explanation": "파이썬에서는 숫자 `0`을 제외한 모든 숫자를 `True`로 간주합니다(Truthy). 따라서 `while 1:`은 `while True:`와 같은 의미입니다."
+  },
+  {
+    "type": "ox",
+    "text": "`continue` 문은 반복문의 다음 단계로 넘어가지 않고 현재 위치에 머물게 한다.",
+    "answer": "X",
+    "explanation": "`continue`는 현재 반복의 남은 부분을 건너뛰고, 즉시 `while` 문의 조건 검사 부분으로 돌아가 다음 반복을 시작합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 문은 반복 횟수를 미리 알 수 없는 경우에는 사용할 수 없다.",
+    "answer": "X",
+    "explanation": "조건이 참인 동안 반복하므로 입력에 따라 종료하는 등 횟수를 미리 알 수 없는 경우에도 사용할 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 문의 조건식 끝에는 콜론(`:`)을 붙이지 않아도 된다.",
+    "answer": "X",
+    "explanation": "`while 조건:`과 같이 조건식의 끝에는 반드시 콜론을 붙여 코드 블록의 시작을 알려야 합니다."
+  },
+  {
+    "type": "ox",
+    "text": "빈 리스트 `my_list = []`가 있을 때, `while my_list:` 루프의 몸통은 실행되지 않는다.",
+    "answer": "O",
+    "explanation": "파이썬에서 빈 리스트, 빈 튜플, 빈 문자열 등은 `False`로 간주됩니다(Falsy). 따라서 `while []`의 조건은 `False`가 되어 루프가 시작되지 않습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`while` 문은 다른 `while` 문이나 `for` 문 안에 중첩하여 사용할 수 있다.",
+    "answer": "O",
+    "explanation": "반복문은 서로 중첩하여 다차원적인 반복 구조를 만들 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "0부터 9까지 차례로 출력한 뒤 조건이 거짓이 되어 종료하려면 빈칸에 무엇을 넣어야 하는가?\n`i = 0`\n`while i < 10:`\n`  print(i)`\n`  ___`",
+    "options": [
+      "`i -= 1`",
+      "`break`",
+      "`i += 1`",
+      "`continue`",
+      "`pass`"
+    ],
+    "answer": "`i += 1`",
+    "explanation": "변수 `i`의 값을 1씩 증가시켜야 언젠가 `i < 10` 조건이 거짓이 되어 루프를 탈출할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드의 실행 결과는? (맨 끝 공백은 제외)\n`count = 3`\n`while count > 0:`\n`  print(count, end=\" \")`\n`  count -= 1`",
+    "options": [
+      "`3 2 1 0`",
+      "`3 2 1`",
+      "`2 1 0`",
+      "`3 2`",
+      "무한 루프"
+    ],
+    "answer": "`3 2 1`",
+    "explanation": "`count`가 3, 2, 1일 때 `while` 조건이 참이 되어 `print`가 실행됩니다. `count`가 0이 되면 `0 > 0`이 거짓이므로 루프가 종료됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "현재 반복문만 즉시 빠져나가고, 함수나 프로그램 전체를 끝내지는 않는 키워드는?",
+    "options": [
+      "`continue`",
+      "`exit`",
+      "`stop`",
+      "`return`",
+      "`break`"
+    ],
+    "answer": "`break`",
+    "explanation": "`break` 키워드는 `for`나 `while` 같은 반복문의 실행을 그 즉시 완전히 중단하고 루프 다음 코드로 넘어갑니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 반복 횟수가 사용자의 입력에 따라 달라지는 상황은?",
+    "options": [
+      "리스트의 모든 요소를 한 번씩 출력할 때",
+      "1부터 100까지의 합을 구할 때",
+      "사용자가 특정 값을 입력할 때까지 계속 입력을 받을 때",
+      "구구단 5단을 출력할 때",
+      "문자열의 글자 수를 셀 때"
+    ],
+    "answer": "사용자가 특정 값을 입력할 때까지 계속 입력을 받을 때",
+    "explanation": "종료값을 몇 번째에 입력할지 미리 알 수 없습니다. 이처럼 조건에 따라 반복을 끝낼 때 `while`을 사용할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드의 출력 결과는? (맨 끝 공백은 제외)\n`n = 0`\n`while n < 5:`\n`  n += 1`\n`  if n == 3: continue`\n`  print(n, end=\" \")`",
+    "options": [
+      "`1 2 3 4 5`",
+      "`1 2 4 5`",
+      "`0 1 2 4`",
+      "`1 2`",
+      "`1 2 4`"
+    ],
+    "answer": "`1 2 4 5`",
+    "explanation": "`n`이 3이 되면 `continue` 문을 만나 `print`가 실행되지 않고 다음 반복으로 넘어갑니다. 따라서 3만 빼고 1, 2, 4, 5가 출력됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "`while-else` 구문에서 `else` 블록이 실행되는 경우는?",
+    "options": [
+      "`while`문이 `break`로 중단되었을 때",
+      "`while`문이 `return`을 만났을 때",
+      "조건이 참인 상태에서 반복이 계속되는 중일 때",
+      "조건 검사 결과가 거짓이 되어 반복이 끝날 때 (처음 검사도 포함)",
+      "`else` 블록은 항상 실행된다"
+    ],
+    "answer": "조건 검사 결과가 거짓이 되어 반복이 끝날 때 (처음 검사도 포함)",
+    "explanation": "조건 검사에서 거짓이 나오면 `else`가 실행됩니다. 처음부터 거짓인 경우도 포함하며, `break`나 `return`으로 빠져나가면 실행되지 않습니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 실행하면 무한 반복을 하지 않는 코드는?",
+    "options": [
+      "`while True: pass`",
+      "`while 1: pass`",
+      "`while \" \": pass`",
+      "`while False: pass`",
+      "`while not False: pass`"
+    ],
+    "answer": "`while False: pass`",
+    "explanation": "`while False`의 조건은 처음부터 거짓이므로 실행부에 진입하지 않습니다. 나머지는 조건이 항상 참입니다. 공백 한 칸이 있는 문자열도 비어 있지 않아 참입니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드의 출력 결과는? (맨 끝 공백은 제외)\n`i = 5`\n`while True:`\n`  print(i, end=\" \")`\n`  if i == 1: break`\n`  i -= 2`",
+    "options": [
+      "`5 3 1`",
+      "`5 3`",
+      "`5 3 1 -1 ...` (무한 루프)",
+      "`3 1`",
+      "`5`"
+    ],
+    "answer": "`5 3 1`",
+    "explanation": "`i`가 5, 3, 1일 때 `print`가 실행됩니다. `i`가 1이 되어 출력된 후, `if i == 1:` 조건이 참이 되어 `break`가 실행되고 루프가 종료됩니다."
+  },
+  {
+    "type": "mc",
+    "text": "`for`와 `while`의 반복 방식을 올바르게 비교한 것은?",
+    "options": [
+      "`while`문은 더 빠르다",
+      "`for`문만 `break`를 사용할 수 있다",
+      "`for`는 반복 가능한 객체를 순회하고, `while`은 조건이 참인 동안 반복한다.",
+      "`while`문만 중첩해서 사용할 수 있다",
+      "`for`문은 변수 선언이 필요없다"
+    ],
+    "answer": "`for`는 반복 가능한 객체를 순회하고, `while`은 조건이 참인 동안 반복한다.",
+    "explanation": "`for`문은 반복 가능한 객체의 요소를 순회하는 것이 목적이고, `while`문은 조건이 참인 동안 반복하는 것이 목적입니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 코드의 실행 결과는?\n`num = 10`\n`while num > 5:`\n`  num -= 1`\n`else:`\n`  print(num)`",
+    "options": [
+      "10",
+      "9",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": "5",
+    "explanation": "`num`이 5가 되면 `5 > 5` 조건이 거짓이 되어 루프가 정상 종료됩니다. 그 후 `else` 블록이 실행되어 최종 값인 5가 출력됩니다."
+  }
+];
+
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio); label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>

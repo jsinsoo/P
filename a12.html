@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - 문자열 처리</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>12차시: 파이썬 문자열 처리 — 예제와 퀴즈</h1><p>예제 실행 환경: Python 3.6 이상.</p><main>
+<h2>1. 파이썬 예제 코드: 문자열 처리</h2>
+<section>
+<h3>1.1. 기초 파이썬 예시 코드 (5개)</h3>
+<p class="note">기초 예제는 문자열을 만들고, 길이를 재거나, 특정 문자에 접근하는 가장 기본적인 방법을 다룹니다.</p>
+<h4>1. 문자열 생성과 인덱싱</h4>
+<p class="note"># 작은따옴표, 큰따옴표, 세 개짜리 따옴표 모두 사용 가능합니다.</p>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">s1 = 'Hello'
+s2 = "Python"
+s3 = """이것은
+여러 줄에 걸친
+문자열입니다."""
+
+print(s1)
+print("s2의 첫 번째 글자:", s2[0])    # 'P'
+print("s2의 마지막 글자:", s2[-1])   # 'n'</code></pre>
+<h4>2. 문자열 연결(+)과 반복(*)</h4>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">first = "파이썬은 "
+second = "재미있다!"
+
+# 문자열 연결
+sentence = first + second
+print(sentence)
+
+# 문자열 반복
+laugh = "하" * 5
+print(laugh)</code></pre>
+<h4>3. 문자열 길이 구하기 (len())</h4>
+<p class="note"># len() 함수는 공백을 포함한 유니코드 코드 포인트 수를 반환합니다.</p>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">text = "안녕하세요, 인수샘입니다."
+print(f"문자열 길이: {len(text)}")</code></pre>
+<h4>4. 문자열 슬라이싱 (Slicing)</h4>
+<p class="note"># [시작:끝] 형식을 사용하여 문자열의 일부분을 추출합니다.</p>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">product_code = "ABC123-X456789"
+category = product_code[:6]  # 인덱스 0~5
+series = product_code[7]     # 하이픈 뒤 첫 문자
+print("상품 분류 코드:", category)
+print("시리즈 문자:", series)</code></pre>
+<h4>5. 대소문자 변환 (upper, lower)</h4>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">word = "Python is Good"
+print("대문자로:", word.upper())
+print("소문자로:", word.lower())</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 예시 코드 (5개)</h3>
+<p class="note">응용 예제는 문자열을 쪼개고 합치거나, 공백을 제거하는 등 실질적인 데이터 정제 방법을 다룹니다.</p>
+<h4>1. 문자열 나누기 (.split())</h4>
+<p class="note"># 특정 구분자를 기준으로 문자열을 리스트로 나눕니다.</p>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">data = "홍길동,구운몽,인수샘"
+names = data.split(",") # 쉼표를 기준으로 나눔
+print(names)
+
+address = "서울시 강남구 역삼동"
+parts = address.split() # 공백을 기준으로 나눔
+print(parts)</code></pre>
+<h4>2. 문자열 바꾸기 (.replace())</h4>
+<p class="note"># 특정 문자열을 찾아 다른 문자열로 변경합니다.</p>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">sentence = "I like Java. Java is fun."
+new_sentence = sentence.replace("Java", "Python")
+print(new_sentence)</code></pre>
+<h4>3. 공백 제거하기 (.strip())</h4>
+<p class="note"># 문자열 양옆의 불필요한 공백이나 줄바꿈을 제거합니다.</p>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">user_input = "   인수샘   "
+print(f"원본: '{user_input}'")
+print(f"제거: '{user_input.strip()}'")</code></pre>
+<h4>4. 문자열 포매팅 (f-string)</h4>
+<p class="note"># 변수를 문자열 안에 직관적으로 삽입합니다.</p>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">name = "홍길동"
+age = 25
+print(f"제 이름은 {name}이고, 나이는 {age}세입니다.")</code></pre>
+<h4>5. 문자열 개수 세기 (.count())</h4>
+<p class="note"># 특정 문자나 단어가 몇 번 등장하는지 확인합니다.</p>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python">poem = "동해물과 백두산이 마르고 닳도록"
+print("백두산 등장 횟수:", poem.count("백두산"))</code></pre>
+</section>
+<section>
+<h3>1.3. 심화 파이썬 예시 코드 (4개)</h3>
+<p class="note">심화 예제는 문자열 검색, 검증, 고급 결합 기법 등을 다룹니다.</p>
+<h4>1. 리스트를 문자열로 합치기 (.join())</h4>
+<p class="note"># 리스트의 요소들을 하나의 문자열로 합칩니다.</p>
+<button aria-controls="example-11" aria-label="예제 11 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-11"><code class="language-python">words = ["Life", "is", "too", "short"]
+
+# " " (공백)을 구분자로 하여 합치기
+sentence = " ".join(words)
+print(sentence)
+
+# "-"을 구분자로 하여 합치기
+date_parts = ["2026", "03", "21"]
+date_string = "-".join(date_parts)
+print(date_string)</code></pre>
+<h4>2. 위치 찾기 (.find() vs .index())</h4>
+<p class="note"># 특정 부분 문자열이 시작되는 첫 번째 인덱스를 찾습니다.</p>
+<button aria-controls="example-12" aria-label="예제 12 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-12"><code class="language-python">text = "apple, banana"
+
+# .find(): 찾는 문자열이 없으면 -1을 반환합니다.
+print("banana의 위치:", text.find("banana"))
+print("orange의 위치:", text.find("orange")) # -1
+
+# .index(): 찾는 문자열이 없으면 ValueError 오류를 발생시킵니다.
+print("apple의 위치:", text.index("apple"))
+# print(text.index("orange")) # 이 코드는 오류를 발생시킴</code></pre>
+<h4>3. 시작/끝 문자열 확인 (.startswith(), .endswith())</h4>
+<p class="note"># 파일 확장자를 확인하거나, 특정 프로토콜로 시작하는지 검사할 때 유용합니다.</p>
+<button aria-controls="example-13" aria-label="예제 13 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-13"><code class="language-python">filename = "report.pdf"
+url = "https://example.com"
+
+if filename.endswith(".pdf"):
+    print("PDF 파일입니다.")
+
+if url.startswith("https://"):
+    print("주소 문자열이 https://로 시작합니다.")</code></pre><p>접두사나 확장자를 비교하는 예제입니다. 문자열 검사만으로 사이트의 안전성이나 실제 파일 형식을 확인할 수는 없습니다.</p>
+<h4>4. 문자열 구성 확인 (.isdigit(), .isalpha())</h4>
+<p class="note"># 문자열이 숫자로만 혹은 문자로만 이루어져 있는지 검사합니다.</p>
+<button aria-controls="example-14" aria-label="예제 14 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-14"><code class="language-python">s1 = "12345"
+s2 = "Python"
+
+print(f"'{s1}'는 숫자입니까? {s1.isdigit()}")
+print(f"'{s2}'는 문자로만 되어 있습니까? {s2.isalpha()}")</code></pre>
+</section>
+</main><section><h2>퀴즈 전 확인</h2><p>문자열은 직접 수정할 수 없습니다. 슬라이싱은 끝 인덱스를 포함하지 않으며, 간격에 -1을 쓰면 역순으로 읽습니다. split은 문자열을 나누고 join은 요소 사이에 구분자를 넣어 합칩니다.</p><p>찾는 부분 문자열이 없으면 find는 -1을 반환하고 index는 ValueError를 발생시킵니다.</p></section><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+
+const questions = [
+  {
+    "type": "ox",
+    "text": "파이썬에서 문자열은 한 번 생성되면 그 내용을 직접 수정할 수 없다 (immutable).",
+    "answer": "O",
+    "explanation": "문자열은 변경 불가능한 자료형입니다. `.replace()` 같은 메소드는 새로운 문자열을 반환할 뿐, 원본을 바꾸지 않습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`s = \"abc\"`일 때, `s[1] = \"B\"`와 같이 특정 문자를 변경할 수 있다.",
+    "answer": "X",
+    "explanation": "문자열은 변경 불가능(immutable)하므로, 인덱스를 통해 특정 문자를 직접 수정하려고 하면 `TypeError`가 발생합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`\"apple\".split(\"p\")`의 결과는 `[\"a\", \"\", \"le\"]` 이다.",
+    "answer": "O",
+    "explanation": "구분자(\"p\")가 연속으로 나올 경우 그 사이에는 빈 문자열(`\"\"`)이 생성됩니다. `apple` -> `a` | `p` | `p` | `le` -> `['a', '', 'le']`"
+  },
+  {
+    "type": "ox",
+    "text": "`len(\"안녕하세요\")`의 결과는 5이다.",
+    "answer": "O",
+    "explanation": "`len()`은 문자열의 유니코드 코드 포인트 수를 반환합니다. `\"안녕하세요\"`는 코드 포인트 5개로 구성됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "`\" python \".strip()`은 원본 문자열 자체를 변경한다.",
+    "answer": "X",
+    "explanation": "`strip()`은 양쪽 공백을 제거한 결과를 반환합니다. 원래 문자열은 수정되지 않으므로, 변수에 결과를 저장하려면 `a = a.strip()`처럼 다시 대입합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`s.find(\"a\")`는 문자열 `s`에 \"a\"가 없으면 `-1`을 반환한다.",
+    "answer": "O",
+    "explanation": "`.find()`는 찾는 문자열이 없을 경우 오류 대신 `-1`을 반환하여 프로그램이 멈추지 않게 합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`s.index(\"a\")`는 문자열 `s`에 \"a\"가 없으면 `-1`을 반환한다.",
+    "answer": "X",
+    "explanation": "`.index()`는 찾는 문자열이 없을 경우 `-1`이 아닌 `ValueError` 오류를 발생시킵니다."
+  },
+  {
+    "type": "ox",
+    "text": "`\"1,2,3\".split()` 코드의 결과는 `[\"1\", \"2\", \"3\"]`이다.",
+    "answer": "X",
+    "explanation": "`.split()`에 구분자를 지정하지 않으면 공백을 기준으로 나눕니다. 쉼표로 나누려면 `.split(\",\")`을 사용해야 하므로, 위 코드의 결과는 `[\"1,2,3\"]` 입니다."
+  },
+  {
+    "type": "ox",
+    "text": "`\"*\".join([\"a\", \"b\", \"c\"])`의 결과는 `\"*a*b*c\"`이다.",
+    "answer": "X",
+    "explanation": "`join()`은 요소 사이에만 구분자를 넣습니다. 따라서 결과는 `\"a*b*c\"`입니다."
+  },
+  {
+    "type": "ox",
+    "text": "f-string은 Python 3.6 버전부터 사용할 수 있는 기능이다.",
+    "answer": "O",
+    "explanation": "f-string(`f\"...\"`)은 Python 3.6에 도입된 현대적이고 가독성 높은 문자열 포매팅 방법입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`s = \"Hello, world!\"`일 때, `s[7:12]`의 결과는?",
+    "options": [
+      "`\"world\"`",
+      "`\"world!\"`",
+      "`\" worl\"`",
+      "`\"orld\"`",
+      "`\"orld!\"`"
+    ],
+    "answer": "`\"world\"`",
+    "explanation": "슬라이싱은 `[7:12]`일 때 7번 인덱스부터 11번 인덱스까지 추출합니다. 따라서 `\"world\"`가 정답입니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 문자열 양쪽의 공백을 제거하는 메소드는?",
+    "options": [
+      "`.remove()`",
+      "`.delete()`",
+      "`.cut()`",
+      "`.trim()`",
+      "`.strip()`"
+    ],
+    "answer": "`.strip()`",
+    "explanation": "`.strip()`은 문자열의 시작과 끝에 있는 공백을 제거합니다. `.trim()`은 자바스크립트 등 타 언어에서 주로 쓰입니다."
+  },
+  {
+    "type": "mc",
+    "text": "`s = \"python\"`일 때, `s.replace(\"p\", \"P\")`의 결과는?",
+    "options": [
+      "`\"Python\"`",
+      "`\"python\"`",
+      "`None`",
+      "`True`",
+      "오류 발생"
+    ],
+    "answer": "`\"Python\"`",
+    "explanation": "`.replace()` 메소드는 지정한 문자를 새로운 문자로 교체한 새 문자열을 반환합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`[\"Life\", \"is\", \"short\"]` 리스트를 `\"Life is short\"` 문자열로 만들고 싶을 때, 올바른 코드는?",
+    "options": [
+      "`\" \".split([\"Life\", \"is\", \"short\"])`",
+      "`\" \".join([\"Life\", \"is\", \"short\"])`",
+      "`\" \".connect([\"Life\", \"is\", \"short\"])`",
+      "`str.join(\"\", [\"Life\", \"is\", \"short\"])`",
+      "`[\"Life\", \"is\", \"short\"].join(\" \")`"
+    ],
+    "answer": "`\" \".join([\"Life\", \"is\", \"short\"])`",
+    "explanation": "`\" \".join(...)`은 요소 사이에 공백을 넣습니다. `str.join()`으로 직접 호출하는 방식도 가능하지만, 이 보기의 빈 구분자는 공백을 넣지 않습니다."
+  },
+  {
+    "type": "mc",
+    "text": "`s = \"abcde\"`일 때, `s[::-1]` 코드의 결과는?",
+    "options": [
+      "`\"edcba\"`",
+      "`\"abcde\"`",
+      "`\"ace\"`",
+      "`\"a\"`",
+      "오류 발생"
+    ],
+    "answer": "`\"edcba\"`",
+    "explanation": "슬라이싱 `[::-1]`은 전체 문자열을 뒤집어 반환하는 파이썬의 관용적인 표현입니다."
+  },
+  {
+    "type": "mc",
+    "text": "변수 `name`과 `age`를 `f\"제 이름은 {name}이고, 나이는 {age}입니다.\"`와 같이 포매팅하는 방법을 무엇이라고 하는가?",
+    "options": [
+      "C-style 포매팅",
+      "`.format()` 메소드",
+      "f-string (formatted string literal)",
+      "문자열 연결",
+      "템플릿 문자열"
+    ],
+    "answer": "f-string (formatted string literal)",
+    "explanation": "문자열 앞에 f를 붙여 변수를 직접 삽입하는 방식은 f-string이라고 불립니다."
+  },
+  {
+    "type": "mc",
+    "text": "`\"image.jpg\".startswith(\"image\")`의 결과는?",
+    "options": [
+      "`True`",
+      "`False`",
+      "`0`",
+      "`1`",
+      "`-1`"
+    ],
+    "answer": "`True`",
+    "explanation": "`.startswith()`는 문자열이 특정 문구로 시작하는지 확인하여 불리언(True/False) 값을 반환합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`\"42\".isdigit()`의 결과는?",
+    "options": [
+      "`True`",
+      "`False`",
+      "`42`",
+      "`\"42\"`",
+      "오류 발생"
+    ],
+    "answer": "`True`",
+    "explanation": "`isdigit()`은 비어 있지 않고 모든 문자가 유니코드 숫자 문자일 때 `True`를 반환합니다. `\"42\"`는 이 조건을 충족합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`s = \"abc\"`일 때 `len(s)`의 결과는?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "`len()`은 문자열의 총 길이를 반환합니다."
+  },
+  {
+    "type": "mc",
+    "text": "문자열 `s`에 `\"x\"`가 없을 때, `s.find(\"x\")`와 `s.index(\"x\")`의 차이는?",
+    "options": [
+      "반환하는 인덱스 값이 다르다",
+      "`find`는 정수, `index`는 문자열을 반환한다",
+      "실행 속도 차이가 매우 크다",
+      "찾는 값이 없을 때 `find`는 -1을, `index`는 오류를 발생시킨다",
+      "두 함수는 기능이 완전히 동일하다"
+    ],
+    "answer": "찾는 값이 없을 때 `find`는 -1을, `index`는 오류를 발생시킨다",
+    "explanation": "`find()`는 -1을 반환하고, `index()`는 `ValueError`를 발생시킵니다. 예외는 `try...except`로 처리할 수 있습니다."
+  }
+];
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio); label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>

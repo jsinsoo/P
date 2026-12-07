@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - 프로젝트</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>18차시: 파이썬 프로젝트 — 예제와 퀴즈</h1><p>기초·응용 프로젝트 10개. 쓰기 예제는 빈 실습 폴더에서 실행하세요. HTTP 예제는 인터넷과 requests가 필요하고, 제목 추출은 beautifulsoup4도 필요합니다. QR 예제에는 qrcode와 Pillow, GUI 예제에는 Tk 지원 환경이 필요합니다.</p><main>
+<h2>1. 파이썬 프로젝트 예제 코드</h2>
+<section>
+<h3>1.1. 기초 파이썬 프로젝트 예시 (5개)</h3>
+<p class="note">기초 프로젝트는 파이썬 내장 기능만으로 만들 수 있는 간단하지만 유용한 프로그램들입니다.</p>
+<h4>1. 숫자 맞추기 게임</h4>
+<p class="note"># 컴퓨터가 생각한 숫자를 맞추는 간단한 게임입니다.</p>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">import random
+
+secret_number = random.randint(1, 100)
+print("1부터 100 사이의 숫자를 맞춰보세요!")
+
+while True:
+    try:
+        guess = int(input("추측한 숫자: "))
+        if guess &lt; secret_number:
+            print("더 큰 숫자입니다!")
+        elif guess &gt; secret_number:
+            print("더 작은 숫자입니다!")
+        else:
+            print(f"정답입니다! 숫자는 {secret_number}였습니다.")
+            break
+    except ValueError:
+        print("숫자만 입력해주세요.")</code></pre>
+<h4>2. 간단한 계산기</h4>
+<p class="note"># 두 숫자와 연산자를 입력받아 결과를 출력하는 계산기입니다.</p>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">def calculate(x, operator, y):
+    if operator == '+':
+        return x + y
+    elif operator == '-':
+        return x - y
+    elif operator == '*':
+        return x * y
+    elif operator == '/':
+        if y == 0:
+            return "0으로 나눌 수 없습니다."
+        return x / y
+    else:
+        return "잘못된 연산자입니다."
+
+num1 = float(input("첫 번째 숫자: "))
+op = input("연산자 (+, -, *, /): ")
+num2 = float(input("두 번째 숫자: "))
+
+result = calculate(num1, op, num2)
+print(f"결과: {result}")</code></pre>
+<h4>3. 랜덤 비밀번호 생성기</h4>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">import secrets
+import string
+
+def generate_password(length=12):
+    if not 1 &lt;= length &lt;= 256:
+        raise ValueError("길이는 1~256이어야 합니다.")
+    # 대소문자, 숫자, 특수문자를 포함하는 문자셋 생성
+    characters = string.ascii_letters + string.digits + string.punctuation
+    # 무작위로 문자를 선택하여 합침
+    password = "".join(secrets.choice(characters) for i in range(length))
+    return password
+
+pw_length = int(input("생성할 비밀번호의 길이를 입력하세요: "))
+new_password = generate_password(pw_length)
+print(f"생성된 비밀번호: {new_password}")</code></pre>
+<h4>4. 텍스트 파일 단어 수 세기</h4>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python"># 이 예제는 실습 파일을 직접 만듭니다.
+def count_words_in_file(filename):
+    try:
+        with open(filename, 'r', encoding='utf-8') as f:
+            content = f.read()
+            words = content.split()
+            return len(words)
+    except FileNotFoundError:
+        return f"'{filename}' 파일을 찾을 수 없습니다."
+
+# 파일 생성 예시
+with open('my_text.txt', 'w', encoding='utf-8') as f:
+    f.write("Life is too short, You need Python. 인수샘과 함께 공부해요.")
+
+word_count = count_words_in_file('my_text.txt')
+print(f"파일의 단어 수: {word_count}")</code></pre>
+<h4>5. 간단한 연락처 관리</h4>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">contacts = {}
+
+def add_contact():
+    name = input("이름: ")
+    phone = input("전화번호: ")
+    contacts[name] = phone
+    print(f"'{name}'님의 연락처가 저장되었습니다.")
+
+def search_contact():
+    name = input("검색할 이름: ")
+    phone = contacts.get(name, "연락처에 없습니다.")
+    print(f"결과: {phone}")
+
+while True:
+    choice = input("\n1: 추가, 2: 검색, 3: 종료\n선택: ")
+    if choice == '1':
+        add_contact()
+    elif choice == '2':
+        search_contact()
+    elif choice == '3':
+        print("프로그램을 종료합니다.")
+        break</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 프로젝트 예시 (5개)</h3>
+<div class="warning">
+<strong>설치 필요:</strong> <code>pip install requests beautifulsoup4 qrcode</code>
+</div>
+<h4>1. 환율 정보 가져오기 (API 활용)</h4>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">import requests
+
+def get_exchange_rate(base_currency='USD'):
+    try:
+        url = f"https://open.er-api.com/v6/latest/{base_currency}"
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+        
+        if data['result'] == 'success':
+            krw_rate = data['rates']['KRW']
+            print(f"기준 통화: {base_currency}")
+            print(f"현재 원/달러 환율: 1 {base_currency} = {krw_rate:.2f} KRW")
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        print(f"환율 정보를 가져오는 데 실패했습니다: {e}")
+
+get_exchange_rate('USD')</code></pre>
+<h4>2. 웹사이트 제목 크롤링</h4>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">import requests
+from bs4 import BeautifulSoup
+
+def get_website_title(url):
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, 'html.parser')
+        title = soup.title.get_text(strip=True) if soup.title else "(제목 없음)"
+        print(f"웹사이트 '{url}'의 제목: {title.strip()}")
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        print(f"제목을 가져오는 데 실패했습니다: {e}")
+
+get_website_title("https://example.com")</code></pre>
+<h4>3. QR 코드 생성기</h4>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">import qrcode
+
+def create_qr_code(data, filename="my_qrcode.png"):
+    img = qrcode.make(data)
+    img.save(filename)
+    print(f"'{data}'에 대한 QR 코드가 '{filename}'으로 저장되었습니다.")
+
+url_to_encode = input("QR 코드로 만들 URL이나 텍스트를 입력하세요: ")
+create_qr_code(url_to_encode)</code></pre>
+<h4>4. 파일 확장자별 정리 계획 미리 보기</h4>
+<p class="note">파일을 이동하거나 덮어쓰지 않고 정리 계획만 출력합니다.</p>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">from pathlib import Path
+
+def preview_organization(folder):
+    for path in sorted(Path(folder).iterdir()):
+        if path.is_file() and not path.is_symlink():
+            category = path.suffix.lower().lstrip('.') or 'no_extension'
+            print(f"{path.name} -&gt; {category}/{path.name}")
+
+# 현재 폴더의 정리 계획만 출력합니다. 파일을 옮기지 않습니다.
+preview_organization('.')</code></pre>
+<h4>5. 간단한 GUI 메모장 (Tkinter)</h4>
+<p class="note"># 구운몽의 비밀 일기장 컨셉의 간단한 창 프로그램입니다.</p>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python">import tkinter as tk
+from tkinter import filedialog
+
+def save_file():
+    content = text_area.get("1.0", "end-1c")
+    file_path = filedialog.asksaveasfilename(defaultextension=".txt")
+    if file_path:
+        with open(file_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+root = tk.Tk()
+root.title("인수샘의 초간단 메모장")
+text_area = tk.Text(root)
+text_area.pack(expand=True, fill='both')
+
+menu = tk.Menu(root)
+root.config(menu=menu)
+file_menu = tk.Menu(menu)
+menu.add_cascade(label="파일", menu=file_menu)
+file_menu.add_command(label="저장", command=save_file)
+
+root.mainloop()</code></pre>
+</section>
+</main><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+const questions = [
+  {
+    "type": "ox",
+    "text": "파이썬 프로젝트를 시작할 때, 각 프로젝트마다 독립된 실행 환경을 만들어주는 가상환경(virtual environment)을 사용하는 것이 좋다.",
+    "answer": "O",
+    "explanation": "가상환경은 프로젝트별로 라이브러리 버전을 격리하여 관리할 수 있게 해주어 충돌을 방지합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`pip`는 파이썬에 내장된 표준 함수를 불러오는 명령어이다.",
+    "answer": "X",
+    "explanation": "pip는 파이썬 패키지를 설치하고 관리하는 도구입니다. 표준 라이브러리 모듈을 코드에서 불러올 때는 import를 사용합니다."
+  },
+  {
+    "type": "ox",
+    "text": "`requirements.txt` 파일은 프로젝트에 대한 설명을 적는 일반적인 문서 파일이다.",
+    "answer": "X",
+    "explanation": "해당 프로젝트가 의존하는 외부 라이브러리 목록과 버전을 기록하여 환경 복구에 사용되는 파일입니다."
+  },
+  {
+    "type": "ox",
+    "text": "API Key와 같은 민감한 정보는 소스 코드에 직접 작성하여 GitHub에 공개하는 것이 일반적이다.",
+    "answer": "X",
+    "explanation": "보안을 위해 민감 정보는 환경 변수나 별도의 설정 파일로 관리하며 절대 공개 저장소에 올리면 안 됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "Flask는 파이썬으로 데이터 분석을 수행하는 대표적인 라이브러리이다.",
+    "answer": "X",
+    "explanation": "Flask는 웹 애플리케이션을 만드는 마이크로 웹 프레임워크입니다."
+  },
+  {
+    "type": "ox",
+    "text": "웹 스크레이핑에는 HTML에서 필요한 항목을 추출하는 작업이 포함될 수 있다.",
+    "answer": "O",
+    "explanation": "스크레이핑은 데이터를 추출하는 작업이고, 크롤링은 페이지를 발견하고 순회하는 작업입니다."
+  },
+  {
+    "type": "ox",
+    "text": "Tkinter는 파이썬에서 GUI(그래픽 사용자 인터페이스) 애플리케이션을 만들기 위한 표준 라이브러리이다.",
+    "answer": "O",
+    "explanation": "tkinter는 표준 라이브러리 모듈이지만, 배포판에 따라 Tk 지원을 별도로 설치해야 할 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`if __name__ == \"__main__\":` 블록 안의 코드는 다른 파일에서 이 파일을 `import`할 때 실행된다.",
+    "answer": "X",
+    "explanation": "해당 블록은 파일이 직접 실행될 때만 동작하며, `import`될 때는 실행되지 않습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`try...except`는 `try` 블록에서 발생한 예외가 `except`에서 처리하는 유형과 일치하면 해당 처리 코드를 실행한다.",
+    "answer": "O",
+    "explanation": "오류 발생 시 대처 방안을 마련하여 프로그램의 안정성을 높이는 핵심 구문입니다."
+  },
+  {
+    "type": "ox",
+    "text": "Pandas 라이브러리의 `DataFrame`은 파이썬의 기본 딕셔너리와 기능적으로 완전히 동일하다.",
+    "answer": "X",
+    "explanation": "`DataFrame`은 딕셔너리보다 훨씬 강력한 데이터 분석 및 통계 기능을 제공하는 2차원 테이블 구조입니다."
+  },
+  {
+    "type": "mc",
+    "text": "외부 라이브러리인 `requests`를 설치하기 위한 올바른 명령어는?",
+    "options": [
+      "python install requests",
+      "pip get requests",
+      "install package requests",
+      "pip install requests",
+      "py -m install requests"
+    ],
+    "answer": "pip install requests",
+    "explanation": "`pip install [패키지명]`이 표준 설치 명령어입니다."
+  },
+  {
+    "type": "mc",
+    "text": "현재 환경에 설치된 패키지를 pip가 읽을 수 있는 요구사항 형식으로 `requirements.txt`에 기록하는 명령은?",
+    "options": [
+      "pip freeze > requirements.txt",
+      "pip list > requirements.txt",
+      "pip save > requirements.txt",
+      "pip export > requirements.txt",
+      "pip requirements > requirements.txt"
+    ],
+    "answer": "pip freeze > requirements.txt",
+    "explanation": "`pip freeze`는 현재 환경에 설치된 패키지 목록을 기록하며 프로젝트 소스에서 실제 사용한 패키지만 자동으로 골라내지는 않습니다."
+  },
+  {
+    "type": "mc",
+    "text": "웹 페이지의 HTML 소스를 가져오기 위해 주로 사용하는 라이브러리는?",
+    "options": [
+      "BeautifulSoup",
+      "Flask",
+      "requests",
+      "pytube",
+      "Tkinter"
+    ],
+    "answer": "requests",
+    "explanation": "`requests`는 HTTP 요청을 담당하고, `BeautifulSoup`은 가져온 HTML을 분석합니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 `from flask import Flask`로 앱 클래스를 가져오는 마이크로 웹 프레임워크는?",
+    "options": [
+      "Django",
+      "Flask",
+      "Numpy",
+      "FastAPI",
+      "Pyramid"
+    ],
+    "answer": "Flask",
+    "explanation": "가볍고 빠르게 시작할 수 있는 대표적인 마이크로 프레임워크입니다."
+  },
+  {
+    "type": "mc",
+    "text": "스크립트 파일을 직접 실행했을 때만 특정 코드를 동작하게 하는 조건문은?",
+    "options": [
+      "if __file__ == \"__main__\"",
+      "if __name__ == \"__main__\"",
+      "if script == \"main\"",
+      "if __main__:",
+      "if __name__ is \"__main__\""
+    ],
+    "answer": "if __name__ == \"__main__\"",
+    "explanation": "직접 실행 시 `__name__` 변수에 `__main__`이 할당되는 원리를 이용합니다."
+  },
+  {
+    "type": "mc",
+    "text": "`requests.Response` 객체의 응답 본문을 JSON으로 해석하는 메서드는?",
+    "options": [
+      ".text()",
+      ".content()",
+      ".dict()",
+      ".json()",
+      ".parse()"
+    ],
+    "answer": ".json()",
+    "explanation": "`.json()`은 유효한 JSON을 파이썬 값으로 변환합니다. HTTP 성공 여부는 별도로 `raise_for_status()` 등으로 확인합니다."
+  },
+  {
+    "type": "mc",
+    "text": "함수나 클래스의 사용법을 설명하기 위해 작성하는 문자열을 무엇이라 하는가?",
+    "options": [
+      "변수",
+      "문자열",
+      "독스트링(Docstring)",
+      "메타데이터",
+      "컴파일러 지시어"
+    ],
+    "answer": "독스트링(Docstring)",
+    "explanation": "함수나 클래스 본문의 첫 문장에 오는 문자열 리터럴입니다. 여러 줄을 쓰기 편해 보통 삼중 따옴표를 사용합니다."
+  },
+  {
+    "type": "mc",
+    "text": "다음 중 데스크톱 GUI 애플리케이션 개발에 사용되는 라이브러리는?",
+    "options": [
+      "requests",
+      "pytesseract",
+      "Pandas",
+      "Tkinter",
+      "BeautifulSoup"
+    ],
+    "answer": "Tkinter",
+    "explanation": "창, 버튼 등을 구성할 수 있는 파이썬 표준 GUI 라이브러리입니다."
+  },
+  {
+    "type": "mc",
+    "text": "프로젝트 파일 구조를 폴더별로 나누어 관리하는 주된 이유는?",
+    "options": [
+      "파일 개수 증대",
+      "처리 속도 향상",
+      "유지보수성과 가독성 향상",
+      "해킹 방지",
+      "파이썬 필수 사항"
+    ],
+    "answer": "유지보수성과 가독성 향상",
+    "explanation": "구조화된 프로젝트는 협업과 기능 확장에 유리합니다."
+  },
+  {
+    "type": "mc",
+    "text": "API 제공자가 앱이나 프로젝트의 요청을 식별하고 사용량을 관리하기 위해 발급하는 키를 무엇이라고 하는가?",
+    "options": [
+      "비밀번호",
+      "SSH 키",
+      "API 키 (API Key)",
+      "공인인증서",
+      "JWT"
+    ],
+    "answer": "API 키 (API Key)",
+    "explanation": "API 제공자가 사용 권한과 사용량을 관리하기 위해 발급하는 고유 키입니다."
+  }
+];
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio); label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>

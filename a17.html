@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬 퀴즈 - Matplotlib 데이터 분석</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif; line-height: 1.6; padding: 20px; margin: 0; background-color: #f0f2f5; }
+        h1, h2 { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        #quizContainer { max-width: 800px; margin: 20px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .info-group, .question-container { margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; font-size: 1em; }
+        .question-text { font-size: 1.1em; margin-bottom: 15px; font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; background-color: #f8f9fa; padding: 15px; border-radius: 5px; border: 1px solid #e9ecef; }
+        .options label { font-weight: normal; margin-right: 15px; display: block; padding: 8px; border-radius: 4px; cursor: pointer; }
+        .options label:hover { background-color: #e9ecef; }
+        .options input[type="radio"] { margin-right: 10px; }
+        button { background-color: #007bff; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; width: 100%; }
+        button:hover { background-color: #0056b3; }
+        #results { margin-top: 30px; border-top: 2px solid #dee2e6; padding-top: 20px; }
+        .result-item { padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .correct { background-color: #d1e7dd; border-left: 5px solid #198754; }
+        .incorrect { background-color: #f8d7da; border-left: 5px solid #dc3545; }
+        .explanation { margin-top: 10px; padding: 10px; background: #e9ecef; border-radius: 4px; }
+        code { background-color: #e9ecef; padding: 2px 4px; border-radius: 3px; }
+    main pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f8f9fa;padding:12px} main code{background:transparent} button.copy-code{width:auto;padding:5px 12px;font-size:.9em;display:block} </style>
+</head>
+<body>
+
+    <div id="quizContainer">
+        <h1>17차시: Matplotlib 데이터 시각화 — 예제와 퀴즈</h1><p>Python과 Matplotlib가 필요합니다. 일부 예제에는 NumPy 또는 pandas가 필요합니다. 한글을 표시하려면 예제에 나열된 한글 글꼴 중 하나가 설치되어 있어야 합니다.</p><main>
+<h2>1. 파이썬 예제 코드: Matplotlib 데이터 시각화</h2>
+<section>
+<h3>1.1. 기초 파이썬 예시 코드 (5개)</h3>
+<p class="note">기초 예제는 가장 기본적인 선 그래프를 그리고, 제목과 축 레이블을 추가하는 방법을 다룹니다.</p>
+<h4>1. 기본적인 선 그래프(Line Plot) 그리기</h4>
+<button aria-controls="example-1" aria-label="예제 1 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-1"><code class="language-python">import matplotlib.pyplot as plt
+
+# x축 데이터와 y축 데이터 준비 (파이썬 리스트)
+x = [1, 2, 3, 4]
+y = [2, 4, 6, 8]
+
+plt.plot(x, y) # x, y 데이터를 사용하여 선 그래프를 그림
+plt.show()     # 그래프를 화면에 표시</code></pre>
+<h4>2. 제목과 축 레이블 추가하기</h4>
+<button aria-controls="example-2" aria-label="예제 2 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-2"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+
+x = [1, 2, 3, 4]
+y = [10, 20, 25, 30]
+
+plt.plot(x, y)
+plt.title("월별 성적 변화") # 그래프 제목
+plt.xlabel("월 (Month)")     # x축 이름
+plt.ylabel("점수 (Score)")    # y축 이름
+plt.show()</code></pre>
+<h4>3. 선의 스타일과 색상 변경하기</h4>
+<button aria-controls="example-3" aria-label="예제 3 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-3"><code class="language-python">import matplotlib.pyplot as plt
+
+# 'ro--' : 빨간색(r), 원형(o) 마커, 파선(--) 스타일
+plt.plot([1, 2, 3], [1, 4, 9], 'ro--') 
+plt.show()
+
+plt.figure()
+
+# 상세 설정을 통한 스타일 변경
+plt.plot([1, 2, 3], [1, 2, 3], color='blue', marker='s', linestyle=':', linewidth=2)
+plt.show()</code></pre>
+<h4>4. 여러 개의 그래프 한 번에 그리기 (범례 추가)</h4>
+<button aria-controls="example-4" aria-label="예제 4 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-4"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+days = [1, 2, 3, 4, 5]
+temp_hong = [22, 24, 21, 25, 23] # 홍길동의 체온
+temp_insu = [20, 22, 25, 22, 21] # 인수샘의 체온
+
+plt.plot(days, temp_hong, label='홍길동')
+plt.plot(days, temp_insu, label='인수샘')
+
+plt.legend() # 범례 표시
+plt.title("일별 체온 변화 비교")
+plt.show()</code></pre>
+<h4>5. 축 범위 지정하기 (xlim, ylim)</h4>
+<button aria-controls="example-5" aria-label="예제 5 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-5"><code class="language-python">import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 20, 30, 40]
+
+plt.plot(x, y)
+plt.xlim(0, 5)  # x축 범위를 0에서 5까지로 설정
+plt.ylim(0, 50) # y축 범위를 0에서 50까지로 설정
+plt.show()</code></pre>
+</section>
+<section>
+<h3>1.2. 응용 파이썬 예시 코드 (5개)</h3>
+<p class="note">막대 그래프, 산점도, 히스토그램 등 다양한 형태의 그래프 활용법을 다룹니다.</p>
+<h4>1. 막대 그래프(Bar Chart)</h4>
+<button aria-controls="example-6" aria-label="예제 6 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-6"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+categories = ['국어', '영어', '수학', '과학']
+scores = [85, 90, 78, 92]
+
+plt.bar(categories, scores, color='skyblue')
+plt.title("홍길동의 과목별 성적")
+plt.show()</code></pre>
+<h4>2. 산점도(Scatter Plot)</h4>
+<p class="note"># 두 변수 간의 상관관계를 파악할 때 유용합니다.</p>
+<button aria-controls="example-7" aria-label="예제 7 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-7"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+import numpy as np
+
+# 무작위 데이터 생성
+x = np.random.rand(50)
+y = np.random.rand(50)
+colors = np.random.rand(50)
+area = (30 * np.random.rand(50))**2
+
+plt.scatter(x, y, s=area, c=colors, alpha=0.5) # 크기(s), 색상(c), 투명도(alpha)
+plt.title("무작위 분포 산점도")
+plt.show()</code></pre>
+<h4>3. 히스토그램(Histogram)</h4>
+<p class="note"># 데이터의 빈도 분포를 확인할 때 사용합니다.</p>
+<button aria-controls="example-8" aria-label="예제 8 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-8"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+import numpy as np
+
+data = np.random.randn(1000) # 표준정규분포를 따르는 난수 1000개
+
+plt.hist(data, bins=30, color='green', edgecolor='black') # 구간 수(bins)
+plt.title("데이터 분포 히스토그램")
+plt.show()</code></pre>
+<h4>4. 파이 차트(Pie Chart)</h4>
+<button aria-controls="example-9" aria-label="예제 9 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-9"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+labels = ['사과', '바나나', '딸기', '포도']
+sizes = [25, 35, 20, 20]
+explode = (0, 0.1, 0, 0) # 바나나 조각만 튀어나오게 설정
+
+plt.pie(sizes, explode=explode, labels=labels, autopct='%1.1f%%', shadow=True)
+plt.title("좋아하는 과일 비율")
+plt.show()</code></pre>
+<h4>5. 여러 개의 플롯 나누어 그리기 (Subplots)</h4>
+<button aria-controls="example-10" aria-label="예제 10 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-10"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+x = [1, 2, 3, 4]
+y1 = [1, 4, 9, 16]
+y2 = [1, 2, 3, 4]
+
+fig, ax = plt.subplots(1, 2) # 1행 2열 구조 생성
+
+ax[0].plot(x, y1, 'r')
+ax[0].set_title("제곱")
+
+ax[1].plot(x, y2, 'g')
+ax[1].set_title("직선")
+
+plt.tight_layout() # 그래프 간 겹침 방지
+plt.show()</code></pre>
+</section>
+<section>
+<h3>1.3. 심화 파이썬 예시 코드 (4개)</h3>
+<p class="note">Pandas 연동 및 고급 주석 처리, 3D 시각화 기법입니다.</p>
+<h4>1. Pandas DataFrame과 연동하여 그리기</h4>
+<button aria-controls="example-11" aria-label="예제 11 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-11"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+import pandas as pd
+
+# Pandas DataFrame 생성
+data = {'월': [1, 2, 3, 4, 5, 6], '매출': [100, 120, 150, 130, 160, 180]}
+df = pd.DataFrame(data)
+
+# DataFrame의 .plot() 메소드를 바로 사용
+df.plot(kind='line', x='월', y='매출', marker='o', title='월별 매출 추이')
+plt.grid(True) # 그리드(격자) 표시
+plt.show()</code></pre>
+<h4>2. 그래프에 텍스트와 화살표 추가하기 (Annotation)</h4>
+<button aria-controls="example-12" aria-label="예제 12 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-12"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+import numpy as np
+
+x = np.linspace(0, 10, 100)
+y = x**2
+
+plt.plot(x, y)
+plt.title("Annotation Example")
+
+# 텍스트 추가
+plt.text(2, 60, "y = x^2", fontsize=15)
+
+# 화살표와 함께 주석 추가
+plt.annotate('최저점', xy=(0, 0), xytext=(2, 20),
+             arrowprops=dict(facecolor='black', shrink=0.05))
+plt.show()</code></pre>
+<h4>3. 스타일 시트 적용하기</h4>
+<p class="note"># 미리 정의된 스타일 테마(ggplot, seaborn 등)를 적용합니다.</p>
+<button aria-controls="example-13" aria-label="예제 13 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-13"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+
+plt.style.use('ggplot') # ggplot 스타일 적용
+
+plt.plot([1, 2, 3, 4], [10, 20, 15, 25])
+plt.title("ggplot 스타일 적용 결과")
+plt.show()</code></pre>
+<h4>4. 3D 산점도 그리기</h4>
+<button aria-controls="example-14" aria-label="예제 14 코드 복사" class="copy-code" type="button">코드 복사</button><pre id="example-14"><code class="language-python">import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 설치된 한글 글꼴 중 먼저 찾은 것을 사용합니다.
+available = {font.name for font in font_manager.fontManager.ttflist}
+for family in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR"):
+    if family in available:
+        plt.rcParams["font.family"] = family
+        break
+
+import numpy as np
+
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d') # 3D 축 생성
+
+x = np.random.standard_normal(100)
+y = np.random.standard_normal(100)
+z = np.random.standard_normal(100)
+
+ax.scatter(x, y, z, c='r', marker='o')
+ax.set_title("3D 산점도 (모의 데이터)")
+plt.show()</code></pre>
+</section>
+</main><section><h2>퀴즈 전 확인</h2><p>막대그래프는 범주별 값을 비교하고, 히스토그램은 수치 데이터의 구간별 빈도를 보여줍니다. 산점도는 두 변수의 관측값을 점으로 표시합니다.</p><p>일반적인 스크립트에서는 plt.savefig()를 plt.show()보다 먼저 호출하면 현재 그림을 안정적으로 저장할 수 있습니다.</p></section><h2>연습 퀴즈</h2><p>문항당 5점, 총 100점. 채점 결과는 현재 기기에 텍스트 파일로 저장됩니다.</p>
+
+        <form id="quizForm" onsubmit="submitQuiz(event)">
+            <h2>인적사항 입력</h2>
+            <div class="info-group">
+                <label for="school">학교:</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="info-group">
+                <label for="studentId">학번:</label>
+                <input type="text" id="studentId" required>
+            </div>
+            <div class="info-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>OX 퀴즈 (10문항)</h2>
+            <div id="ox-questions"></div>
+
+            <hr style="margin: 30px 0;">
+
+            <h2>5지선다형 퀴즈 (10문항)</h2>
+            <div id="mc-questions"></div>
+            
+            <button type="submit">채점 및 결과 저장</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+       const questions = [
+  {
+    "type": "ox",
+    "text": "Matplotlib는 파이썬에 기본적으로 내장된 표준 라이브러리이다.",
+    "answer": "X",
+    "explanation": "Matplotlib는 `pip install matplotlib`를 통해 별도로 설치해야 하는 외부 라이브러리입니다."
+  },
+  {
+    "type": "ox",
+    "text": "Matplotlib에서 `plt.show()`는 열려 있는 그림을 표시하도록 요청하는 함수이다.",
+    "answer": "O",
+    "explanation": "GUI 백엔드에서는 창에, 노트북의 인라인 백엔드에서는 출력 영역에 표시할 수 있습니다. 자동 표시 환경에서는 호출을 생략할 때도 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`plt.xlabel(\"X축\")`은 그래프의 제목을 \"X축\"으로 설정하는 코드이다.",
+    "answer": "X",
+    "explanation": "그래프의 제목은 `plt.title()`로 설정합니다. `plt.xlabel()`은 x축의 이름(레이블)을 설정하는 함수입니다."
+  },
+  {
+    "type": "ox",
+    "text": "같은 축(Axes)이 활성화된 상태에서 `plt.plot()`을 두 번 호출하면 두 선을 같은 영역에 그릴 수 있다.",
+    "answer": "O",
+    "explanation": "`plt.plot()`은 현재 축에 선을 추가합니다. 축이나 그림을 바꾸면 다른 영역에 그려질 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`plt.bar()` 함수는 데이터의 분포를 확인하기 위한 히스토그램을 그린다.",
+    "answer": "X",
+    "explanation": "`plt.bar()`는 막대 그래프를 그리는 함수입니다. 데이터의 분포를 나타내는 히스토그램은 `plt.hist()` 함수를 사용합니다."
+  },
+  {
+    "type": "ox",
+    "text": "선에 `label`을 지정한 뒤 `plt.legend()`를 호출하면 해당 레이블을 범례에 표시할 수 있다.",
+    "answer": "O",
+    "explanation": "자동 범례를 만드는 일반적인 방법입니다. `legend()`에 핸들과 레이블을 직접 넘기는 방법도 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "`plt.savefig()`는 반드시 `plt.show()`보다 나중에 호출해야 한다.",
+    "answer": "X",
+    "explanation": "블로킹 `plt.show()` 후에는 pyplot에서 그림 등록이 해제될 수 있어 일반적으로 `plt.savefig()`를 먼저 호출합니다. Figure 객체를 보관한 경우 `fig.savefig()`를 사용할 수 있습니다."
+  },
+  {
+    "type": "ox",
+    "text": "Pandas DataFrame 객체는 `.plot()` 메소드를 내장하고 있어 Matplotlib 그래프를 직접 그릴 수 있다.",
+    "answer": "O",
+    "explanation": "Pandas는 Matplotlib를 기반으로 하여 `.plot()`과 같은 편리한 시각화 메소드를 내장하고 있습니다. (예: `df.plot(kind=\"bar\")`)"
+  },
+  {
+    "type": "ox",
+    "text": "`plt.scatter()`는 두 변수 간의 관계를 점으로 표현하는 산점도를 그리는 함수이다.",
+    "answer": "O",
+    "explanation": "산점도는 각 데이터 포인트를 x, y 좌표상의 점으로 나타내어 두 변수의 상관 관계 등을 파악하는 데 사용됩니다."
+  },
+  {
+    "type": "ox",
+    "text": "`plt.subplots()`는 여러 개의 하위 그래프(axes)를 하나의 그림(figure) 안에 배치할 때 사용한다.",
+    "answer": "O",
+    "explanation": "`fig, axes = plt.subplots(nrows, ncols)`와 같이 사용하여 전체 그림과 각 하위 그래프 객체를 반환받아 개별적으로 제어할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "Matplotlib 라이브러리에서 그래프를 그리고 꾸미는 대부분의 함수가 포함된 모듈의 일반적인 별칭(alias)은?",
+    "options": [
+      "`mat`",
+      "`mpl`",
+      "`plot`",
+      "`plt`",
+      "`graph`"
+    ],
+    "answer": "`plt`",
+    "explanation": "`import matplotlib.pyplot as plt`와 같이 `pyplot` 모듈을 `plt`라는 별칭으로 임포트하여 사용하는 것이 전 세계적인 관례입니다."
+  },
+  {
+    "type": "mc",
+    "text": "수치 데이터를 일정한 폭의 구간으로 나누고 각 구간의 관측값 개수를 자동 집계해 막대로 그리는 그래프는?",
+    "options": [
+      "선 그래프 (Line plot)",
+      "산점도 (Scatter plot)",
+      "파이 차트 (Pie chart)",
+      "막대 그래프 (Bar chart)",
+      "히스토그램 (Histogram)"
+    ],
+    "answer": "히스토그램 (Histogram)",
+    "explanation": "히스토그램은 특정 구간(bin)에 데이터가 몇 개나 속하는지를 막대의 높이로 표현하여 데이터의 전체적인 분포 형태를 보여줍니다."
+  },
+  {
+    "type": "mc",
+    "text": "`plt.plot(x, y, \"r--*\")` 코드에서 \"r--*\"가 의미하는 것은?",
+    "options": [
+      "빨간색 점선과 별표 마커",
+      "오른쪽 정렬, 점선, 굵게",
+      "빨간색 실선과 원형 마커",
+      "재시도(retry), 점선, 모든 데이터",
+      "등록된(registered) 스타일"
+    ],
+    "answer": "빨간색 점선과 별표 마커",
+    "explanation": "`r`은 빨간색, `--`는 점선, `*`는 별표 마커를 뜻합니다."
+  },
+  {
+    "type": "mc",
+    "text": "한 번의 호출로 새 Figure와 규칙적인 격자에 배치된 여러 Axes를 함께 생성해 반환하는 함수는?",
+    "options": [
+      "`plt.figure()`",
+      "`plt.axes()`",
+      "`plt.subplot2grid()`",
+      "`plt.subplots()`",
+      "`plt.grid()`"
+    ],
+    "answer": "`plt.subplots()`",
+    "explanation": "예를 들어 `plt.subplots(2, 2)`는 Figure와 2×2 Axes 배열을 반환합니다. `subplot2grid()`는 한 번에 Axes 하나를 만듭니다."
+  },
+  {
+    "type": "mc",
+    "text": "그래프를 이미지 파일로 저장하는 함수는?",
+    "options": [
+      "`plt.save()`",
+      "`plt.export()`",
+      "`plt.write()`",
+      "`plt.savefig()`",
+      "`plt.dump()`"
+    ],
+    "answer": "`plt.savefig()`",
+    "explanation": "`plt.savefig(\"filename.png\")`와 같이 사용하여 현재 그려진 그래프를 파일로 저장할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "전체에 대한 각 항목의 비율을 중앙이 비어 있지 않은 원의 부채꼴로 나타내는 그래프는?",
+    "options": [
+      "도넛 차트 (Doughnut chart)",
+      "버블 차트 (Bubble chart)",
+      "파이 차트 (Pie chart)",
+      "영역 차트 (Area chart)",
+      "트리맵 (Treemap)"
+    ],
+    "answer": "파이 차트 (Pie chart)",
+    "explanation": "파이 차트(`plt.pie()`)는 전체에 대한 각 항목의 백분율을 시각적으로 비교할 때 유용합니다."
+  },
+  {
+    "type": "mc",
+    "text": "Matplotlib에서 한글 폰트가 깨지는 현상을 해결하기 위한 방법으로 가장 적절한 것은?",
+    "options": [
+      "컴퓨터를 재부팅한다",
+      "Matplotlib를 재설치한다",
+      "`plt.rcParams[\"font.family\"]`에 시스템에 설치된 한글 폰트 이름을 지정한다",
+      "그래프 제목을 영어로만 쓴다",
+      "`plt.korean(True)`를 호출한다"
+    ],
+    "answer": "`plt.rcParams[\"font.family\"]`에 시스템에 설치된 한글 폰트 이름을 지정한다",
+    "explanation": "Matplotlib의 기본 폰트가 한글을 지원하지 않기 때문에, `rcParams`를 통해 시스템에 설치된 한글 폰트(예: Malgun Gothic)를 사용하도록 명시적으로 설정해야 합니다."
+  },
+  {
+    "type": "mc",
+    "text": "두 변수 간의 상관관계를 점들의 분포로 확인하기에 가장 적합한 그래프는?",
+    "options": [
+      "히스토그램 (Histogram)",
+      "막대 그래프 (Bar chart)",
+      "박스 플롯 (Box plot)",
+      "산점도 (Scatter plot)",
+      "파이 차트 (Pie chart)"
+    ],
+    "answer": "산점도 (Scatter plot)",
+    "explanation": "`plt.scatter()`로 그리는 산점도는 x축 변수와 y축 변수의 관계를 점의 패턴으로 보여주어 양의 상관관계, 음의 상관관계, 무상관 등을 파악할 수 있습니다."
+  },
+  {
+    "type": "mc",
+    "text": "`plt.legend()` 함수가 하는 역할은?",
+    "options": [
+      "그래프의 제목을 설정한다",
+      "그래프의 x축 이름을 설정한다",
+      "`plot` 함수에 `label`로 지정된 이름들을 모아 범례를 표시한다",
+      "그래프의 배경색을 바꾼다",
+      "전설적인 그래프 스타일을 적용한다"
+    ],
+    "answer": "`plot` 함수에 `label`로 지정된 이름들을 모아 범례를 표시한다",
+    "explanation": "각각의 plot에 `label`을 부여한 뒤, `plt.legend()`를 호출하면 어느 선이 어떤 데이터를 의미하는지 알려주는 범례 상자가 나타납니다."
+  },
+  {
+    "type": "mc",
+    "text": "`plt.style.use(\"ggplot\")` 코드를 실행하면 어떤 변화가 생기는가?",
+    "options": [
+      "그래프가 ggplot이라는 이름의 파일로 저장된다",
+      "이후에 그리는 그래프의 배경, 격자, 기본 색상 등에 ggplot 스타일 설정이 적용된다",
+      "오직 기하학적(geometric) 형태의 그래프만 그릴 수 있게 된다",
+      "그래프의 데이터 처리 속도가 빨라진다",
+      "R 언어 코드로 변환된다"
+    ],
+    "answer": "이후에 그리는 그래프의 배경, 격자, 기본 색상 등에 ggplot 스타일 설정이 적용된다",
+    "explanation": "스타일 시트는 그래프 외형의 기본 설정을 바꿉니다. 이미 만들어진 그래프가 자동으로 다시 그려지는 것은 아닙니다."
+  }
+];
+
+        function renderQuestions() {
+            const oxContainer = document.getElementById('ox-questions');
+            const mcContainer = document.getElementById('mc-questions');
+            let questionNumber = 1;
+
+            questions.forEach(q => {
+                const qDiv = document.createElement('div');
+                qDiv.className = 'question-container';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = `${questionNumber}. ${formatText(q.text)}`;
+                qDiv.appendChild(qText);
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                if (q.type === 'ox') {
+                    ['O', 'X'].forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio); label.append(` ${opt}`);
+                        optionsDiv.appendChild(label);
+                    });
+                } else if (q.type === 'mc') {
+                    q.options.forEach(opt => {
+                        const label = document.createElement('label');
+                        const radio = document.createElement('input');
+                        radio.type = 'radio'; radio.name = `q${questionNumber}`; radio.value = opt; radio.required = true;
+                        label.appendChild(radio);
+                        const optionText = document.createElement("span"); optionText.innerHTML = ` ${formatText(opt)}`; label.appendChild(optionText);
+                        optionsDiv.appendChild(label);
+                    });
+                }
+                qDiv.appendChild(optionsDiv);
+                if (q.type === 'ox') {
+                    oxContainer.appendChild(qDiv);
+                } else {
+                    mcContainer.appendChild(qDiv);
+                }
+                questionNumber++;
+            });
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            const school = document.getElementById('school').value;
+            const studentId = document.getElementById('studentId').value;
+            const name = document.getElementById('name').value;
+            let score = 0;
+            let fileContent = "";
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = '<h2>채점 결과</h2>';
+            for (let i = 0; i < questions.length; i++) {
+                const qNumber = i + 1;
+                const selectedOption = document.querySelector(`input[name="q${qNumber}"]:checked`);
+                const questionData = questions[i];
+                const resultItem = document.createElement('div');
+                resultItem.classList.add('result-item');
+                let resultText = `<strong>[${qNumber}번 문항]</strong>
+`;
+                if (selectedOption && selectedOption.value === questionData.answer) {
+                    score++;
+                    resultItem.classList.add('correct');
+                    resultText += `<strong>결과: 정답!</strong>`;
+                } else {
+                    resultItem.classList.add('incorrect');
+                    resultText += `<strong>결과: 오답!</strong> (선택: ${selectedOption ? selectedOption.value : '미선택'}, 정답: ${questionData.answer})`;
+                }
+                const explanation = document.createElement('div');
+                explanation.className = 'explanation';
+                explanation.innerHTML = `<strong>상세 풀이:</strong> ${formatText(questionData.explanation)}`;
+                resultItem.innerHTML = resultText;
+                resultItem.appendChild(explanation);
+                resultsContainer.appendChild(resultItem);
+                
+                const plainTextForFile = questionData.text.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1');
+                fileContent += `[${qNumber}번 문항]\n`;
+                fileContent += `문제: ${plainTextForFile}\n`;
+                fileContent += `선택한 답: ${selectedOption ? selectedOption.value : '미선택'}\n`;
+                fileContent += `정답: ${questionData.answer}\n`;
+                fileContent += `결과: ${selectedOption && selectedOption.value === questionData.answer ? '정답' : '오답'}\n`;
+                fileContent += `풀이: ${questionData.explanation.replace(/<[^>]*>/g, '').replace(/`([^`]+)`/g, '$1')}\n\n`;
+            }
+            const totalScore = (score / questions.length) * 100;
+            const now = new Date();
+            const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}시${String(now.getMinutes()).padStart(2, '0')}분`;
+            const summary = document.createElement('p');
+            summary.innerHTML = `<strong>총점: ${totalScore.toFixed(0)}점 (${questions.length}개 중 ${score}개 정답)</strong>`;
+            resultsContainer.prepend(summary);
+            const fileHeader = `학교: ${school}\n학번: ${studentId}\n이름: ${name}\n응시 시각: ${timestamp}\n총점: ${totalScore.toFixed(0)}점\n\n---\n\n`;
+            fileContent = fileHeader + fileContent;
+            const fileNameTimestamp = now.toISOString().replace(/:/g, '-').slice(0, 19);
+            const fileName = `${school}_${studentId}_${name}_${totalScore.toFixed(0)}점_${fileNameTimestamp}.txt`;
+            download(fileName, fileContent);
+        }
+
+        function download(filename, text) {
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+
+        function formatText(value) {
+          return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/`([^`]+)`|\*\*([^*]+)\*\*/g, (_, c, b) => c === undefined ? `<strong>${b}</strong>` : `<code>${c}</code>`);
+        }
+        function fallbackCopy(text) {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(field);
+          field.select();
+          try { return document.execCommand('copy'); } finally { field.remove(); }
+        }
+        document.querySelectorAll('.copy-code').forEach(button => {
+          button.addEventListener('click', async () => {
+            const code = document.getElementById(button.getAttribute('aria-controls')).querySelector('code');
+            let ok = false;
+            try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+            catch (_) { try { ok = fallbackCopy(code.textContent); } catch (_) {} }
+            button.focus();
+            if (!ok) {
+              const range = document.createRange();
+              range.selectNodeContents(code);
+              const selection = window.getSelection();
+              selection.removeAllRanges(); selection.addRange(range);
+            }
+            button.textContent = ok ? '복사 완료' : '선택됨 · Ctrl+C 또는 ⌘C';
+            clearTimeout(button.resetCopyLabel);
+            button.resetCopyLabel = setTimeout(() => { button.textContent = '코드 복사'; }, 2500);
+          });
+        });
+        window.onload = renderQuestions;
+    </script>
+</body>
+</html>
